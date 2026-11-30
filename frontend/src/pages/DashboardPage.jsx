@@ -25,6 +25,29 @@ import { analysisApi } from '../api/analysisApi';
 
 const ACTIVE_STATUSES = new Set(['queued', 'processing']);
 
+const POLL_INTERVAL_MS = 10_000;
+const MAX_RETRY_INTERVAL_MS = 60_000;
+
+function getRetryDelayMs(error, fallbackDelay) {
+    const retryAfter = error?.response?.headers?.['retry-after'];
+
+    if (retryAfter) {
+        const seconds = Number(retryAfter);
+
+        if (Number.isFinite(seconds) && seconds > 0) {
+            return seconds * 1000;
+        }
+
+        const retryDate = Date.parse(retryAfter);
+
+        if (!Number.isNaN(retryDate)) {
+            return Math.max(1000, retryDate - Date.now());
+        }
+    }
+
+    return fallbackDelay;
+}
+
 function ProgressBar({ progress }) {
     return (
         <div className="w-full h-2 bg-neutral-200 dark:bg-neutral-700 rounded-full overflow-hidden my-4">
@@ -72,6 +95,8 @@ export default function DashboardPage() {
             setRepository(data.repository || null);
             setLatestJob(data.latestJob || null);
             setError('');
+
+            return { ok: true };
         } catch (err) {
             setError(
                 err.response?.data?.error?.message ||
@@ -79,27 +104,72 @@ export default function DashboardPage() {
                 err.friendlyMessage ||
                 'Unable to load repository.'
             );
+
+            return {
+                ok: false,
+                retryAfterMs: getRetryDelayMs(
+                    err,
+                    POLL_INTERVAL_MS
+                ),
+            };
         } finally {
             setLoading(false);
             setRefreshing(false);
         }
     }, [repositoryId]);
 
+    // Initial repository load.
     useEffect(() => {
         loadRepository(true);
     }, [loadRepository]);
 
-    // Poll while analysis is active — backend uses 'queued' | 'processing'
+    // Poll repository status only while analysis is active.
     useEffect(() => {
         if (!latestJob || !ACTIVE_STATUSES.has(latestJob.status)) {
-            return;
+            return undefined;
         }
 
-        const timer = setInterval(() => {
-            loadRepository();
-        }, 2500);
+        let cancelled = false;
+        let timeoutId = null;
+        let retryDelay = POLL_INTERVAL_MS;
 
-        return () => clearInterval(timer);
+        const scheduleNextPoll = (delay) => {
+            if (cancelled) return;
+
+            timeoutId = setTimeout(pollRepository, delay);
+        };
+
+        const pollRepository = async () => {
+            if (cancelled) return;
+
+            const result = await loadRepository();
+
+            if (cancelled) return;
+
+            if (result.ok) {
+                retryDelay = POLL_INTERVAL_MS;
+                scheduleNextPoll(POLL_INTERVAL_MS);
+            } else {
+                retryDelay = Math.min(
+                    Math.max(retryDelay * 2, POLL_INTERVAL_MS),
+                    MAX_RETRY_INTERVAL_MS
+                );
+
+                scheduleNextPoll(
+                    Math.max(result.retryAfterMs || 0, retryDelay)
+                );
+            }
+        };
+
+        scheduleNextPoll(POLL_INTERVAL_MS);
+
+        return () => {
+            cancelled = true;
+
+            if (timeoutId) {
+                clearTimeout(timeoutId);
+            }
+        };
     }, [latestJob?.status, loadRepository]);
 
     async function handleStartAnalysis(force = false) {
@@ -328,7 +398,7 @@ export default function DashboardPage() {
                     <StatCard icon={GitBranch} label="Branch" value={repository.defaultBranch || 'main'} />
                 </div>
 
-                {/* Analysis stats (after job runs) */}
+                {/* Analysis stats */}
                 {latestJob?.stats && Object.keys(stats).length > 0 && (
                     <div>
                         <h2 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100 mb-3">Analysis results</h2>

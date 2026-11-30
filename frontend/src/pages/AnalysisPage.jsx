@@ -21,6 +21,9 @@ import RepositoryLayout from '../components/RepositoryLayout';
 
 const ACTIVE_STATUSES = new Set(['queued', 'processing']);
 
+const POLL_INTERVAL_MS = 10_000;
+const MAX_RETRY_INTERVAL_MS = 60_000;
+
 const STAGE_LABELS = {
     queued: 'Waiting to start',
     fetching_metadata: 'Fetching repository metadata',
@@ -31,6 +34,26 @@ const STAGE_LABELS = {
     failed: 'Analysis failed',
 };
 
+function getRetryDelayMs(error, fallbackDelay) {
+    const retryAfter = error?.response?.headers?.['retry-after'];
+
+    if (retryAfter) {
+        const seconds = Number(retryAfter);
+
+        if (Number.isFinite(seconds) && seconds > 0) {
+            return seconds * 1000;
+        }
+
+        const retryDate = Date.parse(retryAfter);
+
+        if (!Number.isNaN(retryDate)) {
+            return Math.max(1000, retryDate - Date.now());
+        }
+    }
+
+    return fallbackDelay;
+}
+
 export default function AnalysisPage() {
     const { repositoryId } = useParams();
 
@@ -39,9 +62,9 @@ export default function AnalysisPage() {
     const [loading, setLoading] = useState(true);
     const [starting, setStarting] = useState(false);
 
+    // Load repository and its latest job once per repository.
     useEffect(() => {
         let cancelled = false;
-        let timeoutId;
 
         async function loadStatus() {
             try {
@@ -50,70 +73,120 @@ export default function AnalysisPage() {
 
                 if (cancelled) return;
 
-                setRepository(data.repository);
-
-                const latestJob = data.latestJob;
-
-                if (!latestJob) {
-                    setJob(null);
-                    return;
+                setRepository(data.repository || null);
+                setJob(data.latestJob || null);
+            } catch (error) {
+                if (!cancelled) {
+                    toast.error(
+                        error.response?.data?.error?.message ||
+                        error.friendlyMessage ||
+                        'Unable to load analysis status.'
+                    );
                 }
-
-                setJob(latestJob);
-
-                // Backend uses 'queued' | 'processing' (not 'running')
-                if (ACTIVE_STATUSES.has(latestJob.status)) {
-                    timeoutId = setTimeout(pollStatus, 2000);
-                }
-
-                async function pollStatus() {
-                    if (cancelled) return;
-                    try {
-                        const statusResponse = await analysisApi.getJobStatus(
-                            repositoryId,
-                            latestJob._id
-                        );
-
-                        if (cancelled) return;
-
-                        const updated = statusResponse.data.data.job;
-                        setJob(updated);
-
-                        if (ACTIVE_STATUSES.has(updated.status)) {
-                            timeoutId = setTimeout(pollStatus, 2000);
-                        }
-                    } catch {
-                        if (!cancelled) {
-                            timeoutId = setTimeout(pollStatus, 4000);
-                        }
-                    }
-                }
-            } catch {
-                if (!cancelled) toast.error('Unable to load analysis status.');
             } finally {
-                if (!cancelled) setLoading(false);
+                if (!cancelled) {
+                    setLoading(false);
+                }
             }
         }
 
+        setLoading(true);
         loadStatus();
 
         return () => {
             cancelled = true;
-            clearTimeout(timeoutId);
         };
     }, [repositoryId]);
+
+    // Poll the current job. This also starts polling when a new job is created.
+    useEffect(() => {
+        if (!job?._id || !ACTIVE_STATUSES.has(job.status)) {
+            return undefined;
+        }
+
+        let cancelled = false;
+        let timeoutId = null;
+        let retryDelay = POLL_INTERVAL_MS;
+
+        const scheduleNextPoll = (delay) => {
+            if (cancelled) return;
+
+            timeoutId = setTimeout(pollJobStatus, delay);
+        };
+
+        const pollJobStatus = async () => {
+            if (cancelled) return;
+
+            try {
+                const response = await analysisApi.getJobStatus(
+                    repositoryId,
+                    job._id
+                );
+
+                if (cancelled) return;
+
+                const updatedJob = response.data.data.job;
+
+                setJob(updatedJob);
+                retryDelay = POLL_INTERVAL_MS;
+
+                if (ACTIVE_STATUSES.has(updatedJob.status)) {
+                    scheduleNextPoll(POLL_INTERVAL_MS);
+                }
+            } catch (error) {
+                if (cancelled) return;
+
+                retryDelay = Math.min(
+                    Math.max(retryDelay * 2, POLL_INTERVAL_MS),
+                    MAX_RETRY_INTERVAL_MS
+                );
+
+                const serverDelay = getRetryDelayMs(error, retryDelay);
+
+                scheduleNextPoll(
+                    Math.max(serverDelay, retryDelay)
+                );
+            }
+        };
+
+        scheduleNextPoll(POLL_INTERVAL_MS);
+
+        return () => {
+            cancelled = true;
+
+            if (timeoutId) {
+                clearTimeout(timeoutId);
+            }
+        };
+    }, [repositoryId, job?._id, job?.status]);
 
     async function handleStartAnalysis(force = false) {
         try {
             setStarting(true);
-            const response = await analysisApi.startAnalysis(repositoryId, force);
+
+            const response = await analysisApi.startAnalysis(
+                repositoryId,
+                force
+            );
+
             const data = response.data.data;
-            if (data.job) setJob(data.job);
-            toast.success(data.alreadyRunning ? 'Analysis already running.' : 'Analysis started.');
-        } catch (err) {
+
+            if (data.job) {
+                setJob(data.job);
+            }
+
+            if (data.reused) {
+                toast.success('Repository analysis is already completed.');
+            } else if (data.alreadyRunning) {
+                toast.success('Analysis is already running.');
+            } else {
+                toast.success('Analysis started.');
+            }
+        } catch (error) {
             toast.error(
-                err.response?.data?.error?.message ||
-                err.friendlyMessage ||
+                error.response?.data?.error?.message ||
+                error.response?.data?.message ||
+                error.friendlyMessage ||
                 'Could not start analysis.'
             );
         } finally {
@@ -121,36 +194,58 @@ export default function AnalysisPage() {
         }
     }
 
-    const progress = Math.min(100, Math.max(0, Number(job?.progress || 0)));
+    const progress = Math.min(
+        100,
+        Math.max(0, Number(job?.progress || 0))
+    );
+
     const isActive = job && ACTIVE_STATUSES.has(job.status);
     const stats = job?.stats || {};
 
-    const stageLabel = STAGE_LABELS[job?.currentStage] || job?.currentStage || 'Waiting for processing';
+    const stageLabel =
+        STAGE_LABELS[job?.currentStage] ||
+        job?.currentStage ||
+        'Waiting for processing';
 
     return (
         <RepositoryLayout repositoryName={repository?.fullName}>
             <div className="max-w-3xl mx-auto space-y-6 p-6">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                     <div>
-                        <p className="text-xs font-semibold tracking-widest text-neutral-400 uppercase mb-1">Repository processing</p>
-                        <h1 className="text-2xl font-bold text-neutral-900 dark:text-neutral-100">Analysis</h1>
+                        <p className="text-xs font-semibold tracking-widest text-neutral-400 uppercase mb-1">
+                            Repository processing
+                        </p>
+                        <h1 className="text-2xl font-bold text-neutral-900 dark:text-neutral-100">
+                            Analysis
+                        </h1>
                         <p className="text-sm text-neutral-600 dark:text-neutral-400 mt-1">
                             Track Bodhi's repository indexing job in real time.
                         </p>
                     </div>
 
-                    {!isActive && (
+                    {!isActive && !loading && (
                         <button
                             className="btn-primary"
-                            onClick={() => handleStartAnalysis(job?.status === 'completed')}
+                            onClick={() =>
+                                handleStartAnalysis(job?.status === 'completed')
+                            }
                             disabled={starting}
                         >
                             {starting ? (
-                                <><LoaderCircle size={14} className="animate-spin" /> Starting...</>
+                                <>
+                                    <LoaderCircle size={14} className="animate-spin" />
+                                    Starting...
+                                </>
                             ) : job?.status === 'completed' ? (
-                                <><RefreshCw size={14} /> Reanalyze</>
+                                <>
+                                    <RefreshCw size={14} />
+                                    Reanalyze
+                                </>
                             ) : (
-                                <><Play size={14} /> Start analysis</>
+                                <>
+                                    <Play size={14} />
+                                    Start analysis
+                                </>
                             )}
                         </button>
                     )}
@@ -159,7 +254,9 @@ export default function AnalysisPage() {
                 <div className="card p-5">
                     <div className="flex items-center gap-3 mb-2">
                         <Activity size={18} className="text-neutral-500" />
-                        <strong className="text-sm text-neutral-900 dark:text-neutral-100">Analysis status</strong>
+                        <strong className="text-sm text-neutral-900 dark:text-neutral-100">
+                            Analysis status
+                        </strong>
                     </div>
 
                     {loading ? (
@@ -172,8 +269,22 @@ export default function AnalysisPage() {
                             <p className="text-neutral-500 dark:text-neutral-400 mb-4">
                                 No analysis job found. Start analysis from the overview page or use the button above.
                             </p>
-                            <button className="btn-primary" onClick={() => handleStartAnalysis(false)} disabled={starting}>
-                                <Play size={14} /> Start analysis
+                            <button
+                                className="btn-primary"
+                                onClick={() => handleStartAnalysis(false)}
+                                disabled={starting}
+                            >
+                                {starting ? (
+                                    <>
+                                        <LoaderCircle size={14} className="animate-spin" />
+                                        Starting...
+                                    </>
+                                ) : (
+                                    <>
+                                        <Play size={14} />
+                                        Start analysis
+                                    </>
+                                )}
                             </button>
                         </div>
                     ) : (
@@ -189,9 +300,13 @@ export default function AnalysisPage() {
 
                                 <div>
                                     <p className="font-semibold text-neutral-900 dark:text-neutral-100 capitalize">
-                                        {job.status === 'processing' ? 'In progress' : job.status}
+                                        {job.status === 'processing'
+                                            ? 'In progress'
+                                            : job.status}
                                     </p>
-                                    <p className="text-xs text-neutral-500 dark:text-neutral-400">{stageLabel}</p>
+                                    <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                                        {stageLabel}
+                                    </p>
                                 </div>
                             </div>
 
@@ -220,12 +335,17 @@ export default function AnalysisPage() {
                             {job.startedAt && (
                                 <div className="grid grid-cols-2 gap-2 text-xs text-neutral-500 dark:text-neutral-400">
                                     <div>
-                                        <span className="block font-medium text-neutral-700 dark:text-neutral-300">Started</span>
+                                        <span className="block font-medium text-neutral-700 dark:text-neutral-300">
+                                            Started
+                                        </span>
                                         {new Date(job.startedAt).toLocaleString()}
                                     </div>
+
                                     {job.completedAt && (
                                         <div>
-                                            <span className="block font-medium text-neutral-700 dark:text-neutral-300">Completed</span>
+                                            <span className="block font-medium text-neutral-700 dark:text-neutral-300">
+                                                Completed
+                                            </span>
                                             {new Date(job.completedAt).toLocaleString()}
                                         </div>
                                     )}
@@ -238,21 +358,52 @@ export default function AnalysisPage() {
                 {/* Stats after job runs */}
                 {job?.stats && Object.keys(stats).length > 0 && (
                     <div>
-                        <h2 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100 mb-3">Analysis results</h2>
+                        <h2 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100 mb-3">
+                            Analysis results
+                        </h2>
+
                         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                             {[
-                                { label: 'Files discovered', value: stats.filesDiscovered ?? 0, icon: FileCode2 },
-                                { label: 'Files parsed', value: stats.filesParsed ?? 0, icon: Code2 },
-                                { label: 'Parse failures', value: stats.filesFailed ?? 0, icon: AlertCircle },
-                                { label: 'Symbols extracted', value: stats.symbolsExtracted ?? 0, icon: Code2 },
-                                { label: 'Relationships', value: stats.relationshipsExtracted ?? 0, icon: Network },
+                                {
+                                    label: 'Files discovered',
+                                    value: stats.filesDiscovered ?? 0,
+                                    icon: FileCode2,
+                                },
+                                {
+                                    label: 'Files parsed',
+                                    value: stats.filesParsed ?? 0,
+                                    icon: Code2,
+                                },
+                                {
+                                    label: 'Parse failures',
+                                    value: stats.filesFailed ?? 0,
+                                    icon: AlertCircle,
+                                },
+                                {
+                                    label: 'Symbols extracted',
+                                    value: stats.symbolsExtracted ?? 0,
+                                    icon: Code2,
+                                },
+                                {
+                                    label: 'Relationships',
+                                    value: stats.relationshipsExtracted ?? 0,
+                                    icon: Network,
+                                },
                             ].map(({ label, value, icon: Icon }) => (
-                                <article key={label} className="card p-4 flex items-center gap-3">
+                                <article
+                                    key={label}
+                                    className="card p-4 flex items-center gap-3"
+                                >
                                     <div className="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-800 shrink-0">
-                                        <Icon size={16} className="text-neutral-600 dark:text-neutral-400" />
+                                        <Icon
+                                            size={16}
+                                            className="text-neutral-600 dark:text-neutral-400"
+                                        />
                                     </div>
                                     <div>
-                                        <p className="text-xs text-neutral-500 dark:text-neutral-400">{label}</p>
+                                        <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                                            {label}
+                                        </p>
                                         <p className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
                                             {Number(value).toLocaleString()}
                                         </p>
@@ -265,10 +416,16 @@ export default function AnalysisPage() {
 
                 {job?.status === 'completed' && (
                     <div className="flex gap-3">
-                        <Link to={`/repositories/${repositoryId}`} className="btn-primary">
+                        <Link
+                            to={`/repositories/${repositoryId}`}
+                            className="btn-primary"
+                        >
                             View overview
                         </Link>
-                        <Link to={`/repositories/${repositoryId}/explorer`} className="btn-secondary">
+                        <Link
+                            to={`/repositories/${repositoryId}/explorer`}
+                            className="btn-secondary"
+                        >
                             Explore files
                         </Link>
                     </div>
