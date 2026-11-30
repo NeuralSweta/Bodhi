@@ -1,19 +1,34 @@
-const express = require("express");
+const env = require("./src/config/env");
+const { connectDatabase, disconnectDatabase } = require("./src/config/db");
+const { logger } = require("./src/utils/logger");
+const app = require("./src/app");
 
-// Import repository routes
-const repositoryRoutes = require("./routes/repositoryRoutes");
+// Ensure background job processor is registered on boot
+require("./src/modules/analysis/analysis.service");
 
-const app = express();
+const startServer = async () => {
+    try {
+        await connectDatabase();
+    } catch (error) {
+        logger.error("Initial MongoDB connection failed; starting HTTP server with DB unavailable", {
+            message: error.message
+        });
+    }
 
-const PORT = 5000;
+    const server = app.listen(env.PORT, () => {
+        logger.info(`Bodhi server is running on port ${env.PORT} (${env.NODE_ENV})`);
+    });
 
-// Middleware to parse JSON request bodies
-app.use(express.json());
+    const shutdown = async (signal) => {
+        logger.info(`Received ${signal}, shutting down gracefully`);
+        server.close(async () => {
+            await disconnectDatabase();
+            process.exit(0);
+        });
+    };
 
-// Connect repository routes
-app.use("/api/repository", repositoryRoutes);
+    process.on("SIGINT", () => shutdown("SIGINT"));
+    process.on("SIGTERM", () => shutdown("SIGTERM"));
+};
 
-// Start server
-app.listen(PORT, () => {
-    console.log(`Bodhi server is running on port ${PORT}`);
-});
+startServer();

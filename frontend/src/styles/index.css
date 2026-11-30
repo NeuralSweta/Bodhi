@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --toast-bg: #1e293b;
+    --toast-fg: #f1f5f9;
+    --toast-border: #334155;
+  }
+  html.light {
+    --toast-bg: #ffffff;
+    --toast-fg: #0f172a;
+    --toast-border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-white dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-neutral-300 dark:bg-neutral-700 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-neutral-400 dark:bg-neutral-600; }
+}
+
+@layer components {
+  .card {
+    @apply bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl;
+  }
+  .input-base {
+    @apply w-full bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700
+      text-neutral-900 dark:text-neutral-100 placeholder-neutral-400 dark:placeholder-neutral-500
+      rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-accent-500
+      focus:border-transparent transition-colors;
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium
+      bg-accent-600 hover:bg-accent-500 text-white transition-colors
+      disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium
+      bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700
+      text-neutral-700 dark:text-neutral-300 transition-colors
+      disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+  .sidebar-link {
+    @apply flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium
+      text-neutral-600 dark:text-neutral-400
+      hover:bg-neutral-100 dark:hover:bg-neutral-800
+      hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors cursor-pointer;
+  }
+  .sidebar-link.active {
+    @apply bg-accent-50 dark:bg-accent-950/30 text-accent-700 dark:text-accent-400;
+  }
+  .skeleton {
+    @apply animate-pulse bg-neutral-200 dark:bg-neutral-800 rounded;
+  }
+}

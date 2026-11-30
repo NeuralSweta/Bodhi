@@ -1,59 +1,103 @@
+const axios = require("axios");
+const env = require("../src/config/env");
+const ApiError = require("../src/utils/ApiError");
+
+const githubClient = axios.create({
+    baseURL: "https://api.github.com",
+    timeout: env.GITHUB_TIMEOUT_MS,
+    headers: {
+        Accept: "application/vnd.github+json",
+        "User-Agent": "Bodhi-Repo-Intelligence",
+        ...(env.GITHUB_TOKEN ? { Authorization: `Bearer ${env.GITHUB_TOKEN}` } : {})
+    }
+});
+
+const handleGitHubError = (error, fallbackMessage) => {
+    if (error instanceof ApiError) {
+        return error;
+    }
+
+    if (error.code === "ECONNABORTED") {
+        return new ApiError(504, "GitHub API request timed out", "GITHUB_TIMEOUT");
+    }
+
+    const status = error.response?.status;
+    if (status === 404) {
+        return new ApiError(404, "Repository or resource not found on GitHub", "GITHUB_NOT_FOUND");
+    }
+    if (status === 401) {
+        return new ApiError(502, "GitHub API authentication failed", "GITHUB_AUTH_ERROR");
+    }
+    if (status === 403 || status === 429) {
+        const remaining = error.response?.headers?.["x-ratelimit-remaining"];
+        if (remaining === "0" || status === 429) {
+            return new ApiError(
+                429,
+                "GitHub API rate limit exceeded. Configure GITHUB_TOKEN in backend/.env for higher limits.",
+                "GITHUB_RATE_LIMIT"
+            );
+        }
+        return new ApiError(403, "Access to this GitHub resource was forbidden", "GITHUB_FORBIDDEN");
+    }
+
+    return new ApiError(502, fallbackMessage, "GITHUB_API_ERROR");
+};
+
 const fetchRepositoryDetails = async (owner, repo) => {
-
-    const apiUrl = `https://api.github.com/repos/${owner}/${repo}`;
-
-    const response = await fetch(apiUrl);
-
-    if (!response.ok) {
-        throw new Error("Failed to fetch repository details from GitHub");
+    try {
+        const { data } = await githubClient.get(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`);
+        return data;
+    } catch (error) {
+        throw handleGitHubError(error, "Failed to fetch repository details from GitHub");
     }
-
-    const data = await response.json();
-
-    return data;
 };
+
+const fetchBranchCommitSha = async (owner, repo, branch) => {
+    try {
+        const { data } = await githubClient.get(
+            `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/branches/${encodeURIComponent(branch)}`
+        );
+        return data?.commit?.sha || null;
+    } catch {
+        return null;
+    }
+};
+
 const fetchRepositoryTree = async (owner, repo, branch) => {
-
-    const apiUrl = `https://api.github.com/repos/${owner}/${repo}/git/trees/${branch}?recursive=1`;
-
-    const response = await fetch(apiUrl);
-
-    if (!response.ok) {
-        throw new Error("Failed to fetch repository file structure");
+    try {
+        const { data } = await githubClient.get(
+            `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/git/trees/${encodeURIComponent(branch)}?recursive=1`
+        );
+        return data;
+    } catch (error) {
+        throw handleGitHubError(error, "Failed to fetch repository file structure");
     }
-
-    const data = await response.json();
-
-    return data;
 };
-
 
 const fetchRepositoryFileContent = async (owner, repo, path, branch) => {
-
     const encodedPath = path
         .split("/")
-        .map(segment => encodeURIComponent(segment))
+        .map((segment) => encodeURIComponent(segment))
         .join("/");
 
-    const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${encodedPath}?ref=${encodeURIComponent(branch)}`;
+    try {
+        const { data } = await githubClient.get(
+            `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodedPath}?ref=${encodeURIComponent(branch)}`
+        );
 
-    const response = await fetch(apiUrl);
+        if (data.type !== "file" || data.encoding !== "base64" || typeof data.content !== "string") {
+            throw new ApiError(422, "File content is unavailable or unsupported", "UNSUPPORTED_FILE_CONTENT");
+        }
 
-    if (!response.ok) {
-        throw new Error("Failed to fetch repository file content");
+        return Buffer.from(data.content, "base64").toString("utf8");
+    } catch (error) {
+        throw handleGitHubError(error, "Failed to fetch repository file content");
     }
-
-    const data = await response.json();
-
-    if (data.type !== "file" || data.encoding !== "base64" || !data.content) {
-        throw new Error("File content is unavailable or unsupported");
-    }
-
-    return Buffer.from(data.content, "base64").toString("utf8");
 };
 
 module.exports = {
     fetchRepositoryDetails,
+    fetchBranchCommitSha,
     fetchRepositoryTree,
-     fetchRepositoryFileContent
+    fetchRepositoryFileContent
 };

@@ -1,80 +1,29 @@
-
-const {
-    analyzeRepositoryStructure
-} = require("../services/repositoryAnalyzer");
-
-
+const { analyzeRepositoryStructure } = require("../services/repositoryAnalyzer");
 const { buildFileTree } = require("../services/treeBuilder");
-
 const {
     fetchRepositoryDetails,
     fetchRepositoryTree,
-      fetchRepositoryFileContent
+    fetchRepositoryFileContent
 } = require("../services/githubService");
-
 const { analyzeImportantFiles } = require("../services/fileAnalyzer");
-
-
-const {
-    analyzeTechnologyStack
-} = require("../services/technologyAnalyzer");
-
+const { analyzeTechnologyStack } = require("../services/technologyAnalyzer");
+const { parseGitHubRepoUrl } = require("../src/utils/githubUrl");
 
 const analyzeRepository = async (req, res) => {
-    const { repoUrl } = req.body;
-
-    // 1. Check whether URL is provided
-    if (!repoUrl) {
-        return res.status(400).json({
-            success: false,
-            message: "GitHub repository URL is required"
-        });
-    }
-
-    // 2. Validate URL format
-    let parsedUrl;
-
+    let parsedRepo;
     try {
-        parsedUrl = new URL(repoUrl);
+        parsedRepo = parseGitHubRepoUrl(req.body?.repoUrl);
     } catch (error) {
-        return res.status(400).json({
+        return res.status(error.statusCode || 400).json({
             success: false,
-            message: "Invalid URL format"
+            message: error.message
         });
     }
 
-    // 3. Validate GitHub domain
-    if (
-        parsedUrl.protocol !== "https:" ||
-        parsedUrl.hostname !== "github.com"
-    ) {
-        return res.status(400).json({
-            success: false,
-            message: "Please provide a valid GitHub URL"
-        });
-    }
+    const { owner, repo } = parsedRepo;
 
-    // 4. Extract owner and repository name
-    const pathParts = parsedUrl.pathname
-        .split("/")
-        .filter(Boolean);
-
-    if (pathParts.length !== 2) {
-        return res.status(400).json({
-            success: false,
-            message: "Invalid GitHub repository URL"
-        });
-    }
-
-    const owner = pathParts[0];
-    const repo = pathParts[1].replace(/\.git$/, "");
-
-    // 5. Fetch repository details and build file tree
     try {
-        const repositoryData = await fetchRepositoryDetails(
-            owner,
-            repo
-        );
+        const repositoryData = await fetchRepositoryDetails(owner, repo);
 
         const treeData = await fetchRepositoryTree(
             owner,
@@ -82,40 +31,29 @@ const analyzeRepository = async (req, res) => {
             repositoryData.default_branch
         );
 
-        // Fetch root package.json if it exists
-let packageJsonContent = null;
+        let packageJsonContent = null;
 
-const packageJsonExists = treeData.tree.some(
-    (entry) => entry.path === "package.json" && entry.type === "blob"
-);
+        const packageJsonExists = treeData.tree.some(
+            (entry) => entry.path === "package.json" && entry.type === "blob"
+        );
 
-if (packageJsonExists) {
-    packageJsonContent = await fetchRepositoryFileContent(
-        owner,
-        repo,
-        "package.json",
-        repositoryData.default_branch
-    );
-}
+        if (packageJsonExists) {
+            packageJsonContent = await fetchRepositoryFileContent(
+                owner,
+                repo,
+                "package.json",
+                repositoryData.default_branch
+            );
+        }
 
-// Analyze the technologies used in the repository
-const technologyStack = analyzeTechnologyStack(packageJsonContent);
-
-
-        // Convert flat GitHub file list into nested structure
+        const technologyStack = analyzeTechnologyStack(packageJsonContent);
         const structuredTree = buildFileTree(treeData.tree);
-      // calculate repository statistics based on the structured tree  
-      const repositoryAnalysis = analyzeRepositoryStructure(treeData.tree);
+        const repositoryAnalysis = analyzeRepositoryStructure(treeData.tree);
+        const importantFiles = analyzeImportantFiles(treeData.tree);
 
-      // Identify important files
-const importantFiles = analyzeImportantFiles(treeData.tree);
-
-
-        // 6. Send response
         return res.status(200).json({
             success: true,
             message: "Repository details and file structure fetched successfully",
-
             repository: {
                 name: repositoryData.name,
                 fullName: repositoryData.full_name,
@@ -124,16 +62,13 @@ const importantFiles = analyzeImportantFiles(treeData.tree);
                 stars: repositoryData.stargazers_count,
                 defaultBranch: repositoryData.default_branch
             },
-
             fileTree: structuredTree,
             analysis: repositoryAnalysis,
-            importantFiles: importantFiles,
-            technologyStack: technologyStack
-            
+            importantFiles,
+            technologyStack
         });
-
     } catch (error) {
-        return res.status(500).json({
+        return res.status(error.statusCode || 500).json({
             success: false,
             message: error.message
         });

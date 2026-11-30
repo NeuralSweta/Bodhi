@@ -18,13 +18,12 @@ const buildFileTree = (entries) => {
             );
 
             if (!child) {
+                const isFile = i === parts.length - 1 && entry.type === "blob";
                 child = {
                     name: part,
                     path: parts.slice(0, i + 1).join("/"),
-                    type: i === parts.length - 1 && entry.type === "blob"
-                        ? "file"
-                        : "folder",
-                    children: []
+                    type: isFile ? "file" : "folder",
+                    ...(isFile ? {} : { children: [] })
                 };
 
                 current.children.push(child);

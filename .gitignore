@@ -69,3 +69,7 @@ Desktop.ini
 *.tmp
 *.bak
 *.swp
+
+# Local backups and project archives
+Bodhi-source.zip
+frontend-backup-2026-11-30/
