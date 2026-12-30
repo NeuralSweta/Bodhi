@@ -1,0 +1,92 @@
+{
+  "datasetName": "mentor-grounding-v1",
+  "datasetVersion": "1.0.0",
+  "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+  "indexVersion": 3,
+  "provider": "groq",
+  "configuredModel": "openai/gpt-oss-120b",
+  "compactContext": true,
+  "repositoryFullName": "NeuralSweta/Bodhi",
+  "configuredFastModel": "openai/gpt-oss-20b",
+  "resumedFrom": null,
+  "timestamp": "2026-12-29T13:57:52.321Z",
+  "stoppedReason": null,
+  "counts": {
+    "total": 12,
+    "attempted": 1,
+    "completed": 1,
+    "failed": 0,
+    "blocked": 0,
+    "skipped": 0
+  },
+  "metrics": {
+    "requiredEvidenceMatched": 1,
+    "requiredEvidenceTotal": 1,
+    "validCitations": 2,
+    "fabricatedCitations": 0,
+    "graphRoutingMatches": 1,
+    "abstentionCorrect": 0,
+    "abstentionTotal": 0,
+    "avgLatencyMs": 1549,
+    "tokenUsage": {
+      "reportedCases": 1,
+      "promptTokens": 4116,
+      "completionTokens": 389,
+      "totalTokens": 4505
+    }
+  },
+  "results": [
+    {
+      "id": "MG-01",
+      "category": "exact_symbol_location",
+      "supportStatus": "supported",
+      "query": "Where is ApiError defined and what parameters does its constructor accept?",
+      "status": "completed",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "fallbackFrom": null,
+      "latencyMs": 1549,
+      "usage": {
+        "queue_time": 0.319305748,
+        "prompt_tokens": 4116,
+        "prompt_time": 0.158989688,
+        "completion_tokens": 389,
+        "completion_time": 0.5625843,
+        "total_tokens": 4505,
+        "total_time": 0.721573988,
+        "completion_tokens_details": {
+          "reasoning_tokens": 274
+        }
+      },
+      "answer": "**Location** – `ApiError` is defined in `backend/src/utils/ApiError.js` (`backend/src/utils/ApiError.js:1-10`).【direct_ast】  \n\n**Constructor signature** – Its constructor is declared as `constructor(statusCode, message, code = \"API_ERROR\", details = null)`; it therefore requires a `statusCode` and a `message`, and optionally accepts a `code` (default `\"API_ERROR\"`) and `details` (default `null`).【direct_ast】",
+      "evaluation": {
+        "retrievedFileCount": 8,
+        "retrievedFiles": [
+          "backend/src/utils/ApiError.js",
+          "backend/services/githubService.js",
+          "backend/src/middleware/errorHandler.js",
+          "backend/src/utils/githubUrl.js",
+          "backend/src/modules/analysis/analysis.service.js",
+          "backend/src/middleware/validateRequest.js",
+          "backend/src/modules/mentor/mentor.service.js",
+          "backend/services/technologyAnalyzer.js"
+        ],
+        "staticIntelligenceAttached": false,
+        "expectsGraphIntelligence": false,
+        "graphRoutingMatch": true,
+        "requiredEvidenceMatched": 1,
+        "requiredEvidenceTotal": 1,
+        "validCitationCount": 2,
+        "validCitations": [
+          "backend/src/utils/ApiError.js"
+        ],
+        "echoedMissingPaths": [],
+        "fabricatedCitationCount": 0,
+        "fabricatedCitations": [],
+        "abstained": false,
+        "abstentionCorrect": null,
+        "claimLevelStatus": "manual_review_required"
+      }
+    }
+  ]
+}

@@ -15,6 +15,22 @@ const getNodeLineRange = (node) => ({
     endLine: Math.max(node.startPosition.row + 1, node.endPosition.row + 1)
 });
 
+const getLeadingDocComment = (node) => {
+    const prev = node.previousNamedSibling;
+    if (prev && prev.type === "comment") {
+        const gap = node.startPosition.row - prev.endPosition.row;
+        if (gap <= 2) {
+            return prev.text
+                .replace(/^\/\*\*?|\*\/$/g, "")
+                .replace(/^\s*\*\s?/gm, "")
+                .replace(/^\/\/\s?/gm, "")
+                .trim()
+                .slice(0, 400);
+        }
+    }
+    return "";
+};
+
 const buildFunctionSignature = (name, fnNode, isAsyncOverride = false) => {
     const paramsNode = fnNode.childForFieldName("parameters") || fnNode.childForFieldName("parameter");
     const paramsText = paramsNode ? paramsNode.text.replace(/\s+/g, " ").trim() : "()";
@@ -35,7 +51,6 @@ const collectCommonJsExports = (rootNode) => {
                 const obj = left.childForFieldName("object");
                 const prop = left.childForFieldName("property");
 
-                // module.exports = Foo or module.exports = { a, b }
                 if (obj?.text === "module" && prop?.text === "exports" && right) {
                     if (right.type === "identifier") {
                         exportedNames.add(right.text);
@@ -56,7 +71,6 @@ const collectCommonJsExports = (rootNode) => {
                     }
                 }
 
-                // exports.foo = foo or exports.foo = () => ...
                 if (obj?.text === "exports" && prop) {
                     exportedNames.add(prop.text);
                     if (right?.type === "identifier") {
@@ -113,9 +127,11 @@ const extractNamedExports = (rootNode) => {
     return exported;
 };
 
+const HTTP_METHODS = new Set(["get", "post", "put", "patch", "delete", "use", "all"]);
+
 /**
  * Extracts functions, classes, methods, interfaces, type aliases, imports,
- * and class inheritance from a Tree-sitter JS/JSX/TS/TSX AST.
+ * heritage, and static call/route evidence from a Tree-sitter JS/JSX/TS/TSX AST.
  */
 const extractFromTree = (tree, languageName) => {
     const rootNode = tree.rootNode;
@@ -125,7 +141,10 @@ const extractFromTree = (tree, languageName) => {
     const symbols = [];
     const imports = [];
     const heritage = [];
+    const calls = [];
+    const routes = [];
     const seenImportKeys = new Set();
+    const seenCallKeys = new Set();
 
     const addImport = (specifier, kind, node) => {
         if (!specifier || typeof specifier !== "string") {
@@ -157,20 +176,27 @@ const extractFromTree = (tree, languageName) => {
                 continue;
             }
             const { startLine, endLine } = getNodeLineRange(member);
+            const isPrivate = methodName.startsWith("_") || methodName.startsWith("#");
             symbols.push({
                 name: `${className}.${methodName}`,
                 type: "method",
                 language: languageName,
                 signature: buildFunctionSignature(methodName, member),
+                parentSymbol: className,
+                visibility: isPrivate ? "private" : (classExported ? "public" : "internal"),
+                docComment: getLeadingDocComment(member),
                 startLine,
                 endLine,
-                exported: classExported
+                exported: classExported,
+                parseMethod: "ast"
             });
         }
     };
 
-    const walk = (node, depth = 0) => {
-        // 1. ES module imports: import ... from "..."
+    const walk = (node, depth = 0, enclosingSymbol = null) => {
+        let nextEnclosing = enclosingSymbol;
+
+        // 1. ES module imports
         if (node.type === "import_statement") {
             const sourceNode = node.childForFieldName("source");
             if (sourceNode) {
@@ -178,7 +204,7 @@ const extractFromTree = (tree, languageName) => {
             }
         }
 
-        // 2. ES module re-exports: export { ... } from "..."
+        // 2. ES module re-exports
         if (node.type === "export_statement") {
             const sourceNode = node.childForFieldName("source");
             if (sourceNode) {
@@ -186,17 +212,70 @@ const extractFromTree = (tree, languageName) => {
             }
         }
 
-        // 3. CommonJS require("...") and dynamic import("...")
+        // 3. CommonJS require, dynamic import, route mounts, and static calls
         if (node.type === "call_expression") {
             const fnNode = node.childForFieldName("function");
             const argsNode = node.childForFieldName("arguments");
             const fnText = fnNode?.text;
+            const line = node.startPosition.row + 1;
+
             if ((fnText === "require" || fnNode?.type === "import") && argsNode) {
                 const firstArg = argsNode.namedChildren[0];
                 if (firstArg && (firstArg.type === "string" || firstArg.type === "template_string")) {
                     const value = stripQuotes(firstArg.text);
                     if (!value.includes("${")) {
                         addImport(value, fnText === "require" ? "cjs_require" : "dynamic_import", node);
+                    }
+                }
+            } else if (fnNode && argsNode) {
+                if (fnNode.type === "member_expression") {
+                    const objNode = fnNode.childForFieldName("object");
+                    const propNode = fnNode.childForFieldName("property");
+                    const methodName = propNode?.text;
+                    const objName = objNode?.text;
+
+                    if (
+                        methodName &&
+                        HTTP_METHODS.has(methodName) &&
+                        objName &&
+                        /router|app/i.test(objName) &&
+                        argsNode.namedChildren.length >= 1
+                    ) {
+                        const firstArg = argsNode.namedChildren[0];
+                        if (firstArg.type === "string" || firstArg.type === "template_string") {
+                            routes.push({
+                                method: methodName.toUpperCase(),
+                                path: stripQuotes(firstArg.text),
+                                line,
+                                target: argsNode.namedChildren[argsNode.namedChildren.length - 1]?.text?.slice(0, 80) || ""
+                            });
+                        }
+                    }
+
+                    if (objName && methodName && objName.length < 40 && !["console", "Math", "JSON", "Object", "Array", "Promise"].includes(objName)) {
+                        const callKey = `${enclosingSymbol || "<module>"}->${objName}.${methodName}:${line}`;
+                        if (!seenCallKeys.has(callKey) && calls.length < 150) {
+                            seenCallKeys.add(callKey);
+                            calls.push({
+                                caller: enclosingSymbol,
+                                callee: `${objName}.${methodName}`,
+                                bareCallee: methodName,
+                                receiver: objName,
+                                line
+                            });
+                        }
+                    }
+                } else if (fnNode.type === "identifier" && fnText !== "require") {
+                    const callKey = `${enclosingSymbol || "<module>"}->${fnText}:${line}`;
+                    if (!seenCallKeys.has(callKey) && calls.length < 150) {
+                        seenCallKeys.add(callKey);
+                        calls.push({
+                            caller: enclosingSymbol,
+                            callee: fnText,
+                            bareCallee: fnText,
+                            receiver: null,
+                            line
+                        });
                     }
                 }
             }
@@ -208,15 +287,21 @@ const extractFromTree = (tree, languageName) => {
             const name = nameNode ? nameNode.text : null;
             if (name) {
                 const { startLine, endLine } = getNodeLineRange(node);
+                const exported = isExportedName(name, node);
                 symbols.push({
                     name,
                     type: "function",
                     language: languageName,
                     signature: buildFunctionSignature(name, node),
+                    parentSymbol: null,
+                    visibility: exported ? "public" : "internal",
+                    docComment: getLeadingDocComment(node),
                     startLine,
                     endLine,
-                    exported: isExportedName(name, node)
+                    exported,
+                    parseMethod: "ast"
                 });
+                nextEnclosing = name;
             }
         }
 
@@ -232,9 +317,13 @@ const extractFromTree = (tree, languageName) => {
                     type: "class",
                     language: languageName,
                     signature: `class ${className}`,
+                    parentSymbol: null,
+                    visibility: exported ? "public" : "internal",
+                    docComment: getLeadingDocComment(node),
                     startLine,
                     endLine,
-                    exported
+                    exported,
+                    parseMethod: "ast"
                 });
 
                 const heritageNode = node.namedChildren.find((c) => c.type === "class_heritage");
@@ -246,6 +335,7 @@ const extractFromTree = (tree, languageName) => {
                         heritage.push({
                             className,
                             baseName: baseId.text,
+                            kind: "extends",
                             line: heritageNode.startPosition.row + 1
                         });
                     }
@@ -253,6 +343,7 @@ const extractFromTree = (tree, languageName) => {
 
                 const bodyNode = node.childForFieldName("body");
                 visitClassBody(className, bodyNode, exported);
+                nextEnclosing = className;
             }
         }
 
@@ -268,18 +359,48 @@ const extractFromTree = (tree, languageName) => {
                 if (!nameNode || nameNode.type !== "identifier" || !valueNode) {
                     continue;
                 }
+                let fnValueNode = null;
                 if (valueNode.type === "arrow_function" || valueNode.type === "function_expression" || valueNode.type === "function") {
+                    fnValueNode = valueNode;
+                } else if (valueNode.type === "call_expression") {
+                    // Single-argument higher-order wrapper, e.g. const getUser = asyncHandler(async (req, res) => { ... })
+                    const calleeNode = valueNode.childForFieldName("function");
+                    const argsNode = valueNode.childForFieldName("arguments");
+                    if (
+                        calleeNode?.type === "identifier" &&
+                        calleeNode.text !== "require" &&
+                        argsNode?.namedChildren?.length === 1
+                    ) {
+                        const wrapped = argsNode.namedChildren[0];
+                        if (
+                            wrapped &&
+                            (wrapped.type === "arrow_function" ||
+                                wrapped.type === "function_expression" ||
+                                wrapped.type === "function")
+                        ) {
+                            fnValueNode = wrapped;
+                        }
+                    }
+                }
+
+                if (fnValueNode) {
                     const name = nameNode.text;
                     const { startLine, endLine } = getNodeLineRange(declarator);
+                    const isExported = exported || commonJsExports.has(name) || namedExports.has(name);
                     symbols.push({
                         name,
                         type: "function",
                         language: languageName,
-                        signature: buildFunctionSignature(name, valueNode),
+                        signature: buildFunctionSignature(name, fnValueNode),
+                        parentSymbol: null,
+                        visibility: isExported ? "public" : "internal",
+                        docComment: getLeadingDocComment(node),
                         startLine,
                         endLine,
-                        exported: exported || commonJsExports.has(name) || namedExports.has(name)
+                        exported: isExported,
+                        parseMethod: "ast"
                     });
+                    nextEnclosing = name;
                 }
             }
         }
@@ -290,29 +411,38 @@ const extractFromTree = (tree, languageName) => {
             if (nameNode) {
                 const name = nameNode.text;
                 const { startLine, endLine } = getNodeLineRange(node);
+                const exported = isExportedName(name, node);
                 symbols.push({
                     name,
                     type: node.type === "interface_declaration" ? "interface" : "type_alias",
                     language: languageName,
                     signature: `${node.type === "interface_declaration" ? "interface" : "type"} ${name}`,
+                    parentSymbol: null,
+                    visibility: exported ? "public" : "internal",
+                    docComment: getLeadingDocComment(node),
                     startLine,
                     endLine,
-                    exported: isExportedName(name, node)
+                    exported,
+                    parseMethod: "ast"
                 });
             }
         }
 
         for (const child of node.namedChildren) {
-            walk(child, depth + 1);
+            walk(child, depth + 1, nextEnclosing);
         }
     };
 
-    walk(rootNode, 0);
+    walk(rootNode, 0, null);
 
     return {
         symbols,
         imports,
-        heritage
+        heritage,
+        calls,
+        routes,
+        hasSyntaxErrors: Boolean(rootNode.hasError),
+        parseMethod: "ast"
     };
 };
 

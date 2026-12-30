@@ -19,6 +19,12 @@ const analyzeSchema = {
         .default({ force: false })
 };
 
+const repoParamsSchema = {
+    params: z.object({
+        repositoryId: objectIdSchema
+    })
+};
+
 const jobParamsSchema = {
     params: z.object({
         repositoryId: objectIdSchema,
@@ -27,6 +33,8 @@ const jobParamsSchema = {
 };
 
 router.post("/analyze", validateRequest(analyzeSchema), analysisController.analyzeRepository);
+router.post("/analyze/cancel", validateRequest(repoParamsSchema), analysisController.cancelAnalysis);
+router.post("/reembed", validateRequest(repoParamsSchema), analysisController.reembedRepository);
 router.get("/jobs/:jobId", validateRequest(jobParamsSchema), analysisController.getJobStatus);
 
 module.exports = router;

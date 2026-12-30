@@ -9,6 +9,11 @@ const {
 } = require("../../../services/githubService");
 const { buildFileTree } = require("../../../services/treeBuilder");
 
+const buildVersionScope = (repository) =>
+    repository?.activeIndexVersion
+        ? { repositoryId: repository._id, indexVersion: repository.activeIndexVersion }
+        : { repositoryId: repository._id };
+
 const createOrGetRepository = async (repoUrl) => {
     const { owner, repo, normalizedUrl } = parseGitHubRepoUrl(repoUrl);
     const githubData = await fetchRepositoryDetails(owner, repo);
@@ -24,6 +29,7 @@ const createOrGetRepository = async (repoUrl) => {
         existing.defaultBranch = githubData.default_branch || "main";
         existing.primaryLanguage = githubData.language || null;
         existing.stars = githubData.stargazers_count ?? 0;
+        existing.repoSizeKb = githubData.size ?? existing.repoSizeKb ?? 0;
         await existing.save();
 
         const latestJob = await AnalysisJob.findOne({ repositoryId: existing._id })
@@ -47,6 +53,7 @@ const createOrGetRepository = async (repoUrl) => {
         defaultBranch: githubData.default_branch || "main",
         primaryLanguage: githubData.language || null,
         stars: githubData.stargazers_count ?? 0,
+        repoSizeKb: githubData.size ?? 0,
         indexingStatus: "pending"
     });
 
@@ -85,6 +92,9 @@ const enrichTreeNodes = (nodes, fileByPath) =>
                 category: meta?.category || "other",
                 importance: meta?.importance || "none",
                 parseStatus: meta?.parseStatus || "pending",
+                skipReason: meta?.skipReason || null,
+                chunkCoverage: meta?.chunkCoverage || "none",
+                isEntryPoint: Boolean(meta?.isEntryPoint),
                 size: meta?.size || 0
             };
         }
@@ -100,13 +110,14 @@ const getRepositoryTree = async (repositoryId, { search = "" } = {}) => {
         throw new ApiError(404, "Repository not found", "REPOSITORY_NOT_FOUND");
     }
 
-    const query = { repositoryId };
+    const query = buildVersionScope(repository);
     if (search) {
         const escaped = search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
         query.path = { $regex: escaped, $options: "i" };
     }
 
     const files = await RepositoryFile.find(query)
+        .select("_id path extension language category importance parseStatus skipReason chunkCoverage isEntryPoint size")
         .sort({ path: 1 })
         .lean();
 
@@ -119,6 +130,7 @@ const getRepositoryTree = async (repositoryId, { search = "" } = {}) => {
         fullName: repository.fullName,
         defaultBranch: repository.defaultBranch,
         indexingStatus: repository.indexingStatus,
+        activeIndexVersion: repository.activeIndexVersion || null,
         treeTruncated: repository.treeTruncated,
         totalMatchingFiles: files.length,
         fileTree,
@@ -132,13 +144,15 @@ const getRepositoryStatistics = async (repositoryId) => {
         throw new ApiError(404, "Repository not found", "REPOSITORY_NOT_FOUND");
     }
 
+    const matchScope = buildVersionScope(repository);
+
     const [categoryAgg, parseStatusAgg] = await Promise.all([
         RepositoryFile.aggregate([
-            { $match: { repositoryId: repository._id } },
+            { $match: matchScope },
             { $group: { _id: "$category", count: { $sum: 1 } } }
         ]),
         RepositoryFile.aggregate([
-            { $match: { repositoryId: repository._id } },
+            { $match: matchScope },
             { $group: { _id: "$parseStatus", count: { $sum: 1 } } }
         ])
     ]);
@@ -157,6 +171,7 @@ const getRepositoryStatistics = async (repositoryId) => {
         repositoryId: repository._id,
         fullName: repository.fullName,
         indexingStatus: repository.indexingStatus,
+        activeIndexVersion: repository.activeIndexVersion || null,
         indexedCommitSha: repository.indexedCommitSha,
         lastIndexedAt: repository.lastIndexedAt,
         totalFiles: repository.totalFiles,
@@ -172,6 +187,10 @@ const getRepositoryStatistics = async (repositoryId) => {
             developmentTools: []
         },
         importantFiles: repository.importantFiles || [],
+        entryPoints: repository.entryPoints || [],
+        architectureSummary: repository.architectureSummary || null,
+        indexingReport: repository.indexingReport || null,
+        embeddingMetadata: repository.embeddingMetadata || null,
         treeTruncated: Boolean(repository.treeTruncated)
     };
 };
@@ -182,7 +201,16 @@ const getRepositoryFileContent = async (repositoryId, filePath) => {
         throw new ApiError(404, "Repository not found", "REPOSITORY_NOT_FOUND");
     }
 
-    const fileRecord = await RepositoryFile.findOne({ repositoryId, path: filePath }).lean();
+    const normalizedPath = String(filePath || "").replace(/^\/+/, "");
+    const query = {
+        ...buildVersionScope(repository),
+        path: normalizedPath
+    };
+
+    const fileRecord = await RepositoryFile.findOne(query)
+        .select("+indexedContent")
+        .lean();
+
     if (!fileRecord) {
         throw new ApiError(404, "File not found in indexed repository", "FILE_NOT_FOUND");
     }
@@ -192,6 +220,17 @@ const getRepositoryFileContent = async (repositoryId, filePath) => {
     }
 
     const ref = repository.indexedCommitSha || repository.defaultBranch;
+
+    if (typeof fileRecord.indexedContent === "string" && fileRecord.indexedContent.length > 0) {
+        const { indexedContent, ...safeFile } = fileRecord;
+        return {
+            file: safeFile,
+            ref,
+            content: indexedContent,
+            cached: true
+        };
+    }
+
     const content = await fetchRepositoryFileContent(
         repository.owner,
         repository.name,
@@ -199,14 +238,17 @@ const getRepositoryFileContent = async (repositoryId, filePath) => {
         ref
     );
 
+    const { indexedContent: _ignored, ...safeFile } = fileRecord;
     return {
-        file: fileRecord,
+        file: safeFile,
         ref,
-        content
+        content,
+        cached: false
     };
 };
 
 module.exports = {
+    buildVersionScope,
     createOrGetRepository,
     getRepositoryById,
     getRepositoryTree,

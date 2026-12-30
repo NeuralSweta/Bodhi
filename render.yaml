@@ -16,7 +16,15 @@ services:
         sync: false
       - key: GITHUB_TOKEN
         sync: false
+      - key: AI_PROVIDER
+        value: groq
       - key: GROQ_API_KEY
         sync: false
       - key: GROQ_MODEL
         value: openai/gpt-oss-120b
+      - key: GROQ_FAST_MODEL
+        value: openai/gpt-oss-20b
+      - key: MAX_PARSE_FILES
+        value: "150"
+      - key: EMBEDDING_PROVIDER
+        value: local-hash

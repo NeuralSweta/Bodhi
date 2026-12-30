@@ -120,7 +120,10 @@ export default function DashboardPage() {
 
     // Initial repository load.
     useEffect(() => {
-        loadRepository(true);
+        const timer = setTimeout(() => {
+            loadRepository(true);
+        }, 0);
+        return () => clearTimeout(timer);
     }, [loadRepository]);
 
     // Poll repository status only while analysis is active.
@@ -170,7 +173,7 @@ export default function DashboardPage() {
                 clearTimeout(timeoutId);
             }
         };
-    }, [latestJob?.status, loadRepository]);
+    }, [latestJob, loadRepository]);
 
     async function handleStartAnalysis(force = false) {
         try {
@@ -451,6 +454,61 @@ export default function DashboardPage() {
                                     </div>
                                 </div>
                             )}
+                        </div>
+                    </div>
+                )}
+
+                {/* Entry points */}
+                {repository.entryPoints?.length > 0 && (
+                    <div className="card p-5">
+                        <h2 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100 mb-3">Detected entry points</h2>
+                        <div className="divide-y divide-neutral-100 dark:divide-neutral-800">
+                            {repository.entryPoints.slice(0, 8).map((ep) => (
+                                <Link
+                                    key={`${ep.kind}-${ep.path}`}
+                                    to={`/repositories/${repositoryId}/explorer?file=${encodeURIComponent(ep.path)}${ep.line ? `&line=${ep.line}` : ''}`}
+                                    className="py-2.5 flex items-center justify-between gap-3 hover:bg-neutral-50 dark:hover:bg-neutral-800/40 px-2 rounded transition-colors"
+                                >
+                                    <div className="min-w-0">
+                                        <code className="text-xs text-neutral-800 dark:text-neutral-200 font-semibold">{ep.path}</code>
+                                        {ep.evidence && (
+                                            <p className="text-xs text-neutral-500 dark:text-neutral-400 truncate mt-0.5">{ep.evidence}</p>
+                                        )}
+                                    </div>
+                                    <span className="badge bg-accent-50 dark:bg-accent-950/30 text-accent-700 dark:text-accent-400 shrink-0">
+                                        {ep.kind?.replace(/_/g, ' ')}
+                                    </span>
+                                </Link>
+                            ))}
+                        </div>
+                    </div>
+                )}
+
+                {/* Indexing report */}
+                {repository.indexingReport && (
+                    <div className="card p-5">
+                        <h2 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100 mb-3">Indexing coverage report</h2>
+                        <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
+                            <div className="p-2.5 rounded bg-neutral-50 dark:bg-neutral-800/50">
+                                <p className="text-neutral-500">Parsed</p>
+                                <p className="font-semibold text-neutral-900 dark:text-neutral-100">{repository.indexingReport.filesParsed ?? 0}</p>
+                            </div>
+                            <div className="p-2.5 rounded bg-neutral-50 dark:bg-neutral-800/50">
+                                <p className="text-neutral-500">Code chunks</p>
+                                <p className="font-semibold text-neutral-900 dark:text-neutral-100">{repository.indexingReport.chunksCreated ?? 0}</p>
+                            </div>
+                            <div className="p-2.5 rounded bg-neutral-50 dark:bg-neutral-800/50">
+                                <p className="text-neutral-500">Skipped</p>
+                                <p className="font-semibold text-neutral-900 dark:text-neutral-100">{repository.indexingReport.filesSkipped ?? 0}</p>
+                            </div>
+                            <div className="p-2.5 rounded bg-neutral-50 dark:bg-neutral-800/50">
+                                <p className="text-neutral-500">Unsupported</p>
+                                <p className="font-semibold text-neutral-900 dark:text-neutral-100">{repository.indexingReport.filesUnsupported ?? 0}</p>
+                            </div>
+                            <div className="p-2.5 rounded bg-neutral-50 dark:bg-neutral-800/50">
+                                <p className="text-neutral-500">Failed</p>
+                                <p className="font-semibold text-neutral-900 dark:text-neutral-100">{repository.indexingReport.filesFailed ?? 0}</p>
+                            </div>
                         </div>
                     </div>
                 )}

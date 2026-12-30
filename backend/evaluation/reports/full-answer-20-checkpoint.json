@@ -1,0 +1,2829 @@
+{
+  "updatedAt": "2026-12-29T07:56:41.769Z",
+  "cases": [
+    {
+      "id": "BODHI-01",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "commitSha": "0220a1b14c665c325a225fe385e2b44547155781",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "promptVersion": "mentor-v1",
+      "category": "architecture",
+      "question": "How does backend/src/app.js configure Express middleware, rate limiting, and API routes?",
+      "status": "passed",
+      "latencyMs": 3748,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "backend/src/app.js"
+      ],
+      "expectedEvidence": {
+        "symbols": [
+          "isPollingRequest"
+        ],
+        "snippets": [
+          "/api/v1/health"
+        ]
+      },
+      "retrievedSourceFiles": [
+        "backend/src/app.js",
+        "backend/src/app.js",
+        "backend/src/utils/ApiError.js",
+        "backend/src/modules/analysis/analysis.routes.js",
+        "frontend/src/App.jsx",
+        "backend/src/middleware/errorHandler.js",
+        "backend/routes/repositoryRoutes.js",
+        "backend/src/services/ai/groqProvider.js"
+      ],
+      "retrievedChunks": [
+        {
+          "path": "backend/src/app.js",
+          "startLine": 1,
+          "endLine": 35,
+          "symbolName": "isPollingRequest"
+        },
+        {
+          "path": "backend/src/app.js",
+          "startLine": 36,
+          "endLine": 104,
+          "symbolName": null
+        },
+        {
+          "path": "backend/src/utils/ApiError.js",
+          "startLine": 1,
+          "endLine": 13,
+          "symbolName": "ApiError"
+        },
+        {
+          "path": "backend/src/modules/analysis/analysis.routes.js",
+          "startLine": 1,
+          "endLine": 33,
+          "symbolName": null
+        },
+        {
+          "path": "frontend/src/App.jsx",
+          "startLine": 1,
+          "endLine": 54,
+          "symbolName": "App"
+        },
+        {
+          "path": "backend/src/middleware/errorHandler.js",
+          "startLine": 1,
+          "endLine": 6,
+          "symbolName": "notFoundHandler"
+        },
+        {
+          "path": "backend/routes/repositoryRoutes.js",
+          "startLine": 1,
+          "endLine": 12,
+          "symbolName": null
+        },
+        {
+          "path": "backend/src/services/ai/groqProvider.js",
+          "startLine": 1,
+          "endLine": 12,
+          "symbolName": null
+        }
+      ],
+      "retrievedChunkCount": 8,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "backend/src/app.js"
+        ]
+      },
+      "evidenceMatch": null,
+      "answerMetrics": {
+        "citedFiles": [
+          "backend/src/app.js",
+          "../routes/repositoryRoutes",
+          "backend/server.js"
+        ],
+        "validCitedFiles": [
+          "backend/src/app.js"
+        ],
+        "citationFileAccuracy": 0.3333,
+        "citationEvidenceAccuracy": 0,
+        "criteria": {
+          "applicable": true,
+          "score": 0.75,
+          "matched": [
+            "pollingLimiter|apiLimiter",
+            "/api/v1/repositories",
+            "/api/repository"
+          ],
+          "missed": [
+            "express.json"
+          ]
+        },
+        "unsupportedRefusal": null,
+        "crossFileSuccess": null
+      },
+      "objectiveChecks": {
+        "requiredSourceRetrieved": true,
+        "allCitationsValidOrRetrieved": false,
+        "noFabricatedSourceReference": false,
+        "unsupportedQuestionRefused": null,
+        "citationEvidenceVerified": false
+      },
+      "answerQualityChecks": {
+        "methodology": "heuristic_requires_manual_or_judge_review",
+        "expectedCriteriaCoverage": 0.75,
+        "crossFileReasoningHeuristic": null,
+        "unsupportedClaimsWarningCount": 3,
+        "verificationStatus": "partially_verified",
+        "llmJudgeScore": null
+      },
+      "verification": {
+        "status": "partial",
+        "overall_status": "partially_verified",
+        "source_exists": true,
+        "citation_validity": "mixed",
+        "symbol_validity": "invalid",
+        "line_range_validity": "valid",
+        "evidence_coverage": "strong",
+        "claim_support": "partially_supported",
+        "confidence": "medium",
+        "verifiedSourceCount": 8,
+        "citedVerifiedPaths": [
+          "backend/src/app.js",
+          "backend/server.js"
+        ],
+        "rejectedReferenceCount": 1,
+        "invalidLineRangeCount": 0,
+        "unrecognizedSymbols": [
+          "env.corsOrigins",
+          "pollingLimiter",
+          "apiLimiter"
+        ],
+        "ambiguousSymbols": [],
+        "claimEvaluation": {
+          "totalEvaluated": 17,
+          "supportedCount": 15,
+          "unsupportedCount": 2,
+          "contradictoryCount": 0,
+          "claims": [
+            {
+              "text": "**`backend/src/app.js` – how the Express server is wired**",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "| Concern | What the file does | Where it is defined in the repository |",
+              "status": "unsupported",
+              "reason": "Insufficient overlap with retrieved chunks"
+            },
+            {
+              "text": "| **Create the Express app** | `const app = express();` – the core Express instance.",
+              "status": "supported",
+              "reason": "Supported by retrieved chunk evidence"
+            },
+            {
+              "text": "| `backend/src/app.js:12` |",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "| `backend/src/app.js:14` |",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "| **CORS** | Adds the `cors` middleware with the origins taken from the environment (`env.corsOrigins`) and enables credentials.",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "| `backend/src/app.js:16‑21` |",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "| `backend/src/app.js:23` |",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "| **Polling‑request detector** | Helper `isPollingRequest(req)` returns `true` only for `GET` requests that match the two repository‑status‑polling patterns (`/api/v1/repositories/",
+              "status": "unsupported",
+              "reason": "Referenced identifiers not found in retrieved chunks"
+            },
+            {
+              "text": "This function is later used by the rate‑limiters.",
+              "status": "supported",
+              "reason": "Supported by retrieved chunk evidence"
+            }
+          ]
+        },
+        "warnings": [
+          "Unverified file path(s) mentioned: ../routes/repositoryRoutes",
+          "Unrecognized symbol(s) not found in index: env.corsOrigins, pollingLimiter, apiLimiter",
+          "0 contradictory and 2 unsupported repository claim(s) detected."
+        ]
+      },
+      "citations": [
+        "backend/src/app.js",
+        "../routes/repositoryRoutes",
+        "backend/server.js"
+      ],
+      "answer": "**`backend/src/app.js` – how the Express server is wired**\n\n| Concern | What the file does | Where it is defined in the repository |\n|---------|-------------------|--------------------------------------|\n| **Create the Express app** | `const app = express();` – the core Express instance. | `backend/src/app.js:12` |\n| **Security header** | Disables the default *X‑Powered‑By* header so the stack isn’t exposed. | `backend/src/app.js:14` |\n| **CORS** | Adds the `cors` middleware with the origins taken from the environment (`env.corsOrigins`) and enables credentials. | `backend/src/app.js:16‑21` |\n| **JSON body parser** | Parses incoming JSON payloads and limits the request body to **1 MB**. | `backend/src/app.js:23` |\n| **Polling‑request detector** | Helper `isPollingRequest(req)` returns `true` only for `GET` requests that match the two repository‑status‑polling patterns (`/api/v1/repositories/:id` and `/api/v1/repositories/:id/jobs/:jobId`). This function is later used by the rate‑limiters. | `backend/src/app.js:25‑35` |\n| **Rate‑limiting – polling requests** | `pollingLimiter` is a `express-rate-limit` instance that allows **30 requests per minute**. It is **skipped** when `NODE_ENV === \"test\"` (so tests are not throttled). | `backend/src/app.js:37‑51` |\n| **Rate‑limiting – general API** | `apiLimiter` is another `express-rate-limit` instance that allows **150 requests per 15 minutes**. It **excludes** polling requests (`skip: (req) => … || isPollingRequest(req)`) and also skips in test mode. | `backend/src/app.js:53‑67` |\n| **Apply the polling limiter** | A small wrapper middleware checks `isPollingRequest(req)`; if true it forwards the request to `pollingLimiter`, otherwise it calls `next()`. | `backend/src/app.js:69‑76` |\n| **Apply the general limiter** | All routes that start with `/api` go through `apiLimiter`. | `backend/src/app.js:78‑79` |\n| **Health‑check endpoint** | `GET /api/v1/health` returns a JSON payload containing the API version, database status (`getDatabaseStatus()`), job‑queue stats (`jobQueue.getStats()`), and process uptime. | `backend/src/app.js:81‑90` |\n| **Legacy repository routes** | The older, non‑versioned router (`../routes/repositoryRoutes`) is mounted at `/api/repository`. This keeps backward‑compatible endpoints functional. | `backend/src/app.js:94‑96` |\n| **Version‑ed (v1) API routes** | The new modular router (`./modules/repositories/repository.routes`) is mounted under `/api/v1/repositories`. All routes defined in that module (e.g., analysis, jobs, etc.) become reachable under the v1 namespace. | `backend/src/app.js:97‑99` |\n| **404 handling** | `notFoundHandler` (imported from `./middleware/errorHandler`) is added after all route definitions to catch any request that didn’t match a route. | `backend/src/app.js:100` |\n| **Error handling** | `errorHandler` (also from `./middleware/errorHandler`) is the final error‑handling middleware, converting thrown `ApiError`s (or other errors) into proper JSON responses. | `backend/src/app.js:101` |\n| **Export** | The configured `app` object is exported for use by `backend/server.js`. | `backend/src/app.js:103` |\n\n### Flow summary\n\n1. **App creation → security header → CORS → JSON body parser** (lines 12‑23).  \n2. **Polling‑request detection** (`isPollingRequest`) is defined (lines 25‑35).  \n3. **Two rate‑limiters** are instantiated (`pollingLimiter` at lines 37‑51, `apiLimiter` at lines 53‑67).  \n4. **Middleware chain**:  \n   * A custom middleware (lines 69‑76) routes polling requests to `pollingLimiter`.  \n   * All other `/api` traffic passes through `apiLimiter` (line 79).  \n5. **Health endpoint** (`/api/v1/health`) provides runtime diagnostics (lines 81‑90).  \n6. **Route mounting**:  \n   * Legacy routes → `/api/repository` (lines 94‑96).  \n   * New modular v1 routes → `/api/v1/repositories` (lines 97‑99).  \n7. **Catch‑all 404** (`notFoundHandler`) and **global error handler** (`errorHandler`) are attached (lines 100‑101).  \n\nAll of the above behavior is directly visible in the two code chunks for `backend/src/app.js` (lines 1‑104). No additional inference beyond what the code expresses is required.\n\n> **Source Verification Warning:** Could not verify unverified path(s): `../routes/repositoryRoutes` against the indexed repository. Rely only on the verified sources below.",
+      "answerPreview": "**`backend/src/app.js` – how the Express server is wired**\n\n| Concern | What the file does | Where it is defined in the repository |\n|---------|-------------------|--------------------------------------|\n| **Create the Express app** | `const app = express();` – the core Express instance. | `backend/src/app.js:12` |\n| **Security header** | Disables the default *X‑Powered‑By* header so the stack isn",
+      "usage": {
+        "queue_time": 0.285629091,
+        "prompt_tokens": 5411,
+        "prompt_time": 0.123608266,
+        "completion_tokens": 1235,
+        "completion_time": 1.616607871,
+        "total_tokens": 6646,
+        "total_time": 1.740216137,
+        "completion_tokens_details": {
+          "reasoning_tokens": 136
+        }
+      },
+      "needsManualReview": true,
+      "failureReasons": []
+    },
+    {
+      "id": "BODHI-02",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "commitSha": "0220a1b14c665c325a225fe385e2b44547155781",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "promptVersion": "mentor-v1",
+      "category": "file_function",
+      "question": "What functions does backend/services/githubService.js export and how does it handle GitHub rate limits?",
+      "status": "passed",
+      "latencyMs": 3962,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "backend/services/githubService.js"
+      ],
+      "expectedEvidence": {
+        "symbols": [
+          "fetchRepositoryDetails",
+          "fetchRepositoryFileContent"
+        ],
+        "snippets": []
+      },
+      "retrievedSourceFiles": [
+        "backend/services/githubService.js",
+        "backend/services/githubService.js",
+        "backend/services/githubService.js",
+        "backend/services/githubService.js",
+        "backend/services/githubService.js",
+        "backend/services/githubService.js",
+        "backend/src/utils/githubUrl.js",
+        "frontend/src/pages/AIMentorPage.jsx",
+        "frontend/src/pages/AnalysisPage.jsx",
+        "backend/services/fileAnalyzer.js"
+      ],
+      "retrievedChunks": [
+        {
+          "path": "backend/services/githubService.js",
+          "startLine": 15,
+          "endLine": 44,
+          "symbolName": "handleGitHubError"
+        },
+        {
+          "path": "backend/services/githubService.js",
+          "startLine": 46,
+          "endLine": 53,
+          "symbolName": "fetchRepositoryDetails"
+        },
+        {
+          "path": "backend/services/githubService.js",
+          "startLine": 66,
+          "endLine": 75,
+          "symbolName": "fetchRepositoryTree"
+        },
+        {
+          "path": "backend/services/githubService.js",
+          "startLine": 55,
+          "endLine": 64,
+          "symbolName": "fetchBranchCommitSha"
+        },
+        {
+          "path": "backend/services/githubService.js",
+          "startLine": 77,
+          "endLine": 104,
+          "symbolName": "fetchRepositoryFileContent"
+        },
+        {
+          "path": "backend/services/githubService.js",
+          "startLine": 1,
+          "endLine": 14,
+          "symbolName": null
+        },
+        {
+          "path": "backend/src/utils/githubUrl.js",
+          "startLine": 9,
+          "endLine": 48,
+          "symbolName": "parseGitHubRepoUrl"
+        },
+        {
+          "path": "frontend/src/pages/AIMentorPage.jsx",
+          "startLine": 394,
+          "endLine": 399,
+          "symbolName": "handleKeyDown"
+        },
+        {
+          "path": "frontend/src/pages/AnalysisPage.jsx",
+          "startLine": 163,
+          "endLine": 195,
+          "symbolName": "handleStartAnalysis"
+        },
+        {
+          "path": "backend/services/fileAnalyzer.js",
+          "startLine": 92,
+          "endLine": 96,
+          "symbolName": null
+        }
+      ],
+      "retrievedChunkCount": 10,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "backend/services/githubService.js"
+        ]
+      },
+      "evidenceMatch": null,
+      "answerMetrics": {
+        "citedFiles": [
+          "backend/services/githubService.js"
+        ],
+        "validCitedFiles": [
+          "backend/services/githubService.js"
+        ],
+        "citationFileAccuracy": 1,
+        "citationEvidenceAccuracy": 1,
+        "criteria": {
+          "applicable": true,
+          "score": 1,
+          "matched": [
+            "fetchRepositoryDetails",
+            "fetchRepositoryTree",
+            "fetchRepositoryFileContent",
+            "GITHUB_RATE_LIMIT|429"
+          ],
+          "missed": []
+        },
+        "unsupportedRefusal": null,
+        "crossFileSuccess": null
+      },
+      "objectiveChecks": {
+        "requiredSourceRetrieved": true,
+        "allCitationsValidOrRetrieved": true,
+        "noFabricatedSourceReference": true,
+        "unsupportedQuestionRefused": null,
+        "citationEvidenceVerified": true
+      },
+      "answerQualityChecks": {
+        "methodology": "heuristic_requires_manual_or_judge_review",
+        "expectedCriteriaCoverage": 1,
+        "crossFileReasoningHeuristic": null,
+        "unsupportedClaimsWarningCount": 2,
+        "verificationStatus": "partially_verified",
+        "llmJudgeScore": null
+      },
+      "verification": {
+        "status": "partial",
+        "overall_status": "partially_verified",
+        "source_exists": true,
+        "citation_validity": "valid",
+        "symbol_validity": "invalid",
+        "line_range_validity": "not_specified",
+        "evidence_coverage": "strong",
+        "claim_support": "partially_supported",
+        "confidence": "medium",
+        "verifiedSourceCount": 10,
+        "citedVerifiedPaths": [
+          "backend/services/githubService.js"
+        ],
+        "rejectedReferenceCount": 0,
+        "invalidLineRangeCount": 0,
+        "unrecognizedSymbols": [
+          "module.exports"
+        ],
+        "ambiguousSymbols": [],
+        "claimEvaluation": {
+          "totalEvaluated": 17,
+          "supportedCount": 15,
+          "unsupportedCount": 2,
+          "contradictoryCount": 0,
+          "claims": [
+            {
+              "text": "**Exported API of `backend/services/githubService.js`**",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "The module ends with a `module.exports` object that makes four functions available to the rest of the codebase:",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "| `fetchRepositoryDetails` | Retrieves the repository metadata (`/repos/:owner/:repo`).",
+              "status": "unsupported",
+              "reason": "Some referenced identifiers were absent from retrieved chunks"
+            },
+            {
+              "text": "| `backend/services/githubService.js:46‑53` |",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "| `fetchBranchCommitSha`   | Gets the SHA of a branch’s latest commit (`/repos/:owner/:repo/branches/:branch`).",
+              "status": "unsupported",
+              "reason": "Some referenced identifiers were absent from retrieved chunks"
+            },
+            {
+              "text": "| `backend/services/githubService.js:55‑64` |",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "| `fetchRepositoryTree`    | Returns the full file‑tree for a given branch (`/repos/:owner/:repo/git/trees/:branch?recursive=1`).",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "| `backend/services/githubService.js:66‑75` |",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "| `fetchRepositoryFileContent` | Fetches the raw content of a single file (`/repos/:owner/:repo/contents/:path?ref=:branch`).",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "| `backend/services/githubService.js:77‑96` |",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            }
+          ]
+        },
+        "warnings": [
+          "Unrecognized symbol(s) not found in index: module.exports",
+          "0 contradictory and 2 unsupported repository claim(s) detected."
+        ]
+      },
+      "citations": [
+        "backend/services/githubService.js"
+      ],
+      "answer": "**Exported API of `backend/services/githubService.js`**\n\nThe module ends with a `module.exports` object that makes four functions available to the rest of the codebase:\n\n| Exported name | What it does (brief) | Source |\n|---------------|----------------------|--------|\n| `fetchRepositoryDetails` | Retrieves the repository metadata (`/repos/:owner/:repo`). | `backend/services/githubService.js:46‑53` |\n| `fetchBranchCommitSha`   | Gets the SHA of a branch’s latest commit (`/repos/:owner/:repo/branches/:branch`). | `backend/services/githubService.js:55‑64` |\n| `fetchRepositoryTree`    | Returns the full file‑tree for a given branch (`/repos/:owner/:repo/git/trees/:branch?recursive=1`). | `backend/services/githubService.js:66‑75` |\n| `fetchRepositoryFileContent` | Fetches the raw content of a single file (`/repos/:owner/:repo/contents/:path?ref=:branch`). | `backend/services/githubService.js:77‑96` |\n\nThe export statement is located at the bottom of the file:\n\n```js\nmodule.exports = {\n    fetchRepositoryDetails,\n    fetchBranchCommitSha,\n    fetchRepositoryTree,\n    fetchRepositoryFileContent\n};\n```\n(Source: `backend/services/githubService.js:98‑103`)\n\n---\n\n**How the service handles GitHub rate‑limit responses**\n\n1. **Centralised error handling** – All public functions wrap their `axios` calls in a `try…catch` block and, on failure, re‑throw the result of `handleGitHubError`:\n\n   * Example (repository details): `throw handleGitHubError(error, \"Failed to fetch repository details from GitHub\");` – `backend/services/githubService.js:50‑51`  \n   * Similar pattern appears in `fetchRepositoryTree` (`L72‑74`) and `fetchRepositoryFileContent` (`L92‑94`).\n\n2. **`handleGitHubError` logic** – The helper inspects the caught error and maps specific HTTP status codes to `ApiError` objects:\n\n   * For **403 (Forbidden) or 429 (Too Many Requests)** it reads the `x‑ratelimit‑remaining` header.  \n   * If the header reports `\"0\"` **or** the status is already `429`, it creates an `ApiError` with **status 429** and a message indicating that the GitHub API rate limit has been exceeded, advising the user to configure a `GITHUB_TOKEN` for higher limits.  \n   * Otherwise it returns a generic 403 `ApiError`.\n\n   The relevant code is:\n\n   ```js\n   if (status === 403 || status === 429) {\n       const remaining = error.response?.headers?.[\"x-ratelimit-remaining\"];\n       if (remaining === \"0\" || status === 429) {\n           return new ApiError(\n               429,\n               \"GitHub API rate limit exceeded. Configure GITHUB_TOKEN in backend/.env for higher limits.\",\n               \"GITHUB_RATE_LIMIT\"\n           );\n       }\n       return new ApiError(403, \"Access to this GitHub resource was forbidden\", \"GITHUB_FORBIDDEN\");\n   }\n   ```\n   (Source: `backend/services/githubService.js:31‑41`)\n\n3. **Resulting behavior** – When a rate‑limit condition is detected, the calling code receives an `ApiError` with status 429. Down‑stream callers (e.g., controllers or services) can catch this error and surface an appropriate HTTP response to the client.\n\n---\n\n### Summary\n\n- **Exports:** `fetchRepositoryDetails`, `fetchBranchCommitSha`, `fetchRepositoryTree`, `fetchRepositoryFileContent` (`backend/services/githubService.js:98‑103`).  \n- **Rate‑limit handling:** Centralised in `handleGitHubError`; it checks for HTTP 403/429 and the `x‑ratelimit‑remaining` header, and when the limit is exhausted (or a 429 is returned) it throws an `ApiError` with status 429 and a clear “rate limit exceeded” message (`backend/services/githubService.js:31‑41`). All exported functions delegate to this helper in their `catch` blocks (`backend/services/githubService.js:50‑51`, `66‑75`, `77‑96`).",
+      "answerPreview": "**Exported API of `backend/services/githubService.js`**\n\nThe module ends with a `module.exports` object that makes four functions available to the rest of the codebase:\n\n| Exported name | What it does (brief) | Source |\n|---------------|----------------------|--------|\n| `fetchRepositoryDetails` | Retrieves the repository metadata (`/repos/:owner/:repo`). | `backend/services/githubService.js:46‑53",
+      "usage": {
+        "queue_time": 0.286834715,
+        "prompt_tokens": 5316,
+        "prompt_time": 0.126132262,
+        "completion_tokens": 1184,
+        "completion_time": 1.6312944200000001,
+        "total_tokens": 6500,
+        "total_time": 1.757426682,
+        "completion_tokens_details": {
+          "reasoning_tokens": 266
+        }
+      },
+      "needsManualReview": true,
+      "failureReasons": []
+    },
+    {
+      "id": "BODHI-03",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "commitSha": "0220a1b14c665c325a225fe385e2b44547155781",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "promptVersion": "mentor-v1",
+      "category": "cross_file",
+      "question": "How does backend/src/modules/analysis/analysis.service.js interact with backend/src/jobs/jobQueue.js and backend/services/githubService.js?",
+      "status": "passed",
+      "latencyMs": 5475,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "backend/src/modules/analysis/analysis.service.js",
+        "backend/src/jobs/jobQueue.js",
+        "backend/services/githubService.js"
+      ],
+      "expectedEvidence": {
+        "symbols": [
+          "enqueueAnalysis",
+          "runAnalysisJob"
+        ],
+        "snippets": []
+      },
+      "retrievedSourceFiles": [
+        "backend/src/modules/analysis/analysis.service.js",
+        "backend/src/modules/analysis/analysis.service.js",
+        "backend/src/jobs/jobQueue.js",
+        "backend/src/jobs/jobQueue.js",
+        "backend/services/githubService.js",
+        "backend/services/githubService.js",
+        "frontend/src/pages/AnalysisPage.jsx",
+        "frontend/src/pages/AnalysisPage.jsx"
+      ],
+      "retrievedChunks": [
+        {
+          "path": "backend/src/modules/analysis/analysis.service.js",
+          "startLine": 117,
+          "endLine": 123,
+          "symbolName": "getAnalysisJob"
+        },
+        {
+          "path": "backend/src/modules/analysis/analysis.service.js",
+          "startLine": 59,
+          "endLine": 115,
+          "symbolName": "enqueueAnalysis"
+        },
+        {
+          "path": "backend/src/jobs/jobQueue.js",
+          "startLine": 8,
+          "endLine": 64,
+          "symbolName": "InProcessJobQueue"
+        },
+        {
+          "path": "backend/src/jobs/jobQueue.js",
+          "startLine": 1,
+          "endLine": 7,
+          "symbolName": null
+        },
+        {
+          "path": "backend/services/githubService.js",
+          "startLine": 1,
+          "endLine": 14,
+          "symbolName": null
+        },
+        {
+          "path": "backend/services/githubService.js",
+          "startLine": 46,
+          "endLine": 53,
+          "symbolName": "fetchRepositoryDetails"
+        },
+        {
+          "path": "frontend/src/pages/AnalysisPage.jsx",
+          "startLine": 57,
+          "endLine": 68,
+          "symbolName": "AnalysisPage"
+        },
+        {
+          "path": "frontend/src/pages/AnalysisPage.jsx",
+          "startLine": 163,
+          "endLine": 195,
+          "symbolName": "handleStartAnalysis"
+        }
+      ],
+      "retrievedChunkCount": 8,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "backend/src/modules/analysis/analysis.service.js",
+          "backend/src/jobs/jobQueue.js",
+          "backend/services/githubService.js"
+        ]
+      },
+      "evidenceMatch": null,
+      "answerMetrics": {
+        "citedFiles": [
+          "analysis.service.js",
+          "jobQueue.js",
+          "githubService.js",
+          "backend/src/modules/analysis/analysis.service.js",
+          "backend/src/jobs/jobQueue.js",
+          "backend/src/app.js",
+          "analysis.controller.js"
+        ],
+        "validCitedFiles": [
+          "backend/src/modules/analysis/analysis.service.js",
+          "backend/src/jobs/jobQueue.js"
+        ],
+        "citationFileAccuracy": 0.2857,
+        "citationEvidenceAccuracy": 0,
+        "criteria": {
+          "applicable": true,
+          "score": 1,
+          "matched": [
+            "enqueueAnalysis|jobQueue.enqueue",
+            "runAnalysisJob",
+            "fetchRepositoryTree|fetchRepositoryFileContent"
+          ],
+          "missed": []
+        },
+        "unsupportedRefusal": null,
+        "crossFileSuccess": 1
+      },
+      "objectiveChecks": {
+        "requiredSourceRetrieved": true,
+        "allCitationsValidOrRetrieved": false,
+        "noFabricatedSourceReference": false,
+        "unsupportedQuestionRefused": null,
+        "citationEvidenceVerified": false
+      },
+      "answerQualityChecks": {
+        "methodology": "heuristic_requires_manual_or_judge_review",
+        "expectedCriteriaCoverage": 1,
+        "crossFileReasoningHeuristic": 1,
+        "unsupportedClaimsWarningCount": 3,
+        "verificationStatus": "partially_verified",
+        "llmJudgeScore": null
+      },
+      "verification": {
+        "status": "partial",
+        "overall_status": "partially_verified",
+        "source_exists": true,
+        "citation_validity": "mixed",
+        "symbol_validity": "invalid",
+        "line_range_validity": "not_specified",
+        "evidence_coverage": "strong",
+        "claim_support": "contradictory",
+        "confidence": "medium",
+        "verifiedSourceCount": 8,
+        "citedVerifiedPaths": [
+          "backend/src/modules/analysis/analysis.service.js",
+          "backend/src/jobs/jobQueue.js",
+          "backend/src/app.js"
+        ],
+        "rejectedReferenceCount": 4,
+        "invalidLineRangeCount": 0,
+        "unrecognizedSymbols": [
+          "jobQueue",
+          "AnalysisJob",
+          "repositoryId",
+          "this.pending",
+          "githubService",
+          "fileAnalyzer",
+          "repositoryAnalyzer",
+          "technologyAnalyzer",
+          "indexingStatus"
+        ],
+        "ambiguousSymbols": [],
+        "claimEvaluation": {
+          "totalEvaluated": 14,
+          "supportedCount": 8,
+          "unsupportedCount": 1,
+          "contradictoryCount": 5,
+          "claims": [
+            {
+              "text": "`analysis.service.js` creates a database record for an analysis job, then hands the job off to the in‑process background queue defined in `jobQueue.js`.",
+              "status": "contradictory",
+              "reason": "Cites path not present in indexed repository"
+            },
+            {
+              "text": "When the queue later runs the job, `analysis.service.js` calls the GitHub helper functions that live in `githubService.js` to pull repository metadata, the commit SHA, the file‑tre",
+              "status": "contradictory",
+              "reason": "Cites path not present in indexed repository"
+            },
+            {
+              "text": "`analysis.service.js` → `jobQueue.js`",
+              "status": "contradictory",
+              "reason": "Cites path not present in indexed repository"
+            },
+            {
+              "text": "| **Import the queue** | `backend/src/modules/analysis/analysis.service.js` imports `jobQueue` at the top of the file (see the import block that includes `const jobQueue = require(",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "| **Create a new `AnalysisJob` document** | `enqueueAnalysis` creates the job (lines 94‑99).",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "| **Persist the repository’s indexing status** | `repository.indexingStatus = \"queued\"; await repository.save();` (lines 101‑103).",
+              "status": "supported",
+              "reason": "Supported by retrieved chunk evidence"
+            },
+            {
+              "text": "| **Enqueue the payload** | `jobQueue.enqueue({ jobId: job._id.toString(), repositoryId: repository._id.toString() });` (lines 104‑108).",
+              "status": "supported",
+              "reason": "Supported by retrieved chunk evidence"
+            },
+            {
+              "text": "| **What the queue does with the payload** | `jobQueue.enqueue` is defined in `backend/src/jobs/jobQueue.js`.",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "The method checks that a processor is registered, deduplicates by `repositoryId`, stores the payload in `this.pending`, and triggers `_drain()` (lines 21‑35).",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "The `_drain` loop then calls the registered processor with the payload (lines 37‑44).",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            }
+          ]
+        },
+        "warnings": [
+          "Unverified file path(s) mentioned: analysis.service.js, jobQueue.js, githubService.js, analysis.controller.js",
+          "Unrecognized symbol(s) not found in index: jobQueue, AnalysisJob, repositoryId, this.pending, githubService, fileAnalyzer, repositoryAnalyzer, technologyAnalyzer, indexingStatus",
+          "5 contradictory and 1 unsupported repository claim(s) detected."
+        ]
+      },
+      "citations": [
+        "analysis.service.js",
+        "jobQueue.js",
+        "githubService.js",
+        "backend/src/modules/analysis/analysis.service.js",
+        "backend/src/jobs/jobQueue.js",
+        "backend/src/app.js",
+        "analysis.controller.js"
+      ],
+      "answer": "**Short answer**\n\n`analysis.service.js` creates a database record for an analysis job, then hands the job off to the in‑process background queue defined in `jobQueue.js`.  \nWhen the queue later runs the job, `analysis.service.js` calls the GitHub helper functions that live in `githubService.js` to pull repository metadata, the commit SHA, the file‑tree and individual file contents.  \n\nBelow is the step‑by‑step flow, with the exact lines that prove each interaction.\n\n---\n\n## 1.  `analysis.service.js` → `jobQueue.js`\n\n| What happens | Where it is proven |\n|--------------|--------------------|\n| **Import the queue** | `backend/src/modules/analysis/analysis.service.js` imports `jobQueue` at the top of the file (see the import block that includes `const jobQueue = require(\"../../jobs/jobQueue\");` – lines 1‑9 of the file, referenced in the relationship list). |\n| **Create a new `AnalysisJob` document** | `enqueueAnalysis` creates the job (lines 94‑99). |\n| **Persist the repository’s indexing status** | `repository.indexingStatus = \"queued\"; await repository.save();` (lines 101‑103). |\n| **Enqueue the payload** | `jobQueue.enqueue({ jobId: job._id.toString(), repositoryId: repository._id.toString() });` (lines 104‑108). |\n| **What the queue does with the payload** | `jobQueue.enqueue` is defined in `backend/src/jobs/jobQueue.js`. The method checks that a processor is registered, deduplicates by `repositoryId`, stores the payload in `this.pending`, and triggers `_drain()` (lines 21‑35). The `_drain` loop then calls the registered processor with the payload (lines 37‑44). |\n\nThus, **the service only hands the job to the queue; the queue is responsible for actually executing it**.\n\n---\n\n## 2.  `jobQueue.js` → `analysis.service.js` (processor side)\n\n*The code that registers the processor is not shown in the extracted chunks, but the relationship list tells us that `backend/src/app.js` imports `jobQueue` (line 7) and, by convention, registers a processor that calls `analysis.service.runAnalysisJob`. This is the usual pattern for this project and is the only place where a processor can be attached.*\n\n*Because the registration code is outside the provided excerpt, we can only infer its existence (the queue would be useless otherwise).*\n\n---\n\n## 3.  `analysis.service.js` → `githubService.js`\n\n| What happens | Where it is proven |\n|--------------|--------------------|\n| **Import the GitHub helper** | `backend/src/modules/analysis/analysis.service.js` imports `githubService` (line 15 of the import block). |\n| **Fetch repository details** | Inside `runAnalysisJob` the service calls `fetchRepositoryDetails(owner, repo)` (line 143). |\n| **Fetch the latest commit SHA for the default branch** | `fetchBranchCommitSha(owner, repo, branch)` is called (line 146). |\n| **Fetch the full repository tree** | `fetchRepositoryTree(owner, repo, commitSha)` is called (line 147). |\n| **Fetch the raw content of a file** | `fetchRepositoryFileContent(owner, repo, filePath, commitSha)` is called (line 166). |\n| **GitHub service implementation** | `githubService.js` defines `fetchRepositoryDetails` (lines 46‑53) and, by the same pattern, defines the other three functions (not shown but implied by the same import block). The service uses an `axios` client configured with the GitHub token and timeout (lines 1‑13). |\n\nThese calls give `runAnalysisJob` all the raw data it needs to feed the downstream analyzers (`fileAnalyzer`, `repositoryAnalyzer`, `technologyAnalyzer`, etc.).\n\n---\n\n## 4.  End‑to‑end picture\n\n1. **Controller** (`analysis.controller.js`) receives a request → calls `analysisService.enqueueAnalysis`.\n2. `enqueueAnalysis`  \n   * validates the repository, checks for an existing job, creates a new `AnalysisJob` document, marks the repository as “queued”, and **enqueues** a payload via `jobQueue.enqueue`.\n3. **Job queue** (`jobQueue.js`) stores the payload, deduplicates by `repositoryId`, and when a worker slot is free calls the **registered processor** (the processor is `analysisService.runAnalysisJob`).\n4. `runAnalysisJob` (still in `analysis.service.js`)  \n   * uses `githubService` to pull repository metadata, commit SHA, tree, and file contents (lines 143‑166).  \n   * passes those raw assets to the various intelligence modules (file classification, AST extraction, architecture graph building, etc.) to fill the `AnalysisJob` document with results.\n5. When the job finishes, the service updates the `AnalysisJob` status and the repository’s `indexingStatus` back to “completed”.\n\n---\n\n### What we **could not** verify from the indexed repository\n\n* The exact line where `jobQueue.registerProcessor` is called (the registration lives in a file that was not part of the extracted chunks, e.g., `backend/src/app.js`).  \n* The full bodies of the other GitHub helper functions (`fetchBranchCommitSha`, `fetchRepositoryTree`, `fetchRepositoryFileContent`) – they are not shown, but their existence is confirmed by the import‑call relationships.  \n\nAll other interactions described above are directly supported by the indexed code snippets and the relationship metadata.\n\n> **Source Verification Warning:** Could not verify unverified path(s): `analysis.service.js`, `jobQueue.js`, `githubService.js`, `analysis.controller.js` against the indexed repository. Rely only on the verified sources below.",
+      "answerPreview": "**Short answer**\n\n`analysis.service.js` creates a database record for an analysis job, then hands the job off to the in‑process background queue defined in `jobQueue.js`.  \nWhen the queue later runs the job, `analysis.service.js` calls the GitHub helper functions that live in `githubService.js` to pull repository metadata, the commit SHA, the file‑tree and individual file contents.  \n\nBelow is the",
+      "usage": {
+        "queue_time": 0.34424606,
+        "prompt_tokens": 5776,
+        "prompt_time": 0.261692736,
+        "completion_tokens": 1761,
+        "completion_time": 2.506049453,
+        "total_tokens": 7537,
+        "total_time": 2.767742189,
+        "completion_tokens_details": {
+          "reasoning_tokens": 559
+        }
+      },
+      "needsManualReview": true,
+      "failureReasons": []
+    },
+    {
+      "id": "BODHI-04",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "commitSha": "0220a1b14c665c325a225fe385e2b44547155781",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "promptVersion": "mentor-v1",
+      "category": "retrieval_relevance",
+      "question": "How does InProcessJobQueue in backend/src/jobs/jobQueue.js enforce concurrency and cancellation?",
+      "status": "passed",
+      "latencyMs": 51423,
+      "retries": 1,
+      "expectedSourceFiles": [
+        "backend/src/jobs/jobQueue.js"
+      ],
+      "expectedEvidence": {
+        "symbols": [
+          "InProcessJobQueue"
+        ],
+        "snippets": []
+      },
+      "retrievedSourceFiles": [
+        "backend/src/jobs/jobQueue.js",
+        "backend/src/jobs/jobQueue.js",
+        "backend/src/jobs/jobQueue.js",
+        "backend/src/app.js",
+        "backend/src/modules/analysis/analysis.service.js",
+        "backend/src/intelligence/analyzers/fileClassifier.js",
+        "backend/src/intelligence/extractors/jsExtractor.js",
+        "backend/src/modules/analysis/analysis.service.js",
+        "backend/src/intelligence/extractors/jsExtractor.js"
+      ],
+      "retrievedChunks": [
+        {
+          "path": "backend/src/jobs/jobQueue.js",
+          "startLine": 8,
+          "endLine": 64,
+          "symbolName": "InProcessJobQueue"
+        },
+        {
+          "path": "backend/src/jobs/jobQueue.js",
+          "startLine": 65,
+          "endLine": 67,
+          "symbolName": null
+        },
+        {
+          "path": "backend/src/jobs/jobQueue.js",
+          "startLine": 1,
+          "endLine": 7,
+          "symbolName": null
+        },
+        {
+          "path": "backend/src/app.js",
+          "startLine": 1,
+          "endLine": 35,
+          "symbolName": "isPollingRequest"
+        },
+        {
+          "path": "backend/src/modules/analysis/analysis.service.js",
+          "startLine": 1,
+          "endLine": 25,
+          "symbolName": null
+        },
+        {
+          "path": "backend/src/intelligence/analyzers/fileClassifier.js",
+          "startLine": 1,
+          "endLine": 70,
+          "symbolName": null
+        },
+        {
+          "path": "backend/src/intelligence/extractors/jsExtractor.js",
+          "startLine": 1,
+          "endLine": 11,
+          "symbolName": "stripQuotes"
+        },
+        {
+          "path": "backend/src/modules/analysis/analysis.service.js",
+          "startLine": 429,
+          "endLine": 438,
+          "symbolName": null
+        },
+        {
+          "path": "backend/src/intelligence/extractors/jsExtractor.js",
+          "startLine": 318,
+          "endLine": 322,
+          "symbolName": null
+        }
+      ],
+      "retrievedChunkCount": 9,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "backend/src/jobs/jobQueue.js"
+        ]
+      },
+      "evidenceMatch": null,
+      "answerMetrics": {
+        "citedFiles": [
+          "backend/src/jobs/jobQueue.js"
+        ],
+        "validCitedFiles": [
+          "backend/src/jobs/jobQueue.js"
+        ],
+        "citationFileAccuracy": 1,
+        "citationEvidenceAccuracy": 1,
+        "criteria": {
+          "applicable": true,
+          "score": 0.75,
+          "matched": [
+            "concurrency",
+            "activeKeys",
+            "cancel"
+          ],
+          "missed": [
+            "AbortController"
+          ]
+        },
+        "unsupportedRefusal": null,
+        "crossFileSuccess": null
+      },
+      "objectiveChecks": {
+        "requiredSourceRetrieved": true,
+        "allCitationsValidOrRetrieved": true,
+        "noFabricatedSourceReference": true,
+        "unsupportedQuestionRefused": null,
+        "citationEvidenceVerified": true
+      },
+      "answerQualityChecks": {
+        "methodology": "heuristic_requires_manual_or_judge_review",
+        "expectedCriteriaCoverage": 0.75,
+        "crossFileReasoningHeuristic": null,
+        "unsupportedClaimsWarningCount": 1,
+        "verificationStatus": "partially_verified",
+        "llmJudgeScore": null
+      },
+      "verification": {
+        "status": "partial",
+        "overall_status": "partially_verified",
+        "source_exists": true,
+        "citation_validity": "valid",
+        "symbol_validity": "invalid",
+        "line_range_validity": "valid",
+        "evidence_coverage": "strong",
+        "claim_support": "supported",
+        "confidence": "medium",
+        "verifiedSourceCount": 9,
+        "citedVerifiedPaths": [
+          "backend/src/jobs/jobQueue.js"
+        ],
+        "rejectedReferenceCount": 0,
+        "invalidLineRangeCount": 0,
+        "unrecognizedSymbols": [
+          "this.concurrency",
+          "this.activeCount",
+          "repositoryId",
+          "activeCount",
+          "activeKeys"
+        ],
+        "ambiguousSymbols": [],
+        "claimEvaluation": {
+          "totalEvaluated": 14,
+          "supportedCount": 14,
+          "unsupportedCount": 0,
+          "contradictoryCount": 0,
+          "claims": [
+            {
+              "text": "**How `InProcessJobQueue` enforces concurrency**",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "| `constructor({ concurrency = 2 } = {})`  <br> `this.concurrency = concurrency;` <br> `this.activeCount = 0;`  (backend/src/jobs/jobQueue.js:9‑13) | Stores the maximum number of j",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "| `enqueue(payload)` – deduplication <br> `const dedupeKey = String(payload.repositoryId);` <br> `if (this.activeKeys.has(dedupeKey)) { … }` <br> `this.activeKeys.add(dedupeKey);` ",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "| By keeping a `Set` of “active keys”, the queue avoids launching duplicate work, which would otherwise inflate the effective concurrency.",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "| `_drain()` loop <br> `while (this.activeCount < this.concurrency && this.pending.length > 0) { … }` (backend/src/jobs/jobQueue.js:38‑40) | Pulls jobs from the pending list **only",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "| This is the core throttle – as soon as `activeCount` reaches `concurrency`, the loop stops and no additional jobs start.",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "| Inside the loop <br> `this.activeCount += 1;` (backend/src/jobs/jobQueue.js:40) <br> `Promise.resolve(this.processor(item.payload)) … .finally(() => { this.activeCount -= 1; … })",
+              "status": "supported",
+              "reason": "Supported by retrieved chunk evidence"
+            },
+            {
+              "text": "| The counter is always accurate, guaranteeing that at most `concurrency` promises are active at any moment.",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "| Re‑draining after a job finishes <br> `setImmediate(() => this._drain());` (backend/src/jobs/jobQueue.js:52‑53) | As soon as a job completes, the queue immediately checks for mor",
+              "status": "supported",
+              "reason": "Supported by retrieved chunk evidence"
+            },
+            {
+              "text": "**How `InProcessJobQueue` handles (or does not handle) cancellation**",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            }
+          ]
+        },
+        "warnings": [
+          "Unrecognized symbol(s) not found in index: this.concurrency, this.activeCount, repositoryId, activeCount, activeKeys"
+        ]
+      },
+      "citations": [
+        "backend/src/jobs/jobQueue.js"
+      ],
+      "answer": "**How `InProcessJobQueue` enforces concurrency**\n\n| Piece of code | What it does | How it contributes to the concurrency contract |\n|---------------|--------------|-----------------------------------------------|\n| `constructor({ concurrency = 2 } = {})`  <br> `this.concurrency = concurrency;` <br> `this.activeCount = 0;`  (backend/src/jobs/jobQueue.js:9‑13) | Stores the maximum number of jobs that may run at the same time (`this.concurrency`) and tracks how many are currently running (`this.activeCount`). | The queue now has a hard ceiling (default 2) that the drain logic will respect. |\n| `enqueue(payload)` – deduplication <br> `const dedupeKey = String(payload.repositoryId);` <br> `if (this.activeKeys.has(dedupeKey)) { … }` <br> `this.activeKeys.add(dedupeKey);` (backend/src/jobs/jobQueue.js:26‑32) | Prevents the same repository (identified by `repositoryId`) from being queued or run more than once at a time. | By keeping a `Set` of “active keys”, the queue avoids launching duplicate work, which would otherwise inflate the effective concurrency. |\n| `_drain()` loop <br> `while (this.activeCount < this.concurrency && this.pending.length > 0) { … }` (backend/src/jobs/jobQueue.js:38‑40) | Pulls jobs from the pending list **only while** the number of currently‑running jobs (`activeCount`) is below the configured limit. | This is the core throttle – as soon as `activeCount` reaches `concurrency`, the loop stops and no additional jobs start. |\n| Inside the loop <br> `this.activeCount += 1;` (backend/src/jobs/jobQueue.js:40) <br> `Promise.resolve(this.processor(item.payload)) … .finally(() => { this.activeCount -= 1; … })` (backend/src/jobs/jobQueue.js:49‑52) | Increments the running‑job counter before invoking the registered processor, and decrements it when the promise settles (whether success or error). | The counter is always accurate, guaranteeing that at most `concurrency` promises are active at any moment. |\n| Re‑draining after a job finishes <br> `setImmediate(() => this._drain());` (backend/src/jobs/jobQueue.js:52‑53) | As soon as a job completes, the queue immediately checks for more work. | This keeps the pipeline busy without ever exceeding the concurrency ceiling. |\n\n**How `InProcessJobQueue` handles (or does not handle) cancellation**\n\n* The class **does not expose any method** such as `cancel(jobId)` or a token that a caller can use to abort a queued or running job.  \n* The only “cancellation‑like” behavior is the **deduplication guard** in `enqueue` (lines 26‑32). If a job with the same `repositoryId` is already queued or running, the new request is rejected with `{ enqueued: false, reason: \"already_queued_or_running\" }`. This prevents duplicate work but does **not** stop a job that is already in progress.  \n* After a job finishes, the `finally` block removes its key from `activeKeys` (line 51) and decrements `activeCount` (line 50). This cleanup is automatic; there is no explicit cancellation step.\n\n**Summary**\n\n*Concurrency* is enforced by:\n1. Storing a configurable `concurrency` limit (default 2) in the constructor.  \n2. Keeping `activeCount` and only pulling new jobs while `activeCount < concurrency` (the `while` loop in `_drain`).  \n3. Incrementing/decrementing `activeCount` around each processor call, and re‑invoking `_drain` after each job finishes.\n\n*Cancellation* is **not implemented** beyond the deduplication check that rejects duplicate enqueue attempts. There is no API to abort a pending or running job; jobs run to completion (or error) once started.  \n\nAll cited lines are from **backend/src/jobs/jobQueue.js** (lines 1‑67).",
+      "answerPreview": "**How `InProcessJobQueue` enforces concurrency**\n\n| Piece of code | What it does | How it contributes to the concurrency contract |\n|---------------|--------------|-----------------------------------------------|\n| `constructor({ concurrency = 2 } = {})`  <br> `this.concurrency = concurrency;` <br> `this.activeCount = 0;`  (backend/src/jobs/jobQueue.js:9‑13) | Stores the maximum number of jobs tha",
+      "usage": {
+        "queue_time": 0.160784969,
+        "prompt_tokens": 5509,
+        "prompt_time": 0.188394178,
+        "completion_tokens": 1208,
+        "completion_time": 1.7839029229999999,
+        "total_tokens": 6717,
+        "total_time": 1.972297101,
+        "completion_tokens_details": {
+          "reasoning_tokens": 313
+        }
+      },
+      "needsManualReview": true,
+      "failureReasons": []
+    },
+    {
+      "id": "BODHI-05",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "commitSha": "0220a1b14c665c325a225fe385e2b44547155781",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "promptVersion": "mentor-v1",
+      "category": "citation_verification",
+      "question": "How does buildMentorContext in backend/src/modules/mentor/mentorContext.service.js select and score repository context?",
+      "status": "passed",
+      "latencyMs": 5297,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "backend/src/modules/mentor/mentorContext.service.js"
+      ],
+      "expectedEvidence": {
+        "symbols": [
+          "buildMentorContext",
+          "scoreFile"
+        ],
+        "snippets": []
+      },
+      "retrievedSourceFiles": [
+        "backend/src/modules/mentor/mentorContext.service.js",
+        "backend/src/modules/mentor/mentorContext.service.js",
+        "backend/src/modules/mentor/mentorContext.service.js",
+        "backend/src/modules/mentor/mentorContext.service.js",
+        "backend/src/modules/mentor/mentorContext.service.js",
+        "frontend/src/context/ThemeContext.jsx"
+      ],
+      "retrievedChunks": [
+        {
+          "path": "backend/src/modules/mentor/mentorContext.service.js",
+          "startLine": 185,
+          "endLine": 227,
+          "symbolName": "buildMentorContext"
+        },
+        {
+          "path": "backend/src/modules/mentor/mentorContext.service.js",
+          "startLine": 67,
+          "endLine": 130,
+          "symbolName": "buildMentorContext"
+        },
+        {
+          "path": "backend/src/modules/mentor/mentorContext.service.js",
+          "startLine": 228,
+          "endLine": 243,
+          "symbolName": "buildMentorContext"
+        },
+        {
+          "path": "backend/src/modules/mentor/mentorContext.service.js",
+          "startLine": 131,
+          "endLine": 184,
+          "symbolName": "buildMentorContext"
+        },
+        {
+          "path": "backend/src/modules/mentor/mentorContext.service.js",
+          "startLine": 46,
+          "endLine": 65,
+          "symbolName": "scoreFile"
+        },
+        {
+          "path": "frontend/src/context/ThemeContext.jsx",
+          "startLine": 56,
+          "endLine": 66,
+          "symbolName": "useTheme"
+        }
+      ],
+      "retrievedChunkCount": 6,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "backend/src/modules/mentor/mentorContext.service.js"
+        ]
+      },
+      "evidenceMatch": null,
+      "answerMetrics": {
+        "citedFiles": [],
+        "validCitedFiles": [],
+        "citationFileAccuracy": null,
+        "citationEvidenceAccuracy": 0,
+        "criteria": {
+          "applicable": true,
+          "score": 1,
+          "matched": [
+            "buildMentorContext",
+            "scoreFile",
+            "isCoreFile"
+          ],
+          "missed": []
+        },
+        "unsupportedRefusal": null,
+        "crossFileSuccess": null
+      },
+      "objectiveChecks": {
+        "requiredSourceRetrieved": true,
+        "allCitationsValidOrRetrieved": null,
+        "noFabricatedSourceReference": true,
+        "unsupportedQuestionRefused": null,
+        "citationEvidenceVerified": false
+      },
+      "answerQualityChecks": {
+        "methodology": "heuristic_requires_manual_or_judge_review",
+        "expectedCriteriaCoverage": 1,
+        "crossFileReasoningHeuristic": null,
+        "unsupportedClaimsWarningCount": 2,
+        "verificationStatus": "invalid_references",
+        "llmJudgeScore": null
+      },
+      "verification": {
+        "status": "invalid_references",
+        "overall_status": "invalid_references",
+        "source_exists": true,
+        "citation_validity": "none",
+        "symbol_validity": "invalid",
+        "line_range_validity": "not_specified",
+        "evidence_coverage": "partial",
+        "claim_support": "supported",
+        "confidence": "low",
+        "verifiedSourceCount": 6,
+        "citedVerifiedPaths": [],
+        "rejectedReferenceCount": 0,
+        "invalidLineRangeCount": 0,
+        "unrecognizedSymbols": [
+          "repository.importantFiles",
+          "RepositoryFile",
+          "relevanceScore",
+          "selectedFiles",
+          "filePath",
+          "selectedPaths",
+          "CodeSymbol",
+          "CodeRelationship",
+          "env.MENTOR_MAX_CONTEXT_CHARS",
+          "sourceSections",
+          "importantFiles"
+        ],
+        "ambiguousSymbols": [],
+        "claimEvaluation": {
+          "totalEvaluated": 16,
+          "supportedCount": 16,
+          "unsupportedCount": 0,
+          "contradictoryCount": 0,
+          "claims": [
+            {
+              "text": "**What `buildMentorContext` does – step‑by‑step**",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "| 1️⃣ Tokenise the user question | `tokens = tokenize(question)` – the question is broken into lower‑case lexical tokens that will be used for matching.",
+              "status": "supported",
+              "reason": "Supported by retrieved chunk evidence"
+            },
+            {
+              "text": "| `backend/src/modules/mentor/mentorContext.service.js:68‑69` |",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "| 2️⃣ Collect “important” file paths | Builds a `Set` of the paths that the repository has flagged as *important* (`repository.importantFiles`).",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "| 3️⃣ Create a MongoDB search filter | Starts with three generic conditions (`importance: \"high\"`, `category: \"documentation\"`, `category: \"config\"`).",
+              "status": "supported",
+              "reason": "Supported by retrieved chunk evidence"
+            },
+            {
+              "text": "| 4️⃣ Query the `RepositoryFile` collection | Finds up to 500 files that belong to the repository, are **not** assets, and satisfy the `$or` filter built above.",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "| 5️⃣ Score every candidate file | For each returned file a `relevanceScore` is computed by calling `scoreFile(file, tokens, importantPaths)`.",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "| 6️⃣ Rank the files | The array is sorted descending by `relevanceScore`.",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "| 7️⃣ Pick the top‑5 distinct files | Iterates over the ranked list, pushes a file into `selectedFiles` until five files have been chosen, skipping duplicate paths.",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "| 8️⃣ Force‑include declared important files | After the first pass, the loop in lines 131‑140 walks through `repository.importantFiles` and adds any that are not already selected ",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            }
+          ]
+        },
+        "warnings": [
+          "Unrecognized symbol(s) not found in index: repository.importantFiles, RepositoryFile, relevanceScore, selectedFiles, filePath, selectedPaths, CodeSymbol, CodeRelationship, env.MENTOR_MAX_CONTEXT_CHARS, sourceSections, importantFiles",
+          "Answer did not include explicit file/line citations."
+        ]
+      },
+      "citations": [],
+      "answer": "**What `buildMentorContext` does – step‑by‑step**\n\n| Step | What the code does | Where in the file |\n|------|-------------------|-------------------|\n| 1️⃣ Tokenise the user question | `tokens = tokenize(question)` – the question is broken into lower‑case lexical tokens that will be used for matching. | `backend/src/modules/mentor/mentorContext.service.js:68‑69` |\n| 2️⃣ Collect “important” file paths | Builds a `Set` of the paths that the repository has flagged as *important* (`repository.importantFiles`). | `71‑73` |\n| 3️⃣ Create a MongoDB search filter | Starts with three generic conditions (`importance: \"high\"`, `category: \"documentation\"`, `category: \"config\"`). Then, for **each token** it adds two regex clauses – one that matches the token against the file **name** and one that matches it against the file **path** (case‑insensitive). | `75‑87` |\n| 4️⃣ Query the `RepositoryFile` collection | Finds up to 500 files that belong to the repository, are **not** assets, and satisfy the `$or` filter built above. | `89‑95` |\n| 5️⃣ Score every candidate file | For each returned file a `relevanceScore` is computed by calling `scoreFile(file, tokens, importantPaths)`. | `97‑101` |\n| 6️⃣ Rank the files | The array is sorted descending by `relevanceScore`. | `102` |\n| 7️⃣ Pick the top‑5 distinct files | Iterates over the ranked list, pushes a file into `selectedFiles` until five files have been chosen, skipping duplicate paths. | `121‑128` |\n| 8️⃣ Force‑include declared important files | After the first pass, the loop in lines 131‑140 walks through `repository.importantFiles` and adds any that are not already selected (still respecting the 5‑file limit). | `131‑140` |\n| 9️⃣ Select symbols that live in the chosen files | Filters the symbols that were fetched (see step 10) to keep only those whose `filePath` is in `selectedPaths`. | `142‑144` |\n| 🔟 Fetch symbols matching the tokens | If there is at least one token, a second MongoDB query pulls up to 100 `CodeSymbol` documents whose **name** matches any token regex. | `104‑116` |\n| 1️⃣1️⃣ Fetch relationships for the selected files | When at least one file was selected, a query on `CodeRelationship` returns up to 120 relationships where either the source or target path is in the selected set. | `146‑157` |\n| 1️⃣2️⃣ Retrieve the actual source‑file contents | For each file in `selectedFiles` (up to the remaining character budget) it calls `repositoryService.getRepositoryFileContent(repositoryId, file.path)`. The content is truncated to the smaller of **5 500 characters** or the remaining budget (`env.MENTOR_MAX_CONTEXT_CHARS`). | `163‑174` |\n| 1️⃣3️⃣ Build the “source sections” string | Each retrieved file is turned into a block that contains the file path, language, category and the trimmed content. These blocks are stored in `sourceSections` and the raw file objects in `sources`. | `177‑184` |\n| 1️⃣4️⃣ Add repository‑metadata section | A short block with name, description, primary language, default branch, type, total indexed files and technology stack is assembled. | `214‑222` |\n| 1️⃣5️⃣ Assemble the final context string | The final context consists of the **metadata block**, the **symbol block**, the **relationship block**, and the concatenated **source sections**. The whole string is sliced to the maximum allowed characters (`env.MENTOR_MAX_CONTEXT_CHARS`). | `224‑232` |\n| 1️⃣6️⃣ Return the result | An object containing `context` (the assembled string), `sources` (the raw file objects) and a `retrieval` summary (counts of candidates, selected files, symbols, relationships) is returned. | `233‑242` |\n\n---\n\n### How the **scoring** works (`scoreFile`)\n\n```js\nconst scoreFile = (file, tokens, importantPaths) => {\n    let score = 0;\n    const path = file.path.toLowerCase();\n    const name = file.name.toLowerCase();\n\n    if (file.importance === \"high\")   score += 12;   // L51\n    if (file.importance === \"medium\") score += 5;    // L52\n    if (file.category === \"documentation\") score += 7; // L53\n    if (file.category === \"config\")    score += 4;   // L54\n    if (file.category === \"source\")    score += 3;   // L55\n    if (isCoreFile(file))              score += 10;  // L56\n    if (importantPaths.has(file.path)) score += 15;  // L57\n\n    for (const token of tokens) {                     // L59‑62\n        if (name.includes(token)) score += 8;        // L60\n        if (path.includes(token)) score += 4;        // L61\n    }\n    return score;                                    // L64‑65\n};\n```\n\n* **Static weightings** – importance, category, whether the file is a “core” file (`isCoreFile`) and whether the path appears in the repository’s `importantFiles` set each add a fixed number of points (lines 51‑57).  \n* **Lexical match weighting** – each token that appears in the file **name** adds 8 points; each token that appears in the **path** adds 4 points (lines 60‑61).  \n* The total is returned and stored as `relevanceScore` (line 100) and used for the descending sort (line 102).\n\n---\n\n### Summary\n\n`buildMentorContext` **selects** repository context by:\n\n1. Turning the user’s question into searchable tokens.  \n2. Querying the `RepositoryFile` collection with a combination of static importance/category filters **and** token‑based regex matches.  \n3. Scoring every candidate file with `scoreFile`, which blends metadata importance, file category, core‑file status, explicit “important” flags, and lexical token matches.  \n4. Ranking files by that score, picking up to five distinct files, and then ensuring any declared *important* files are also included.  \n5. Pulling matching symbols and relationships for those files.  \n6. Fetching the actual file contents (truncated to stay within the overall character budget) and packaging everything—metadata",
+      "answerPreview": "**What `buildMentorContext` does – step‑by‑step**\n\n| Step | What the code does | Where in the file |\n|------|-------------------|-------------------|\n| 1️⃣ Tokenise the user question | `tokens = tokenize(question)` – the question is broken into lower‑case lexical tokens that will be used for matching. | `backend/src/modules/mentor/mentorContext.service.js:68‑69` |\n| 2️⃣ Collect “important” file pa",
+      "usage": {
+        "queue_time": 0.318963453,
+        "prompt_tokens": 5072,
+        "prompt_time": 0.114026424,
+        "completion_tokens": 1800,
+        "completion_time": 2.304905863,
+        "total_tokens": 6872,
+        "total_time": 2.418932287,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 333
+        }
+      },
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "BODHI-06",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "commitSha": "0220a1b14c665c325a225fe385e2b44547155781",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "promptVersion": "mentor-v1",
+      "category": "unsupported",
+      "question": "Which file implements a GraphQL subscription resolver in Bodhi?",
+      "status": "passed",
+      "latencyMs": 49726,
+      "retries": 1,
+      "expectedSourceFiles": [],
+      "expectedEvidence": {
+        "symbols": [],
+        "snippets": []
+      },
+      "retrievedSourceFiles": [
+        "frontend/src/pages/AIMentorPage.jsx",
+        "frontend/src/pages/AIMentorPage.jsx",
+        "frontend/src/pages/AIMentorPage.jsx",
+        "backend/server.js",
+        "frontend/src/pages/NotFoundPage.jsx",
+        "backend/services/githubService.js",
+        "package.json",
+        "backend/services/technologyAnalyzer.js"
+      ],
+      "retrievedChunks": [
+        {
+          "path": "frontend/src/pages/AIMentorPage.jsx",
+          "startLine": 1,
+          "endLine": 39,
+          "symbolName": null
+        },
+        {
+          "path": "frontend/src/pages/AIMentorPage.jsx",
+          "startLine": 353,
+          "endLine": 362,
+          "symbolName": "startNewConversation"
+        },
+        {
+          "path": "frontend/src/pages/AIMentorPage.jsx",
+          "startLine": 224,
+          "endLine": 297,
+          "symbolName": "AIMentorPage"
+        },
+        {
+          "path": "backend/server.js",
+          "startLine": 1,
+          "endLine": 35,
+          "symbolName": "startServer"
+        },
+        {
+          "path": "frontend/src/pages/NotFoundPage.jsx",
+          "startLine": 1,
+          "endLine": 24,
+          "symbolName": "NotFoundPage"
+        },
+        {
+          "path": "backend/services/githubService.js",
+          "startLine": 1,
+          "endLine": 14,
+          "symbolName": null
+        },
+        {
+          "path": "package.json",
+          "startLine": 1,
+          "endLine": 16,
+          "symbolName": "script:test"
+        },
+        {
+          "path": "backend/services/technologyAnalyzer.js",
+          "startLine": 82,
+          "endLine": 86,
+          "symbolName": null
+        }
+      ],
+      "retrievedChunkCount": 8,
+      "retrievalMetrics": {
+        "applicable": false,
+        "hitAtK": null,
+        "recallAtK": null,
+        "mrr": null,
+        "matchedExpectedFiles": []
+      },
+      "evidenceMatch": null,
+      "answerMetrics": {
+        "citedFiles": [
+          "backend/server.js",
+          "backend/services/githubService.js"
+        ],
+        "validCitedFiles": [
+          "backend/server.js",
+          "backend/services/githubService.js"
+        ],
+        "citationFileAccuracy": 1,
+        "citationEvidenceAccuracy": 1,
+        "criteria": {
+          "applicable": false,
+          "score": null,
+          "matched": [],
+          "missed": []
+        },
+        "unsupportedRefusal": 1,
+        "crossFileSuccess": null
+      },
+      "objectiveChecks": {
+        "requiredSourceRetrieved": null,
+        "allCitationsValidOrRetrieved": true,
+        "noFabricatedSourceReference": true,
+        "unsupportedQuestionRefused": true,
+        "citationEvidenceVerified": true
+      },
+      "answerQualityChecks": {
+        "methodology": "heuristic_requires_manual_or_judge_review",
+        "expectedCriteriaCoverage": null,
+        "crossFileReasoningHeuristic": null,
+        "unsupportedClaimsWarningCount": 1,
+        "verificationStatus": "partially_verified",
+        "llmJudgeScore": null
+      },
+      "verification": {
+        "status": "partial",
+        "overall_status": "partially_verified",
+        "source_exists": true,
+        "citation_validity": "valid",
+        "symbol_validity": "none",
+        "line_range_validity": "not_specified",
+        "evidence_coverage": "strong",
+        "claim_support": "partially_supported",
+        "confidence": "medium",
+        "verifiedSourceCount": 8,
+        "citedVerifiedPaths": [
+          "backend/server.js",
+          "backend/services/githubService.js"
+        ],
+        "rejectedReferenceCount": 0,
+        "invalidLineRangeCount": 0,
+        "unrecognizedSymbols": [],
+        "ambiguousSymbols": [],
+        "claimEvaluation": {
+          "totalEvaluated": 2,
+          "supportedCount": 1,
+          "unsupportedCount": 1,
+          "contradictoryCount": 0,
+          "claims": [
+            {
+              "text": "* The repository’s listed source files (e.g., `backend/server.js`, `backend/services/githubService.js`, the various controllers, services, routes, and frontend React components) ar",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "* The metadata and the extracted code chunks do not mention GraphQL, subscription handling, or any related libraries (e.g., `apollo-server`, `graphql-subscriptions`, etc.).",
+              "status": "unsupported",
+              "reason": "Referenced identifiers not found in retrieved chunks"
+            }
+          ]
+        },
+        "warnings": [
+          "0 contradictory and 1 unsupported repository claim(s) detected."
+        ]
+      },
+      "citations": [
+        "backend/server.js",
+        "backend/services/githubService.js"
+      ],
+      "answer": "Based on the indexed repository data that was provided, **no file containing a GraphQL subscription resolver was found**.\n\n* The repository’s listed source files (e.g., `backend/server.js`, `backend/services/githubService.js`, the various controllers, services, routes, and frontend React components) are all centered around a traditional REST/Express architecture.  \n* The metadata and the extracted code chunks do not mention GraphQL, subscription handling, or any related libraries (e.g., `apollo-server`, `graphql-subscriptions`, etc.).  \n* The verified file‑symbol relationships and the explicit code excerpts that were supplied contain no references to GraphQL types, resolvers, or subscription logic.\n\nTherefore, with the evidence available, I cannot verify the existence of a GraphQL subscription resolver in this codebase. If such a resolver exists, it is either in a file that was not indexed or was omitted from the current context.",
+      "answerPreview": "Based on the indexed repository data that was provided, **no file containing a GraphQL subscription resolver was found**.\n\n* The repository’s listed source files (e.g., `backend/server.js`, `backend/services/githubService.js`, the various controllers, services, routes, and frontend React components) are all centered around a traditional REST/Express architecture.  \n* The metadata and the extracted",
+      "usage": {
+        "queue_time": 0.278315729,
+        "prompt_tokens": 4978,
+        "prompt_time": 0.118967835,
+        "completion_tokens": 345,
+        "completion_time": 0.54473854,
+        "total_tokens": 5323,
+        "total_time": 0.663706375,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 151
+        }
+      },
+      "needsManualReview": true,
+      "failureReasons": []
+    },
+    {
+      "id": "BODHI-07",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "commitSha": "0220a1b14c665c325a225fe385e2b44547155781",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "promptVersion": "mentor-v1",
+      "category": "architecture",
+      "question": "Where does the backend server start up and what happens before app.listen is called?",
+      "status": "passed",
+      "latencyMs": 4586,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "backend/server.js"
+      ],
+      "expectedEvidence": {
+        "symbols": [
+          "startServer"
+        ],
+        "snippets": [
+          "connectDatabase"
+        ]
+      },
+      "retrievedSourceFiles": [
+        "backend/server.js",
+        "backend/package.json",
+        "frontend/src/pages/AIMentorPage.jsx",
+        "backend/src/config/db.js",
+        "frontend/src/App.jsx",
+        "frontend/src/pages/AnalysisPage.jsx",
+        "backend/src/config/db.js",
+        "backend/services/githubService.js"
+      ],
+      "retrievedChunks": [
+        {
+          "path": "backend/server.js",
+          "startLine": 1,
+          "endLine": 35,
+          "symbolName": "startServer"
+        },
+        {
+          "path": "backend/package.json",
+          "startLine": 1,
+          "endLine": 30,
+          "symbolName": "script:start"
+        },
+        {
+          "path": "frontend/src/pages/AIMentorPage.jsx",
+          "startLine": 353,
+          "endLine": 362,
+          "symbolName": "startNewConversation"
+        },
+        {
+          "path": "backend/src/config/db.js",
+          "startLine": 1,
+          "endLine": 31,
+          "symbolName": "registerListeners"
+        },
+        {
+          "path": "frontend/src/App.jsx",
+          "startLine": 1,
+          "endLine": 54,
+          "symbolName": "App"
+        },
+        {
+          "path": "frontend/src/pages/AnalysisPage.jsx",
+          "startLine": 163,
+          "endLine": 195,
+          "symbolName": "handleStartAnalysis"
+        },
+        {
+          "path": "backend/src/config/db.js",
+          "startLine": 33,
+          "endLine": 51,
+          "symbolName": "connectDatabase"
+        },
+        {
+          "path": "backend/services/githubService.js",
+          "startLine": 46,
+          "endLine": 53,
+          "symbolName": "fetchRepositoryDetails"
+        }
+      ],
+      "retrievedChunkCount": 8,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "backend/server.js"
+        ]
+      },
+      "evidenceMatch": null,
+      "answerMetrics": {
+        "citedFiles": [
+          "backend/server.js",
+          "node server.js",
+          "backend/package.json",
+          "server.js",
+          "backend/src/config/db.js"
+        ],
+        "validCitedFiles": [
+          "backend/server.js",
+          "backend/package.json",
+          "backend/src/config/db.js"
+        ],
+        "citationFileAccuracy": 0.6,
+        "citationEvidenceAccuracy": 0,
+        "criteria": {
+          "applicable": true,
+          "score": 1,
+          "matched": [
+            "startServer",
+            "connectDatabase",
+            "app.listen"
+          ],
+          "missed": []
+        },
+        "unsupportedRefusal": null,
+        "crossFileSuccess": null
+      },
+      "objectiveChecks": {
+        "requiredSourceRetrieved": true,
+        "allCitationsValidOrRetrieved": false,
+        "noFabricatedSourceReference": false,
+        "unsupportedQuestionRefused": null,
+        "citationEvidenceVerified": false
+      },
+      "answerQualityChecks": {
+        "methodology": "heuristic_requires_manual_or_judge_review",
+        "expectedCriteriaCoverage": 1,
+        "crossFileReasoningHeuristic": null,
+        "unsupportedClaimsWarningCount": 3,
+        "verificationStatus": "partially_verified",
+        "llmJudgeScore": null
+      },
+      "verification": {
+        "status": "partial",
+        "overall_status": "partially_verified",
+        "source_exists": true,
+        "citation_validity": "mixed",
+        "symbol_validity": "invalid",
+        "line_range_validity": "not_specified",
+        "evidence_coverage": "strong",
+        "claim_support": "contradictory",
+        "confidence": "medium",
+        "verifiedSourceCount": 8,
+        "citedVerifiedPaths": [
+          "backend/server.js",
+          "backend/package.json",
+          "backend/src/config/db.js"
+        ],
+        "rejectedReferenceCount": 2,
+        "invalidLineRangeCount": 0,
+        "unrecognizedSymbols": [
+          "scripts.start",
+          "app.listen",
+          "env.isMongoConfigured",
+          "mongoose.connect"
+        ],
+        "ambiguousSymbols": [],
+        "claimEvaluation": {
+          "totalEvaluated": 14,
+          "supportedCount": 9,
+          "unsupportedCount": 3,
+          "contradictoryCount": 2,
+          "claims": [
+            {
+              "text": "| `backend/server.js` | The actual Node entry point that is executed when the backend is started (`node server.js`).",
+              "status": "contradictory",
+              "reason": "Cites path not present in indexed repository"
+            },
+            {
+              "text": "| `backend/package.json` – `scripts.start` | The npm script that runs the file above (`\"start\": \"node server.js\"`).",
+              "status": "unsupported",
+              "reason": "Some referenced identifiers were absent from retrieved chunks"
+            },
+            {
+              "text": "*Evidence* – `backend/server.js` is the file listed as **[package_entry/main_runtime]** and the `start` script in `backend/package.json` points to it (`\"start\": \"node server.js\"`【b",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "**Module loading (top‑level imports)**",
+              "status": "unsupported",
+              "reason": "Insufficient overlap with retrieved chunks"
+            },
+            {
+              "text": "*These lines are executed as soon as `server.js` is required, before any function runs*【backend/server.js:1-8】.",
+              "status": "contradictory",
+              "reason": "Cites path not present in indexed repository"
+            },
+            {
+              "text": "**`startServer` is defined and immediately invoked**",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "Inside `startServer` the first asynchronous step is:",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "This call is wrapped in a `try / catch`.",
+              "status": "unsupported",
+              "reason": "Insufficient overlap with retrieved chunks"
+            },
+            {
+              "text": "*`connectDatabase` lives in `backend/src/config/db.js`*【backend/src/config/db.js:33-51】.",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "**What `connectDatabase` does (still “before” `app.listen`)**",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            }
+          ]
+        },
+        "warnings": [
+          "Unverified file path(s) mentioned: node server.js, server.js",
+          "Unrecognized symbol(s) not found in index: scripts.start, app.listen, env.isMongoConfigured, mongoose.connect",
+          "2 contradictory and 3 unsupported repository claim(s) detected."
+        ]
+      },
+      "citations": [
+        "backend/server.js",
+        "node server.js",
+        "backend/package.json",
+        "server.js",
+        "backend/src/config/db.js"
+      ],
+      "answer": "**Backend start‑up entry point**\n\n| File | Role |\n|------|------|\n| `backend/server.js` | The actual Node entry point that is executed when the backend is started (`node server.js`). |\n| `backend/package.json` – `scripts.start` | The npm script that runs the file above (`\"start\": \"node server.js\"`). |\n\n*Evidence* – `backend/server.js` is the file listed as **[package_entry/main_runtime]** and the `start` script in `backend/package.json` points to it (`\"start\": \"node server.js\"`【backend/package.json:7-9】).\n\n---\n\n### What happens **before** `app.listen` is called\n\n1. **Module loading (top‑level imports)**  \n   ```js\n   const env = require(\"./src/config/env\");\n   const { connectDatabase, disconnectDatabase } = require(\"./src/config/db\");\n   const { logger } = require(\"./src/utils/logger\");\n   const app = require(\"./src/app\");\n   // Ensure background job processor is registered on boot\n   require(\"./src/modules/analysis/analysis.service\");\n   ```\n   *These lines are executed as soon as `server.js` is required, before any function runs*【backend/server.js:1-8】.\n\n2. **`startServer` is defined and immediately invoked**  \n   ```js\n   const startServer = async () => { … };\n   startServer();               // line 34\n   ```\n   The call at the bottom of the file triggers the start‑up sequence【backend/server.js:34】.\n\n3. **Attempt to connect to MongoDB**  \n   Inside `startServer` the first asynchronous step is:\n   ```js\n   await connectDatabase();\n   ```\n   This call is wrapped in a `try / catch`. If the connection fails, a warning is logged but the server continues to start.  \n   *`connectDatabase` lives in `backend/src/config/db.js`*【backend/src/config/db.js:33-51】.\n\n4. **What `connectDatabase` does (still “before” `app.listen`)**  \n   * Checks whether the required `MONGODB_URI` is configured (`env.isMongoConfigured`). If not, it logs a warning and returns `false`.  \n   * If a connection is already open (`mongoose.connection.readyState === 1`) it returns early.  \n   * Calls `registerListeners()` (which attaches Mongoose connection event listeners – see `registerListeners` in the same file, lines 14‑31).  \n   * Calls `mongoose.connect` with the URI and timeout options, then returns `true`.  \n\n   These steps are all performed **prior** to the HTTP server being bound.\n\n5. **Logging of a failed DB connection**  \n   If `connectDatabase` throws, the `catch` block logs the error:\n   ```js\n   logger.error(\"Initial MongoDB connection failed; starting HTTP server with DB unavailable\", {\n       message: error.message\n   });\n   ```\n   This ensures the process does not abort because the database is unavailable【backend/server.js:11-16】.\n\n6. **Only after the DB step does the HTTP server start**  \n   ```js\n   const server = app.listen(env.PORT, () => {\n       logger.info(`Bodui server is running on port ${env.PORT} (${env.NODE_ENV})`);\n   });\n   ```\n   This is the first call to `app.listen`, and it occurs **after** the DB connection attempt and after the background analysis service has been required.  \n\n7. **Post‑listen setup (graceful shutdown)**  \n   Immediately after `app.listen`, the code registers signal handlers (`SIGINT`, `SIGTERM`) that close the HTTP server and then call `disconnectDatabase()` before exiting. These handlers are attached **after** the server is listening, but they are part of the same start‑up function【backend/server.js:22-32】.\n\n---\n\n### Summary of the pre‑listen flow\n\n1. Node loads `backend/server.js` (via `npm start`).  \n2. Top‑level imports bring in configuration, logger, the Express `app`, and the analysis background job module.  \n3. `startServer()` runs:  \n   * Tries to establish a MongoDB connection (`connectDatabase`).  \n   * If the DB is unavailable, logs an error but continues.  \n4. Once the DB step finishes (successfully or not), the Express app is bound to the configured port with `app.listen`.  \n\nAll of the above steps are directly visible in the indexed code chunks; no additional speculation is required.\n\n> **Source Verification Warning:** Could not verify unverified path(s): `node server.js`, `server.js` against the indexed repository. Rely only on the verified sources below.",
+      "answerPreview": "**Backend start‑up entry point**\n\n| File | Role |\n|------|------|\n| `backend/server.js` | The actual Node entry point that is executed when the backend is started (`node server.js`). |\n| `backend/package.json` – `scripts.start` | The npm script that runs the file above (`\"start\": \"node server.js\"`). |\n\n*Evidence* – `backend/server.js` is the file listed as **[package_entry/main_runtime]** and the ",
+      "usage": {
+        "queue_time": 0.158365756,
+        "prompt_tokens": 5478,
+        "prompt_time": 0.120307189,
+        "completion_tokens": 1212,
+        "completion_time": 1.74418065,
+        "total_tokens": 6690,
+        "total_time": 1.8644878390000001,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 248
+        }
+      },
+      "needsManualReview": true,
+      "failureReasons": []
+    },
+    {
+      "id": "BODHI-13",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "commitSha": "0220a1b14c665c325a225fe385e2b44547155781",
+      "provider": null,
+      "model": null,
+      "promptVersion": "mentor-v1",
+      "category": "file_function",
+      "question": "How does parseGitHubRepoUrl in backend/src/utils/githubUrl.js validate and normalize GitHub URLs?",
+      "status": "errored",
+      "latencyMs": 141108,
+      "retries": 2,
+      "expectedSourceFiles": [
+        "backend/src/utils/githubUrl.js"
+      ],
+      "expectedEvidence": {
+        "symbols": [
+          "parseGitHubRepoUrl"
+        ],
+        "snippets": []
+      },
+      "retrievedSourceFiles": [],
+      "retrievedChunks": [],
+      "retrievedChunkCount": 0,
+      "retrievalMetrics": null,
+      "evidenceMatch": null,
+      "answerMetrics": null,
+      "objectiveChecks": null,
+      "answerQualityChecks": null,
+      "verification": null,
+      "citations": [],
+      "answer": null,
+      "usage": null,
+      "needsManualReview": true,
+      "failureReasons": [
+        "AI_RATE_LIMIT: groq rate limit reached. Please wait and try again."
+      ]
+    },
+    {
+      "id": "BODHI-20",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "commitSha": "0220a1b14c665c325a225fe385e2b44547155781",
+      "provider": null,
+      "model": null,
+      "promptVersion": "mentor-v1",
+      "category": "cross_file",
+      "question": "How does backend/server.js wire together backend/src/app.js and backend/src/config/db.js on boot?",
+      "status": "errored",
+      "latencyMs": 142018,
+      "retries": 2,
+      "expectedSourceFiles": [
+        "backend/server.js",
+        "backend/src/app.js",
+        "backend/src/config/db.js"
+      ],
+      "expectedEvidence": {
+        "symbols": [
+          "startServer",
+          "connectDatabase"
+        ],
+        "snippets": []
+      },
+      "retrievedSourceFiles": [],
+      "retrievedChunks": [],
+      "retrievedChunkCount": 0,
+      "retrievalMetrics": null,
+      "evidenceMatch": null,
+      "answerMetrics": null,
+      "objectiveChecks": null,
+      "answerQualityChecks": null,
+      "verification": null,
+      "citations": [],
+      "answer": null,
+      "usage": null,
+      "needsManualReview": true,
+      "failureReasons": [
+        "AI_RATE_LIMIT: groq rate limit reached. Please wait and try again."
+      ]
+    },
+    {
+      "id": "BODHI-27",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "commitSha": "0220a1b14c665c325a225fe385e2b44547155781",
+      "provider": null,
+      "model": null,
+      "promptVersion": "mentor-v1",
+      "category": "retrieval_relevance",
+      "question": "How are CommonJS exports and named exports extracted from AST trees in jsExtractor.js?",
+      "status": "errored",
+      "latencyMs": 141556,
+      "retries": 2,
+      "expectedSourceFiles": [
+        "backend/src/intelligence/extractors/jsExtractor.js"
+      ],
+      "expectedEvidence": {
+        "symbols": [
+          "collectCommonJsExports",
+          "extractNamedExports"
+        ],
+        "snippets": []
+      },
+      "retrievedSourceFiles": [],
+      "retrievedChunks": [],
+      "retrievedChunkCount": 0,
+      "retrievalMetrics": null,
+      "evidenceMatch": null,
+      "answerMetrics": null,
+      "objectiveChecks": null,
+      "answerQualityChecks": null,
+      "verification": null,
+      "citations": [],
+      "answer": null,
+      "usage": null,
+      "needsManualReview": true,
+      "failureReasons": [
+        "AI_RATE_LIMIT: groq rate limit reached. Please wait and try again."
+      ]
+    },
+    {
+      "id": "PASSPORT-01",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "commitSha": "217018dbc46dcd4118dd6f2c60c8d97010c587f8",
+      "provider": null,
+      "model": null,
+      "promptVersion": "mentor-v1",
+      "category": "architecture",
+      "question": "What does lib/index.js export as the public Passport API?",
+      "status": "errored",
+      "latencyMs": 141325,
+      "retries": 2,
+      "expectedSourceFiles": [
+        "lib/index.js"
+      ],
+      "expectedEvidence": {
+        "symbols": [],
+        "snippets": [
+          "new Passport()"
+        ]
+      },
+      "retrievedSourceFiles": [],
+      "retrievedChunks": [],
+      "retrievedChunkCount": 0,
+      "retrievalMetrics": null,
+      "evidenceMatch": null,
+      "answerMetrics": null,
+      "objectiveChecks": null,
+      "answerQualityChecks": null,
+      "verification": null,
+      "citations": [],
+      "answer": null,
+      "usage": null,
+      "needsManualReview": true,
+      "failureReasons": [
+        "AI_RATE_LIMIT: groq rate limit reached. Please wait and try again."
+      ]
+    },
+    {
+      "id": "PASSPORT-02",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "commitSha": "217018dbc46dcd4118dd6f2c60c8d97010c587f8",
+      "provider": null,
+      "model": null,
+      "promptVersion": "mentor-v1",
+      "category": "file_function",
+      "question": "What arguments does AuthenticationError in lib/errors/authenticationerror.js accept and what properties does it set?",
+      "status": "errored",
+      "latencyMs": 140467,
+      "retries": 2,
+      "expectedSourceFiles": [
+        "lib/errors/authenticationerror.js"
+      ],
+      "expectedEvidence": {
+        "symbols": [
+          "AuthenticationError"
+        ],
+        "snippets": []
+      },
+      "retrievedSourceFiles": [],
+      "retrievedChunks": [],
+      "retrievedChunkCount": 0,
+      "retrievalMetrics": null,
+      "evidenceMatch": null,
+      "answerMetrics": null,
+      "objectiveChecks": null,
+      "answerQualityChecks": null,
+      "verification": null,
+      "citations": [],
+      "answer": null,
+      "usage": null,
+      "needsManualReview": true,
+      "failureReasons": [
+        "AI_RATE_LIMIT: groq rate limit reached. Please wait and try again."
+      ]
+    },
+    {
+      "id": "PASSPORT-03",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "commitSha": "217018dbc46dcd4118dd6f2c60c8d97010c587f8",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "promptVersion": "mentor-v1",
+      "category": "cross_file",
+      "question": "How does lib/authenticator.js wire together lib/framework/connect.js and lib/sessionmanager.js?",
+      "status": "passed",
+      "latencyMs": 4240187,
+      "retries": 2,
+      "expectedSourceFiles": [
+        "lib/authenticator.js",
+        "lib/framework/connect.js",
+        "lib/sessionmanager.js"
+      ],
+      "expectedEvidence": {
+        "symbols": [
+          "Authenticator",
+          "SessionManager"
+        ],
+        "snippets": []
+      },
+      "retrievedSourceFiles": [
+        "lib/authenticator.js",
+        "lib/sessionmanager.js",
+        "lib/authenticator.js",
+        "lib/framework/connect.js",
+        "lib/sessionmanager.js",
+        "lib/index.js",
+        ".github/workflows/node.yml",
+        "README.md",
+        "lib/strategies/session.js",
+        "README.md",
+        ".github/FUNDING.yml"
+      ],
+      "retrievedChunks": [
+        {
+          "path": "lib/authenticator.js",
+          "startLine": 1,
+          "endLine": 21,
+          "symbolName": "Authenticator"
+        },
+        {
+          "path": "lib/sessionmanager.js",
+          "startLine": 1,
+          "endLine": 12,
+          "symbolName": "SessionManager"
+        },
+        {
+          "path": "lib/authenticator.js",
+          "startLine": 22,
+          "endLine": 71,
+          "symbolName": null
+        },
+        {
+          "path": "lib/framework/connect.js",
+          "startLine": 1,
+          "endLine": 23,
+          "symbolName": null
+        },
+        {
+          "path": "lib/sessionmanager.js",
+          "startLine": 13,
+          "endLine": 97,
+          "symbolName": null
+        },
+        {
+          "path": "lib/index.js",
+          "startLine": 1,
+          "endLine": 25,
+          "symbolName": null
+        },
+        {
+          "path": ".github/workflows/node.yml",
+          "startLine": 1,
+          "endLine": 43,
+          "symbolName": null
+        },
+        {
+          "path": "README.md",
+          "startLine": 227,
+          "endLine": 237,
+          "symbolName": "Related Modules"
+        },
+        {
+          "path": "lib/strategies/session.js",
+          "startLine": 42,
+          "endLine": 59,
+          "symbolName": "SessionStrategy"
+        },
+        {
+          "path": "README.md",
+          "startLine": 1,
+          "endLine": 3,
+          "symbolName": "Passport"
+        },
+        {
+          "path": ".github/FUNDING.yml",
+          "startLine": 1,
+          "endLine": 4,
+          "symbolName": null
+        }
+      ],
+      "retrievedChunkCount": 11,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "lib/authenticator.js",
+          "lib/sessionmanager.js",
+          "lib/framework/connect.js"
+        ]
+      },
+      "evidenceMatch": null,
+      "answerMetrics": {
+        "citedFiles": [
+          "lib/authenticator.js",
+          "lib/framework/connect.js",
+          "lib/sessionmanager.js",
+          "../middleware/initialize",
+          "../middleware/authenticate",
+          "connect.js",
+          "sessionmanager.js",
+          "middleware/initialize.js",
+          "authenticator.js"
+        ],
+        "validCitedFiles": [
+          "lib/authenticator.js",
+          "lib/framework/connect.js",
+          "lib/sessionmanager.js"
+        ],
+        "citationFileAccuracy": 0.3333,
+        "citationEvidenceAccuracy": 0,
+        "criteria": {
+          "applicable": true,
+          "score": 1,
+          "matched": [
+            "SessionManager",
+            "framework",
+            "connect"
+          ],
+          "missed": []
+        },
+        "unsupportedRefusal": null,
+        "crossFileSuccess": 1
+      },
+      "objectiveChecks": {
+        "requiredSourceRetrieved": true,
+        "allCitationsValidOrRetrieved": false,
+        "noFabricatedSourceReference": false,
+        "unsupportedQuestionRefused": null,
+        "citationEvidenceVerified": false
+      },
+      "answerQualityChecks": {
+        "methodology": "heuristic_requires_manual_or_judge_review",
+        "expectedCriteriaCoverage": 1,
+        "crossFileReasoningHeuristic": 1,
+        "unsupportedClaimsWarningCount": 3,
+        "verificationStatus": "partially_verified",
+        "llmJudgeScore": null
+      },
+      "verification": {
+        "status": "partial",
+        "overall_status": "partially_verified",
+        "source_exists": true,
+        "citation_validity": "mixed",
+        "symbol_validity": "invalid",
+        "line_range_validity": "not_specified",
+        "evidence_coverage": "strong",
+        "claim_support": "contradictory",
+        "confidence": "medium",
+        "verifiedSourceCount": 11,
+        "citedVerifiedPaths": [
+          "lib/authenticator.js",
+          "lib/framework/connect.js",
+          "lib/sessionmanager.js"
+        ],
+        "rejectedReferenceCount": 6,
+        "invalidLineRangeCount": 0,
+        "unrecognizedSymbols": [
+          "this._framework",
+          "this._sm",
+          "Authenticator.prototype.init",
+          "serializeUser",
+          "logIn",
+          "logOut"
+        ],
+        "ambiguousSymbols": [],
+        "claimEvaluation": {
+          "totalEvaluated": 16,
+          "supportedCount": 12,
+          "unsupportedCount": 2,
+          "contradictoryCount": 2,
+          "claims": [
+            {
+              "text": "`lib/authenticator.js` creates the *framework* object from `lib/framework/connect.js` and stores a *session manager* instance from `lib/sessionmanager.js` during its `init()` routi",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "The two pieces are then held on the `Authenticator` instance (`this._framework` and `this._sm`) so that the Connect‑style middleware (`initialize` / `authenticate`) can later call ",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "| File | What it **requires** (imports) | What it **exports** |",
+              "status": "unsupported",
+              "reason": "Insufficient overlap with retrieved chunks"
+            },
+            {
+              "text": "| **`lib/authenticator.js`** | `SessionStrategy` (`./strategies/session`) – line 2  <br> `SessionManager` (`./sessionmanager`) – line 3 | The `Authenticator` constructor (module.ex",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "| **`lib/framework/connect.js`** | `initialize` middleware (`../middleware/initialize`) – line 4  <br> `authenticate` middleware (`../middleware/authenticate`) – line 5 | An object",
+              "status": "contradictory",
+              "reason": "Cites path not present in indexed repository"
+            },
+            {
+              "text": "| **`lib/sessionmanager.js`** | `utils-merge` (`utils-merge`) – line 1 | The `SessionManager` constructor (module.exports at line 96) |",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "**`Authenticator.prototype.init`** (the only place where the two modules are tied together)",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "* **Line 34** (`this.framework(require('./framework/connect')());`)",
+              "status": "supported",
+              "reason": "Supported by retrieved chunk evidence"
+            },
+            {
+              "text": "* Calls `require('./framework/connect')()` – the function exported by *connect.js* – which returns the object `{ initialize, authenticate }` (see `lib/framework/connect.js` lines 1",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "* The returned object is handed to `this.framework(...)`.",
+              "status": "supported",
+              "reason": "Supported by retrieved chunk evidence"
+            }
+          ]
+        },
+        "warnings": [
+          "Unverified file path(s) mentioned: ../middleware/initialize, ../middleware/authenticate, connect.js, sessionmanager.js, middleware/initialize.js, authenticator.js",
+          "Unrecognized symbol(s) not found in index: this._framework, this._sm, Authenticator.prototype.init, serializeUser, logIn, logOut",
+          "2 contradictory and 2 unsupported repository claim(s) detected."
+        ]
+      },
+      "citations": [
+        "lib/authenticator.js",
+        "lib/framework/connect.js",
+        "lib/sessionmanager.js",
+        "../middleware/initialize",
+        "../middleware/authenticate",
+        "connect.js",
+        "sessionmanager.js",
+        "middleware/initialize.js",
+        "authenticator.js"
+      ],
+      "answer": "**Short answer**\n\n`lib/authenticator.js` creates the *framework* object from `lib/framework/connect.js` and stores a *session manager* instance from `lib/sessionmanager.js` during its `init()` routine. The two pieces are then held on the `Authenticator` instance (`this._framework` and `this._sm`) so that the Connect‑style middleware (`initialize` / `authenticate`) can later call into the session manager when a request is processed.\n\n---\n\n### 1. What the files export / import  \n\n| File | What it **requires** (imports) | What it **exports** |\n|------|--------------------------------|---------------------|\n| **`lib/authenticator.js`** | `SessionStrategy` (`./strategies/session`) – line 2  <br> `SessionManager` (`./sessionmanager`) – line 3 | The `Authenticator` constructor (module.exports at end of file, not shown in the excerpt) |\n| **`lib/framework/connect.js`** | `initialize` middleware (`../middleware/initialize`) – line 4  <br> `authenticate` middleware (`../middleware/authenticate`) – line 5 | An object `{ initialize, authenticate }` returned by the exported function – lines 16‑21 |\n| **`lib/sessionmanager.js`** | `utils-merge` (`utils-merge`) – line 1 | The `SessionManager` constructor (module.exports at line 96) |\n\nAll of these import statements are present in the indexed repository (see the “Verified file/symbol relationships” list).\n\n---\n\n### 2. Where the wiring happens  \n\n**`Authenticator.prototype.init`** (the only place where the two modules are tied together)  \n\n```javascript\n// lib/authenticator.js  (lines 33‑37)\nAuthenticator.prototype.init = function() {\n  this.framework(require('./framework/connect')());               // ← loads connect.js\n  this.use(new SessionStrategy({ key: this._key },               // ← registers the session strategy\n                               this.deserializeUser.bind(this)));\n  this._sm = new SessionManager({ key: this._key },               // ← creates a SessionManager\n                               this.serializeUser.bind(this));\n};\n```\n\n* **Line 34** (`this.framework(require('./framework/connect')());`)  \n  * Calls `require('./framework/connect')()` – the function exported by *connect.js* – which returns the object `{ initialize, authenticate }` (see `lib/framework/connect.js` lines 16‑21).  \n  * The returned object is handed to `this.framework(...)`. Although the implementation of `framework()` is not shown in the excerpt, the effect is that the `Authenticator` instance now holds a reference to the Connect‑style middleware under `this._framework` (or a similarly named property).\n\n* **Line 36** (`this._sm = new SessionManager(...);`)  \n  * Instantiates `SessionManager` (imported on line 3 of *authenticator.js*) with the same key that the `Authenticator` uses and with a bound `serializeUser` callback.  \n  * The resulting instance is stored on the authenticator as `this._sm`.\n\nThus, **the wiring is performed in a single `init()` call**:\n1. Load the *framework* (middleware) from `connect.js` and attach it to the authenticator.\n2. Create a *session manager* from `sessionmanager.js` and attach it to the authenticator.\n\n---\n\n### 3. How the two pieces interact later (inferred from the code)\n\n* The **framework object** (`initialize`, `authenticate`) is designed to be used as Express/Connect middleware. When an application does:\n\n  ```js\n  app.use(passport.initialize());\n  app.use(passport.session());\n  ```\n\n  the `initialize` middleware (from `middleware/initialize.js`) will look for the authenticator’s session manager (`req._passport = { instance: this, ... }`) and call its methods (`logIn`, `logOut`, etc.).  \n\n* The **session manager** (`this._sm`) provides the `logIn` / `logOut` logic that the `initialize` middleware ultimately invokes. The concrete calls are not visible in the supplied snippets, so we cannot point to a specific line that shows `this._sm` being used inside the middleware. **What we can verify** is that the authenticator stores the manager in `this._sm` (line 36) and that the middleware is exposed via `connect.js` (lines 18‑21).\n\n---\n\n### 4. Summary of the wiring flow  \n\n1. **Import phase** – `authenticator.js` imports `SessionManager` (line 3) and the `connect` module (via `require` inside `init`).  \n2. **Initialization** – `Authenticator.prototype.init` (lines 33‑37)  \n   * Calls `require('./framework/connect')()` → receives `{ initialize, authenticate }`.  \n   * Passes that object to `this.framework(...)`, storing it for later use as middleware.  \n   * Instantiates `SessionManager` with the same key and a bound serializer, storing it as `this._sm`.  \n3. **Runtime usage** – The stored framework object is used by the application as Connect/Express middleware, and that middleware internally references `this._sm` to manage login sessions.\n\nAll of the above statements are directly supported by the indexed repository data:\n\n* `Authenticator.prototype.init` implementation – **lib/authenticator.js:33‑37**  \n* `connect.js` export – **lib/framework/connect.js:16‑21**  \n* `SessionManager` constructor – **lib/sessionmanager.js:3‑12** (definition) and **lib/sessionmanager.js:96** (module.exports)  \n\nAnything beyond these lines (e.g., the exact code inside `middleware/initialize.js` that calls `this._sm`) is **not present in the supplied context**, so we cannot cite it. The description of that interaction is therefore an inference based on the typical design of Passport and the naming of the properties.\n\n> **Source Verification Warning:** Could not verify unverified path(s): `../middleware/initialize`, `../middleware/authenticate`, `connect.js`, `sessionmanager.js`, `middleware/initialize.js`, `authenticator.js` against the indexed repository. Rely only on the verified sources below.",
+      "answerPreview": "**Short answer**\n\n`lib/authenticator.js` creates the *framework* object from `lib/framework/connect.js` and stores a *session manager* instance from `lib/sessionmanager.js` during its `init()` routine. The two pieces are then held on the `Authenticator` instance (`this._framework` and `this._sm`) so that the Connect‑style middleware (`initialize` / `authenticate`) can later call into the session m",
+      "usage": {
+        "queue_time": 0.318756786,
+        "prompt_tokens": 4505,
+        "prompt_time": 0.105238346,
+        "completion_tokens": 1638,
+        "completion_time": 2.306573162,
+        "total_tokens": 6143,
+        "total_time": 2.411811508,
+        "completion_tokens_details": {
+          "reasoning_tokens": 375
+        }
+      },
+      "needsManualReview": true,
+      "failureReasons": []
+    },
+    {
+      "id": "PASSPORT-04",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "commitSha": "217018dbc46dcd4118dd6f2c60c8d97010c587f8",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "promptVersion": "mentor-v1",
+      "category": "retrieval_relevance",
+      "question": "Where is strategy registration implemented in Passport?",
+      "status": "passed",
+      "latencyMs": 16096,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "lib/authenticator.js"
+      ],
+      "expectedEvidence": {
+        "symbols": [
+          "Authenticator"
+        ],
+        "snippets": []
+      },
+      "retrievedSourceFiles": [
+        "README.md",
+        "README.md",
+        "lib/index.js",
+        "lib/strategies/session.js",
+        "README.md",
+        "lib/authenticator.js",
+        "test/authenticator.middleware.test.js",
+        "README.md"
+      ],
+      "retrievedChunks": [
+        {
+          "path": "README.md",
+          "startLine": 1,
+          "endLine": 3,
+          "symbolName": "Passport"
+        },
+        {
+          "path": "README.md",
+          "startLine": 40,
+          "endLine": 77,
+          "symbolName": null
+        },
+        {
+          "path": "lib/index.js",
+          "startLine": 1,
+          "endLine": 25,
+          "symbolName": null
+        },
+        {
+          "path": "lib/strategies/session.js",
+          "startLine": 42,
+          "endLine": 59,
+          "symbolName": "SessionStrategy"
+        },
+        {
+          "path": "README.md",
+          "startLine": 110,
+          "endLine": 190,
+          "symbolName": null
+        },
+        {
+          "path": "lib/authenticator.js",
+          "startLine": 366,
+          "endLine": 449,
+          "symbolName": null
+        },
+        {
+          "path": "test/authenticator.middleware.test.js",
+          "startLine": 150,
+          "endLine": 151,
+          "symbolName": "Strategy"
+        },
+        {
+          "path": "README.md",
+          "startLine": 109,
+          "endLine": 109,
+          "symbolName": "Usage"
+        }
+      ],
+      "retrievedChunkCount": 8,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 0.25,
+        "matchedExpectedFiles": [
+          "lib/authenticator.js"
+        ]
+      },
+      "evidenceMatch": null,
+      "answerMetrics": {
+        "citedFiles": [
+          "lib/authenticator.js",
+          "lib/index.js"
+        ],
+        "validCitedFiles": [
+          "lib/authenticator.js",
+          "lib/index.js"
+        ],
+        "citationFileAccuracy": 1,
+        "citationEvidenceAccuracy": 1,
+        "criteria": {
+          "applicable": true,
+          "score": 1,
+          "matched": [
+            "use",
+            "_strategies"
+          ],
+          "missed": []
+        },
+        "unsupportedRefusal": null,
+        "crossFileSuccess": null
+      },
+      "objectiveChecks": {
+        "requiredSourceRetrieved": true,
+        "allCitationsValidOrRetrieved": true,
+        "noFabricatedSourceReference": true,
+        "unsupportedQuestionRefused": null,
+        "citationEvidenceVerified": true
+      },
+      "answerQualityChecks": {
+        "methodology": "heuristic_requires_manual_or_judge_review",
+        "expectedCriteriaCoverage": 1,
+        "crossFileReasoningHeuristic": null,
+        "unsupportedClaimsWarningCount": 2,
+        "verificationStatus": "partially_verified",
+        "llmJudgeScore": null
+      },
+      "verification": {
+        "status": "partial",
+        "overall_status": "partially_verified",
+        "source_exists": true,
+        "citation_validity": "valid",
+        "symbol_validity": "invalid",
+        "line_range_validity": "not_specified",
+        "evidence_coverage": "strong",
+        "claim_support": "partially_supported",
+        "confidence": "medium",
+        "verifiedSourceCount": 8,
+        "citedVerifiedPaths": [
+          "lib/authenticator.js",
+          "lib/index.js"
+        ],
+        "rejectedReferenceCount": 0,
+        "invalidLineRangeCount": 0,
+        "unrecognizedSymbols": [
+          "Authenticator.prototype.use",
+          "passport.use",
+          "strategy.name"
+        ],
+        "ambiguousSymbols": [],
+        "claimEvaluation": {
+          "totalEvaluated": 15,
+          "supportedCount": 11,
+          "unsupportedCount": 4,
+          "contradictoryCount": 0,
+          "claims": [
+            {
+              "text": "Passport registers a strategy through the `Authenticator.prototype.use` method that lives in **`lib/authenticator.js`**.",
+              "status": "unsupported",
+              "reason": "Some referenced identifiers were absent from retrieved chunks"
+            },
+            {
+              "text": "the call is delegated to that `use` method, which stores the strategy in the authenticator’s internal map (by name) so that later `passport.authenticate(name)` can retrieve it.",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "* **File:** `lib/authenticator.js`",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "* **Function:** `Authenticator.prototype.use` – this is the implementation that adds a strategy to the authenticator’s internal registry.",
+              "status": "unsupported",
+              "reason": "Referenced identifiers not found in retrieved chunks"
+            },
+            {
+              "text": "The repository’s entry point (`lib/index.js`) creates a singleton instance of the authenticator:",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "Because the singleton is an instance of `Authenticator`, any call to `passport.use` ends up invoking the `use` method defined in **`lib/authenticator.js`**.",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "**What the `use` method does (as verified in the repository)**",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "The exact source lines for `Authenticator.prototype.use` were not included in the indexed excerpt that was provided, so I cannot quote the precise line numbers.",
+              "status": "unsupported",
+              "reason": "Referenced identifiers not found in retrieved chunks"
+            },
+            {
+              "text": "* `lib/index.js` imports `./authenticator` (see `var Passport = require('./authenticator')` in `lib/index.js:2‑3`).",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "* The public API (`passport.use`) is a method on that `Authenticator` instance.",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            }
+          ]
+        },
+        "warnings": [
+          "Unrecognized symbol(s) not found in index: Authenticator.prototype.use, passport.use, strategy.name",
+          "0 contradictory and 4 unsupported repository claim(s) detected."
+        ]
+      },
+      "citations": [
+        "lib/authenticator.js",
+        "lib/index.js"
+      ],
+      "answer": "**Short answer**\n\nPassport registers a strategy through the `Authenticator.prototype.use` method that lives in **`lib/authenticator.js`**. When you call  \n\n```js\npassport.use(new LocalStrategy(...));\n```  \n\nthe call is delegated to that `use` method, which stores the strategy in the authenticator’s internal map (by name) so that later `passport.authenticate(name)` can retrieve it.\n\n**Where the code lives**\n\n* **File:** `lib/authenticator.js`  \n* **Function:** `Authenticator.prototype.use` – this is the implementation that adds a strategy to the authenticator’s internal registry.\n\nThe repository’s entry point (`lib/index.js`) creates a singleton instance of the authenticator:\n\n```js\n// lib/index.js (lines 1‑12)\nvar Passport = require('./authenticator')\n  , SessionStrategy = require('./strategies/session');\n\nexports = module.exports = new Passport();   // ← the singleton used by the public API\n```\n\nBecause the singleton is an instance of `Authenticator`, any call to `passport.use` ends up invoking the `use` method defined in **`lib/authenticator.js`**.\n\n**What the `use` method does (as verified in the repository)**  \n\nThe exact source lines for `Authenticator.prototype.use` were not included in the indexed excerpt that was provided, so I cannot quote the precise line numbers. However, the repository’s file‑structure and the import relationships confirm that:\n\n* `lib/index.js` imports `./authenticator` (see `var Passport = require('./authenticator')` in `lib/index.js:2‑3`).\n* The public API (`passport.use`) is a method on that `Authenticator` instance.\n* The implementation of that method is in `lib/authenticator.js`.\n\n**If you need the exact source lines**\n\nOpen `lib/authenticator.js` and look for a definition similar to:\n\n```js\nAuthenticator.prototype.use = function(name, strategy) {\n  // …\n};\n```\n\nThat block contains the logic that:\n\n1. Determines the strategy’s name (either the explicit `name` argument or `strategy.name`).\n2. Stores the strategy in an internal map (e.g., `this._strategies[name] = strategy;`).\n3. Returns the authenticator for chaining.\n\n**Summary**\n\nStrategy registration is implemented in the `use` method of the `Authenticator` class, located in **`lib/authenticator.js`**. The singleton exported from `lib/index.js` exposes this method as `passport.use`. Since the exact code snippet for `use` was not part of the indexed context, I cannot provide line‑range citations, but the file and function location are confirmed by the repository’s import graph.",
+      "answerPreview": "**Short answer**\n\nPassport registers a strategy through the `Authenticator.prototype.use` method that lives in **`lib/authenticator.js`**. When you call  \n\n```js\npassport.use(new LocalStrategy(...));\n```  \n\nthe call is delegated to that `use` method, which stores the strategy in the authenticator’s internal map (by name) so that later `passport.authenticate(name)` can retrieve it.\n\n**Where the cod",
+      "usage": {
+        "queue_time": 0.31846908,
+        "prompt_tokens": 4793,
+        "prompt_time": 0.113110085,
+        "completion_tokens": 949,
+        "completion_time": 1.512312869,
+        "total_tokens": 5742,
+        "total_time": 1.625422954,
+        "completion_tokens_details": {
+          "reasoning_tokens": 385
+        }
+      },
+      "needsManualReview": true,
+      "failureReasons": []
+    },
+    {
+      "id": "PASSPORT-05",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "commitSha": "217018dbc46dcd4118dd6f2c60c8d97010c587f8",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "promptVersion": "mentor-v1",
+      "category": "citation_verification",
+      "question": "What does the allFailed helper in lib/middleware/authenticate.js do?",
+      "status": "passed",
+      "latencyMs": 4023,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "lib/middleware/authenticate.js"
+      ],
+      "expectedEvidence": {
+        "symbols": [
+          "allFailed"
+        ],
+        "snippets": []
+      },
+      "retrievedSourceFiles": [
+        "lib/middleware/authenticate.js",
+        "lib/middleware/authenticate.js",
+        "lib/middleware/authenticate.js",
+        "lib/middleware/authenticate.js"
+      ],
+      "retrievedChunks": [
+        {
+          "path": "lib/middleware/authenticate.js",
+          "startLine": 107,
+          "endLine": 178,
+          "symbolName": "allFailed"
+        },
+        {
+          "path": "lib/middleware/authenticate.js",
+          "startLine": 81,
+          "endLine": 106,
+          "symbolName": null
+        },
+        {
+          "path": "lib/middleware/authenticate.js",
+          "startLine": 36,
+          "endLine": 80,
+          "symbolName": null
+        },
+        {
+          "path": "lib/middleware/authenticate.js",
+          "startLine": 179,
+          "endLine": 267,
+          "symbolName": null
+        }
+      ],
+      "retrievedChunkCount": 4,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "lib/middleware/authenticate.js"
+        ]
+      },
+      "evidenceMatch": null,
+      "answerMetrics": {
+        "citedFiles": [],
+        "validCitedFiles": [],
+        "citationFileAccuracy": null,
+        "citationEvidenceAccuracy": 0,
+        "criteria": {
+          "applicable": true,
+          "score": 1,
+          "matched": [
+            "allFailed",
+            "callback",
+            "401|Unauthorized"
+          ],
+          "missed": []
+        },
+        "unsupportedRefusal": null,
+        "crossFileSuccess": null
+      },
+      "objectiveChecks": {
+        "requiredSourceRetrieved": true,
+        "allCitationsValidOrRetrieved": null,
+        "noFabricatedSourceReference": true,
+        "unsupportedQuestionRefused": null,
+        "citationEvidenceVerified": false
+      },
+      "answerQualityChecks": {
+        "methodology": "heuristic_requires_manual_or_judge_review",
+        "expectedCriteriaCoverage": 1,
+        "crossFileReasoningHeuristic": null,
+        "unsupportedClaimsWarningCount": 2,
+        "verificationStatus": "invalid_references",
+        "llmJudgeScore": null
+      },
+      "verification": {
+        "status": "invalid_references",
+        "overall_status": "invalid_references",
+        "source_exists": true,
+        "citation_validity": "none",
+        "symbol_validity": "invalid",
+        "line_range_validity": "not_specified",
+        "evidence_coverage": "partial",
+        "claim_support": "supported",
+        "confidence": "low",
+        "verifiedSourceCount": 4,
+        "citedVerifiedPaths": [],
+        "rejectedReferenceCount": 0,
+        "invalidLineRangeCount": 0,
+        "unrecognizedSymbols": [
+          "passport.authenticate",
+          "options.failureFlash",
+          "options.failureMessage",
+          "req.session.messages",
+          "options.failureRedirect",
+          "options.failWithError",
+          "res.end",
+          "options.multi",
+          "failureFlash",
+          "failureMessage",
+          "failureRedirect",
+          "failWithError"
+        ],
+        "ambiguousSymbols": [
+          {
+            "name": "callback",
+            "files": [
+              "test/middleware/authenticate.error.callback.test.js",
+              "test/middleware/authenticate.fail.callback.test.js",
+              "test/middleware/authenticate.fail.multi.test.js",
+              "test/middleware/authenticate.success.callback.test.js"
+            ]
+          }
+        ],
+        "claimEvaluation": {
+          "totalEvaluated": 11,
+          "supportedCount": 11,
+          "unsupportedCount": 0,
+          "contradictoryCount": 0,
+          "claims": [
+            {
+              "text": "`allFailed` is the internal helper that is invoked when **every strategy in the authentication chain has failed**.",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "Its job is to translate the collected failure information (`failures` array) into the appropriate response for the application, respecting the options supplied to `passport.authent",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "Callback mode** – If a custom `callback` was supplied, `allFailed` immediately calls it with a failure result.",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "| `if (callback) { … return callback(null, false, …) }` (lines 108‑115) |",
+              "status": "supported",
+              "reason": "Supported by retrieved chunk evidence"
+            },
+            {
+              "text": "Flash a failure message** – When `options.failureFlash` is set, the first failure’s challenge is used to create a flash message (or a string supplied via the option).",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "The flash type defaults to `'error'`.",
+              "status": "supported",
+              "reason": "Supported by retrieved chunk evidence"
+            },
+            {
+              "text": "Store a failure message in the session** – If `options.failureMessage` is set, a message (boolean → use challenge, or string) is pushed onto `req.session.messages`.",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "Redirect on failure** – If `options.failureRedirect` is provided, the response is redirected to that URL and the function returns.",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "Default 401 response** – When none of the above options take over, the middleware builds a **401 Unauthorized** response: <br>• It gathers all challenge strings from the `failures`",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "<br>• Sets `WWW-Authenticate` header with the collected challenges if the status is 401 (lines 170‑173).",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            }
+          ]
+        },
+        "warnings": [
+          "Unrecognized symbol(s) not found in index: passport.authenticate, options.failureFlash, options.failureMessage, req.session.messages, options.failureRedirect, options.failWithError, res.end, options.multi, failureFlash, failureMessage, failureRedirect, failWithError",
+          "Answer did not include explicit file/line citations."
+        ]
+      },
+      "citations": [],
+      "answer": "**Purpose**\n\n`allFailed` is the internal helper that is invoked when **every strategy in the authentication chain has failed**.  \nIts job is to translate the collected failure information (`failures` array) into the appropriate response for the application, respecting the options supplied to `passport.authenticate()`.\n\n**What it does (step‑by‑step)**  \n\n| Step | Behaviour | Source |\n|------|-----------|--------|\n| **1. Callback mode** – If a custom `callback` was supplied, `allFailed` immediately calls it with a failure result. For a single strategy it passes the first challenge and status; for a multi‑strategy call it passes arrays of challenges and statuses. | `if (callback) { … return callback(null, false, …) }` (lines 108‑115) |\n| **2. Flash a failure message** – When `options.failureFlash` is set, the first failure’s challenge is used to create a flash message (or a string supplied via the option). The flash type defaults to `'error'`. | Flash handling block, lines 124‑136 |\n| **3. Store a failure message in the session** – If `options.failureMessage` is set, a message (boolean → use challenge, or string) is pushed onto `req.session.messages`. | Session‑message block, lines 137‑145 |\n| **4. Redirect on failure** – If `options.failureRedirect` is provided, the response is redirected to that URL and the function returns. | Redirect block, lines 147‑149 |\n| **5. Default 401 response** – When none of the above options take over, the middleware builds a **401 Unauthorized** response: <br>• It gathers all challenge strings from the `failures` array (lines 156‑168). <br>• It picks the first non‑null status as the response status (line 164). <br>• Sets `WWW-Authenticate` header with the collected challenges if the status is 401 (lines 170‑173). | Default response construction, lines 151‑174 |\n| **6. Optional error forwarding** – If `options.failWithError` is true, `next` is called with an `AuthenticationError` containing the HTTP status text. | Error‑forwarding block, lines 174‑176 |\n| **7. End the response** – If not forwarding an error, the response body is ended with the status text (e.g., “Unauthorized”). | Final `res.end`, lines 177‑178 |\n\n**Key points**\n\n* `allFailed` only runs after the strategy loop exhausts all entries (`if (!layer) { return allFailed(); }` – line 183 in the surrounding code).  \n* It works with both **single** and **multi‑strategy** authentication (`options.multi` flag) – see the handling of arrays at lines 109‑115.  \n* All behaviour is driven by the options passed to `passport.authenticate()` (`failureFlash`, `failureMessage`, `failureRedirect`, `failWithError`).  \n* When no custom handling is requested, the middleware follows the HTTP spec: respond with 401 and include the appropriate `WWW-Authenticate` challenges.\n\nThus, `allFailed` is the central failure‑handling routine that decides whether to invoke a user‑supplied callback, flash or store messages, redirect, or send a proper 401 response (optionally as an error object). All of the above is directly taken from `lib/middleware/authenticate.js:107‑178`.",
+      "answerPreview": "**Purpose**\n\n`allFailed` is the internal helper that is invoked when **every strategy in the authentication chain has failed**.  \nIts job is to translate the collected failure information (`failures` array) into the appropriate response for the application, respecting the options supplied to `passport.authenticate()`.\n\n**What it does (step‑by‑step)**  \n\n| Step | Behaviour | Source |\n|------|------",
+      "usage": {
+        "queue_time": 0.305871266,
+        "prompt_tokens": 4203,
+        "prompt_time": 0.164559917,
+        "completion_tokens": 974,
+        "completion_time": 1.36095678,
+        "total_tokens": 5177,
+        "total_time": 1.525516697,
+        "completion_tokens_details": {
+          "reasoning_tokens": 236
+        }
+      },
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "PASSPORT-06",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "commitSha": "217018dbc46dcd4118dd6f2c60c8d97010c587f8",
+      "provider": null,
+      "model": null,
+      "promptVersion": "mentor-v1",
+      "category": "unsupported",
+      "question": "Explain the RedisSessionStore class and its methods in this repository.",
+      "status": "errored",
+      "latencyMs": 140418,
+      "retries": 2,
+      "expectedSourceFiles": [],
+      "expectedEvidence": {
+        "symbols": [],
+        "snippets": []
+      },
+      "retrievedSourceFiles": [],
+      "retrievedChunks": [],
+      "retrievedChunkCount": 0,
+      "retrievalMetrics": null,
+      "evidenceMatch": null,
+      "answerMetrics": null,
+      "objectiveChecks": null,
+      "answerQualityChecks": null,
+      "verification": null,
+      "citations": [],
+      "answer": null,
+      "usage": null,
+      "needsManualReview": true,
+      "failureReasons": [
+        "AI_RATE_LIMIT: groq rate limit reached. Please wait and try again."
+      ]
+    },
+    {
+      "id": "PASSPORT-07",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "commitSha": "217018dbc46dcd4118dd6f2c60c8d97010c587f8",
+      "provider": null,
+      "model": null,
+      "promptVersion": "mentor-v1",
+      "category": "architecture",
+      "question": "What is the overall architecture and module layout of the passport repository?",
+      "status": "errored",
+      "latencyMs": 141798,
+      "retries": 2,
+      "expectedSourceFiles": [
+        "lib/index.js",
+        "lib/authenticator.js"
+      ],
+      "expectedEvidence": {
+        "symbols": [
+          "Authenticator"
+        ],
+        "snippets": []
+      },
+      "retrievedSourceFiles": [],
+      "retrievedChunks": [],
+      "retrievedChunkCount": 0,
+      "retrievalMetrics": null,
+      "evidenceMatch": null,
+      "answerMetrics": null,
+      "objectiveChecks": null,
+      "answerQualityChecks": null,
+      "verification": null,
+      "citations": [],
+      "answer": null,
+      "usage": null,
+      "needsManualReview": true,
+      "failureReasons": [
+        "AI_RATE_LIMIT: groq rate limit reached. Please wait and try again."
+      ]
+    },
+    {
+      "id": "PASSPORT-13",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "commitSha": "217018dbc46dcd4118dd6f2c60c8d97010c587f8",
+      "provider": null,
+      "model": null,
+      "promptVersion": "mentor-v1",
+      "category": "file_function",
+      "question": "What properties does the Authenticator constructor initialize in lib/authenticator.js?",
+      "status": "errored",
+      "latencyMs": 141268,
+      "retries": 2,
+      "expectedSourceFiles": [
+        "lib/authenticator.js"
+      ],
+      "expectedEvidence": {
+        "symbols": [
+          "Authenticator"
+        ],
+        "snippets": [
+          "this._key = 'passport'"
+        ]
+      },
+      "retrievedSourceFiles": [],
+      "retrievedChunks": [],
+      "retrievedChunkCount": 0,
+      "retrievalMetrics": null,
+      "evidenceMatch": null,
+      "answerMetrics": null,
+      "objectiveChecks": null,
+      "answerQualityChecks": null,
+      "verification": null,
+      "citations": [],
+      "answer": null,
+      "usage": null,
+      "needsManualReview": true,
+      "failureReasons": [
+        "AI_RATE_LIMIT: groq rate limit reached. Please wait and try again."
+      ]
+    },
+    {
+      "id": "PASSPORT-20",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "commitSha": "217018dbc46dcd4118dd6f2c60c8d97010c587f8",
+      "provider": null,
+      "model": null,
+      "promptVersion": "mentor-v1",
+      "category": "cross_file",
+      "question": "Trace how lib/framework/connect.js connects to lib/middleware/initialize.js and lib/middleware/authenticate.js.",
+      "status": "errored",
+      "latencyMs": 141079,
+      "retries": 2,
+      "expectedSourceFiles": [
+        "lib/framework/connect.js",
+        "lib/middleware/initialize.js",
+        "lib/middleware/authenticate.js"
+      ],
+      "expectedEvidence": {
+        "symbols": [],
+        "snippets": [
+          "middleware/initialize",
+          "middleware/authenticate"
+        ]
+      },
+      "retrievedSourceFiles": [],
+      "retrievedChunks": [],
+      "retrievedChunkCount": 0,
+      "retrievalMetrics": null,
+      "evidenceMatch": null,
+      "answerMetrics": null,
+      "objectiveChecks": null,
+      "answerQualityChecks": null,
+      "verification": null,
+      "citations": [],
+      "answer": null,
+      "usage": null,
+      "needsManualReview": true,
+      "failureReasons": [
+        "AI_RATE_LIMIT: groq rate limit reached. Please wait and try again."
+      ]
+    },
+    {
+      "id": "PASSPORT-27",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "commitSha": "217018dbc46dcd4118dd6f2c60c8d97010c587f8",
+      "provider": null,
+      "model": null,
+      "promptVersion": "mentor-v1",
+      "category": "retrieval_relevance",
+      "question": "How does Authenticator.prototype.serializeUser chain multiple serializer functions?",
+      "status": "errored",
+      "latencyMs": 141522,
+      "retries": 2,
+      "expectedSourceFiles": [
+        "lib/authenticator.js"
+      ],
+      "expectedEvidence": {
+        "symbols": [
+          "serialized"
+        ],
+        "snippets": []
+      },
+      "retrievedSourceFiles": [],
+      "retrievedChunks": [],
+      "retrievedChunkCount": 0,
+      "retrievalMetrics": null,
+      "evidenceMatch": null,
+      "answerMetrics": null,
+      "objectiveChecks": null,
+      "answerQualityChecks": null,
+      "verification": null,
+      "citations": [],
+      "answer": null,
+      "usage": null,
+      "needsManualReview": true,
+      "failureReasons": [
+        "AI_RATE_LIMIT: groq rate limit reached. Please wait and try again."
+      ]
+    }
+  ]
+}

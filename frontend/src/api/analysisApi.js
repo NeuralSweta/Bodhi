@@ -19,4 +19,12 @@ export const analysisApi = {
   getJobStatus(id, jobId) {
     return api.get(`/api/v1/repositories/${id}/jobs/${jobId}`);
   },
+
+  /**
+   * Cancel an active or queued analysis job.
+   * POST /api/v1/repositories/:id/analyze/cancel
+   */
+  cancelAnalysis(id) {
+    return api.post(`/api/v1/repositories/${id}/analyze/cancel`);
+  },
 };

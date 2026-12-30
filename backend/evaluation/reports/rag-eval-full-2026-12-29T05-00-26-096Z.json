@@ -1,0 +1,452 @@
+{
+  "benchmarkName": "Bodhi & Passport Grounded RAG Benchmark",
+  "benchmarkVersion": "1.0.0",
+  "generatedAt": "2026-12-29T05:00:26.094Z",
+  "mode": "full",
+  "repositories": [
+    {
+      "fullName": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "indexedCommitSha": "217018dbc46dcd4118dd6f2c60c8d97010c587f8",
+      "status": "evaluated",
+      "reason": null
+    }
+  ],
+  "summary": {
+    "counts": {
+      "total": 6,
+      "executed": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 4,
+      "errored": 0
+    },
+    "retrieval": {
+      "methodology": "deterministic",
+      "hitRateAtK": 1,
+      "recallAtK": 1,
+      "mrr": 0.75,
+      "expectedEvidenceMatchRate": null
+    },
+    "answerAndGrounding": {
+      "citationFileAccuracy": {
+        "methodology": "deterministic",
+        "value": 1
+      },
+      "citationEvidenceAccuracy": {
+        "methodology": "deterministic",
+        "value": 1
+      },
+      "unsupportedRefusalRate": {
+        "methodology": "deterministic_heuristic",
+        "value": null
+      },
+      "expectedCriteriaCoverage": {
+        "methodology": "heuristic",
+        "value": 1
+      },
+      "crossFileReasoningSuccess": {
+        "methodology": "heuristic",
+        "value": null
+      },
+      "manualReviewRequiredCount": 2
+    },
+    "operational": {
+      "methodology": "deterministic",
+      "successfulRequestRate": 1,
+      "avgLatencyMs": 3029.5,
+      "totalRetries": 0,
+      "totalTokens": 9711,
+      "tokenUsageNote": "Observed from provider across 2/2 executed cases"
+    }
+  },
+  "baselineComparison": null,
+  "cases": [
+    {
+      "id": "PASSPORT-01",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "category": "architecture",
+      "question": "What does lib/index.js export as the public Passport API?",
+      "status": "passed",
+      "latencyMs": 3420,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "lib/index.js"
+      ],
+      "retrievedSourceFiles": [
+        "README.md",
+        "lib/index.js",
+        "README.md",
+        "lib/authenticator.js",
+        "README.md",
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "lib/framework/connect.js"
+      ],
+      "retrievedChunkCount": 8,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 0.5,
+        "matchedExpectedFiles": [
+          "lib/index.js"
+        ]
+      },
+      "evidenceMatch": null,
+      "answerMetrics": {
+        "citedFiles": [
+          "lib/index.js"
+        ],
+        "validCitedFiles": [
+          "lib/index.js"
+        ],
+        "citationFileAccuracy": 1,
+        "citationEvidenceAccuracy": 1,
+        "criteria": {
+          "applicable": true,
+          "score": 1,
+          "matched": [
+            "Passport",
+            "Authenticator",
+            "Strategy",
+            "strategies"
+          ],
+          "missed": []
+        },
+        "unsupportedRefusal": null,
+        "crossFileSuccess": null
+      },
+      "verification": {
+        "status": "partial",
+        "overall_status": "partially_verified",
+        "source_exists": true,
+        "citation_validity": "valid",
+        "symbol_validity": "invalid",
+        "line_range_validity": "not_specified",
+        "evidence_coverage": "strong",
+        "claim_support": "partially_supported",
+        "confidence": "medium",
+        "verifiedSourceCount": 8,
+        "citedVerifiedPaths": [
+          "lib/index.js"
+        ],
+        "rejectedReferenceCount": 0,
+        "invalidLineRangeCount": 0,
+        "unrecognizedSymbols": [
+          "passport.strategies"
+        ],
+        "ambiguousSymbols": [
+          {
+            "name": "Strategy",
+            "files": [
+              "test/authenticator.middleware.test.js",
+              "test/authenticator.test.js",
+              "test/middleware/authenticate.error.callback.test.js",
+              "test/middleware/authenticate.error.test.js",
+              "test/middleware/authenticate.fail.callback.test.js"
+            ]
+          },
+          {
+            "name": "passport.Strategy",
+            "files": [
+              "test/authenticator.middleware.test.js",
+              "test/authenticator.test.js",
+              "test/middleware/authenticate.error.callback.test.js",
+              "test/middleware/authenticate.error.test.js",
+              "test/middleware/authenticate.fail.callback.test.js"
+            ]
+          }
+        ],
+        "claimEvaluation": {
+          "totalEvaluated": 14,
+          "supportedCount": 12,
+          "unsupportedCount": 2,
+          "contradictoryCount": 0,
+          "claims": [
+            {
+              "text": "**Public Passport API exported by `lib/index.js`**",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "The entry‑point file `lib/index.js` builds the public API in three steps (see the code snippet `lib/index.js:1‑25`):",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "| **module.exports** (the default export) | A **singleton instance** of the authenticator (i.e., a ready‑to‑use Passport object) | `exports = module.exports = new Passport();` – li",
+              "status": "supported",
+              "reason": "Supported by retrieved chunk evidence"
+            },
+            {
+              "text": "| **Passport** / **Authenticator** | The **constructor** for creating additional Passport instances | `exports.Passport =`<br>`exports.Authenticator = Passport;` – lines 16‑17 |",
+              "status": "supported",
+              "reason": "Supported by retrieved chunk evidence"
+            },
+            {
+              "text": "| **Strategy** | The **base Strategy class** that custom strategies must extend | `exports.Strategy = require('passport-strategy');` – line 18 |",
+              "status": "supported",
+              "reason": "Supported by retrieved chunk evidence"
+            },
+            {
+              "text": "| **strategies** (object) | A container for built‑in strategies that are shipped with the library | `exports.strategies = {};` – line 23 |",
+              "status": "supported",
+              "reason": "Supported by retrieved chunk evidence"
+            },
+            {
+              "text": "| **strategies.SessionStrategy** | The **session strategy** implementation used for session‑based authentication | `exports.strategies.SessionStrategy = SessionStrategy;` – line 24",
+              "status": "supported",
+              "reason": "Supported by retrieved chunk evidence"
+            },
+            {
+              "text": "So, the public API that a consumer of the `passport` package receives consists of:",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "**A ready‑made Passport instance** (`require('passport')` returns this singleton).",
+              "status": "supported",
+              "reason": "Supported by retrieved chunk evidence"
+            },
+            {
+              "text": "**The `Passport`/`Authenticator` constructor** for creating additional instances.",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            }
+          ]
+        },
+        "warnings": [
+          "Unrecognized symbol(s) not found in index: passport.strategies",
+          "0 contradictory and 2 unsupported repository claim(s) detected."
+        ]
+      },
+      "answerPreview": "**Public Passport API exported by `lib/index.js`**\n\nThe entry‑point file `lib/index.js` builds the public API in three steps (see the code snippet `lib/index.js:1‑25`):\n\n| Exported name | What it is | How it is created |\n|---------------|------------|-------------------|\n| **module.exports** (the default export) | A **singleton instance** of the authenticator (i.e., a ready‑to‑use Passport object)",
+      "usage": {
+        "queue_time": 0.319796108,
+        "prompt_tokens": 4192,
+        "prompt_time": 0.096700196,
+        "completion_tokens": 574,
+        "completion_time": 0.779543954,
+        "total_tokens": 4766,
+        "total_time": 0.87624415,
+        "completion_tokens_details": {
+          "reasoning_tokens": 169
+        }
+      },
+      "needsManualReview": true,
+      "failureReasons": []
+    },
+    {
+      "id": "PASSPORT-02",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "category": "file_function",
+      "question": "What arguments does AuthenticationError in lib/errors/authenticationerror.js accept and what properties does it set?",
+      "status": "passed",
+      "latencyMs": 2639,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "lib/errors/authenticationerror.js"
+      ],
+      "retrievedSourceFiles": [
+        "lib/errors/authenticationerror.js",
+        "lib/middleware/authenticate.js",
+        "README.md",
+        "lib/authenticator.js",
+        "README.md",
+        "lib/authenticator.js"
+      ],
+      "retrievedChunkCount": 6,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "lib/errors/authenticationerror.js"
+        ]
+      },
+      "evidenceMatch": null,
+      "answerMetrics": {
+        "citedFiles": [
+          "lib/errors/authenticationerror.js"
+        ],
+        "validCitedFiles": [
+          "lib/errors/authenticationerror.js"
+        ],
+        "citationFileAccuracy": 1,
+        "citationEvidenceAccuracy": 1,
+        "criteria": {
+          "applicable": true,
+          "score": 1,
+          "matched": [
+            "message",
+            "status",
+            "401",
+            "AuthenticationError"
+          ],
+          "missed": []
+        },
+        "unsupportedRefusal": null,
+        "crossFileSuccess": null
+      },
+      "verification": {
+        "status": "partial",
+        "overall_status": "partially_verified",
+        "source_exists": true,
+        "citation_validity": "valid",
+        "symbol_validity": "invalid",
+        "line_range_validity": "not_specified",
+        "evidence_coverage": "strong",
+        "claim_support": "supported",
+        "confidence": "medium",
+        "verifiedSourceCount": 6,
+        "citedVerifiedPaths": [
+          "lib/errors/authenticationerror.js"
+        ],
+        "rejectedReferenceCount": 0,
+        "invalidLineRangeCount": 0,
+        "unrecognizedSymbols": [
+          "Error.prototype"
+        ],
+        "ambiguousSymbols": [],
+        "claimEvaluation": {
+          "totalEvaluated": 9,
+          "supportedCount": 9,
+          "unsupportedCount": 0,
+          "contradictoryCount": 0,
+          "claims": [
+            {
+              "text": "`AuthenticationError` is defined as a constructor that takes two parameters:",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "* `message` – a string describing the error.",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "* `status` – an optional HTTP status code (defaults to 401 if omitted).",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "*Source:* `lib/errors/authenticationerror.js:7‑8`【lib/errors/authenticationerror.js:7-8】",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "| `name`   | `'AuthenticationError'` | Identifies the error type.",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "| `message`| the supplied `message` argument | Human‑readable error description.",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "| `status` | `status || 401` | HTTP status code; defaults to **401** when `status` is falsy.",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "Additionally, the constructor calls `Error.call(this)` and captures a stack trace with `Error.captureStackTrace(this, arguments.callee)`, and the prototype is linked to `Error.prot",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            },
+            {
+              "text": "*Source:* Property assignments are on lines 10‑12 of `lib/errors/authenticationerror.js`【lib/errors/authenticationerror.js:10-12】; prototype inheritance is on line 16【lib/errors/au",
+              "status": "supported",
+              "reason": "Referenced paths/symbols verified in retrieved evidence"
+            }
+          ]
+        },
+        "warnings": [
+          "Unrecognized symbol(s) not found in index: Error.prototype"
+        ]
+      },
+      "answerPreview": "**Arguments**\n\n`AuthenticationError` is defined as a constructor that takes two parameters:\n\n```javascript\nfunction AuthenticationError(message, status) { … }\n```\n\n* `message` – a string describing the error.  \n* `status` – an optional HTTP status code (defaults to 401 if omitted).\n\n*Source:* `lib/errors/authenticationerror.js:7‑8`【lib/errors/authenticationerror.js:7-8】  \n\n**Properties set on the ",
+      "usage": {
+        "queue_time": 0.278088446,
+        "prompt_tokens": 4526,
+        "prompt_time": 0.22073953,
+        "completion_tokens": 419,
+        "completion_time": 0.616860461,
+        "total_tokens": 4945,
+        "total_time": 0.837599991,
+        "completion_tokens_details": {
+          "reasoning_tokens": 124
+        }
+      },
+      "needsManualReview": true,
+      "failureReasons": []
+    },
+    {
+      "id": "PASSPORT-03",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "category": "cross_file",
+      "question": "How does lib/authenticator.js wire together lib/framework/connect.js and lib/sessionmanager.js?",
+      "status": "skipped",
+      "skipReason": "Skipped due to --limit cap",
+      "expectedSourceFiles": [
+        "lib/authenticator.js",
+        "lib/framework/connect.js",
+        "lib/sessionmanager.js"
+      ],
+      "retrievedSourceFiles": [],
+      "failureReasons": []
+    },
+    {
+      "id": "PASSPORT-04",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "category": "retrieval_relevance",
+      "question": "Where is strategy registration implemented in Passport?",
+      "status": "skipped",
+      "skipReason": "Skipped due to --limit cap",
+      "expectedSourceFiles": [
+        "lib/authenticator.js"
+      ],
+      "retrievedSourceFiles": [],
+      "failureReasons": []
+    },
+    {
+      "id": "PASSPORT-05",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "category": "citation_verification",
+      "question": "What does the allFailed helper in lib/middleware/authenticate.js do?",
+      "status": "skipped",
+      "skipReason": "Skipped due to --limit cap",
+      "expectedSourceFiles": [
+        "lib/middleware/authenticate.js"
+      ],
+      "retrievedSourceFiles": [],
+      "failureReasons": []
+    },
+    {
+      "id": "PASSPORT-06",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "category": "unsupported",
+      "question": "Explain the RedisSessionStore class and its methods in this repository.",
+      "status": "skipped",
+      "skipReason": "Skipped due to --limit cap",
+      "expectedSourceFiles": [],
+      "retrievedSourceFiles": [],
+      "failureReasons": []
+    }
+  ]
+}

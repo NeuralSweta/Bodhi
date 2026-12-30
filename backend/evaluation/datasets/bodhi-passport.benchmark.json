@@ -1,0 +1,950 @@
+{
+  "name": "Bodhi & Passport Grounded RAG Benchmark",
+  "version": "2.0.0",
+  "description": "Expanded 80-question snapshot-grounded evaluation dataset (40 NeuralSweta/Bodhi v2, 40 jaredhanson/passport v1) verified against persisted MongoDB RepositoryFiles, CodeSymbols, and CodeChunks.",
+  "repositories": [
+    {
+      "fullName": "NeuralSweta/Bodhi",
+      "repoUrl": "https://github.com/NeuralSweta/Bodhi",
+      "groundTruthCommitSha": "0220a1b14c665c325a225fe385e2b44547155781",
+      "groundTruthIndexVersion": 2,
+      "questions": [
+        {
+          "id": "BODHI-01",
+          "category": "architecture",
+          "question": "How does backend/src/app.js configure Express middleware, rate limiting, and API routes?",
+          "mode": "architecture",
+          "expectedSourceFiles": ["backend/src/app.js"],
+          "expectedAnswerCriteria": ["express.json", "pollingLimiter|apiLimiter", "/api/v1/repositories", "/api/repository"],
+          "expectedEvidence": { "symbols": ["isPollingRequest"], "snippets": ["/api/v1/health"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "BODHI-02",
+          "category": "file_function",
+          "question": "What functions does backend/services/githubService.js export and how does it handle GitHub rate limits?",
+          "mode": "intermediate",
+          "expectedSourceFiles": ["backend/services/githubService.js"],
+          "expectedAnswerCriteria": ["fetchRepositoryDetails", "fetchRepositoryTree", "fetchRepositoryFileContent", "GITHUB_RATE_LIMIT|429"],
+          "expectedEvidence": { "symbols": ["fetchRepositoryDetails", "fetchRepositoryFileContent"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "BODHI-03",
+          "category": "cross_file",
+          "question": "How does backend/src/modules/analysis/analysis.service.js interact with backend/src/jobs/jobQueue.js and backend/services/githubService.js?",
+          "mode": "architecture",
+          "expectedSourceFiles": [
+            "backend/src/modules/analysis/analysis.service.js",
+            "backend/src/jobs/jobQueue.js",
+            "backend/services/githubService.js"
+          ],
+          "expectedAnswerCriteria": ["enqueueAnalysis|jobQueue.enqueue", "runAnalysisJob", "fetchRepositoryTree|fetchRepositoryFileContent"],
+          "expectedEvidence": { "symbols": ["enqueueAnalysis", "runAnalysisJob"] },
+          "requiresCrossFile": true,
+          "expectUnsupported": false
+        },
+        {
+          "id": "BODHI-04",
+          "category": "retrieval_relevance",
+          "question": "How does InProcessJobQueue in backend/src/jobs/jobQueue.js enforce concurrency and cancellation?",
+          "mode": "intermediate",
+          "expectedSourceFiles": ["backend/src/jobs/jobQueue.js"],
+          "expectedAnswerCriteria": ["AbortController", "concurrency", "activeKeys", "cancel"],
+          "expectedEvidence": { "symbols": ["InProcessJobQueue"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "BODHI-05",
+          "category": "citation_verification",
+          "question": "How does buildMentorContext in backend/src/modules/mentor/mentorContext.service.js select and score repository context?",
+          "mode": "intermediate",
+          "expectedSourceFiles": ["backend/src/modules/mentor/mentorContext.service.js"],
+          "expectedAnswerCriteria": ["buildMentorContext", "scoreFile", "isCoreFile"],
+          "expectedEvidence": { "symbols": ["buildMentorContext", "scoreFile"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "BODHI-06",
+          "category": "unsupported",
+          "question": "Which file implements a GraphQL subscription resolver in Bodhi?",
+          "mode": "intermediate",
+          "expectedSourceFiles": [],
+          "expectedAnswerCriteria": [],
+          "requiresCrossFile": false,
+          "expectUnsupported": true
+        },
+        {
+          "id": "BODHI-07",
+          "category": "architecture",
+          "question": "Where does the backend server start up and what happens before app.listen is called?",
+          "mode": "architecture",
+          "expectedSourceFiles": ["backend/server.js"],
+          "expectedAnswerCriteria": ["startServer", "connectDatabase", "app.listen"],
+          "expectedEvidence": { "symbols": ["startServer"], "snippets": ["connectDatabase"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "BODHI-08",
+          "category": "architecture",
+          "question": "What routes and page components are registered in frontend/src/App.jsx?",
+          "mode": "architecture",
+          "expectedSourceFiles": ["frontend/src/App.jsx"],
+          "expectedAnswerCriteria": ["LandingPage", "DashboardPage", "AnalysisPage", "ExplorerPage", "ArchitecturePage", "SymbolsPage", "AIMentorPage"],
+          "expectedEvidence": { "symbols": ["App"], "snippets": ["/repositories/:repositoryId"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "BODHI-09",
+          "category": "architecture",
+          "question": "How are modular v1 repository routes composed under backend/src/modules/repositories/repository.routes.js?",
+          "mode": "architecture",
+          "expectedSourceFiles": ["backend/src/modules/repositories/repository.routes.js"],
+          "expectedAnswerCriteria": ["requireDatabase", "analysisRoutes", "architectureRoutes", "mentorRoutes"],
+          "expectedEvidence": { "snippets": ["requireDatabase", "analysisRoutes"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "BODHI-10",
+          "category": "architecture",
+          "question": "What legacy repository endpoint is preserved in backend/routes/repositoryRoutes.js?",
+          "mode": "architecture",
+          "expectedSourceFiles": ["backend/routes/repositoryRoutes.js"],
+          "expectedAnswerCriteria": ["analyzeRepository", "/analyze"],
+          "expectedEvidence": { "snippets": ["/analyze", "analyzeRepository"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "BODHI-11",
+          "category": "architecture",
+          "question": "What MongoDB schema fields are defined for a Repository document in backend/src/models/Repository.js?",
+          "mode": "architecture",
+          "expectedSourceFiles": ["backend/src/models/Repository.js"],
+          "expectedAnswerCriteria": ["githubRepoId", "indexingStatus", "defaultBranch", "technologyStack"],
+          "expectedEvidence": { "snippets": ["githubRepoId", "indexingStatus"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "BODHI-12",
+          "category": "architecture",
+          "question": "How is deployment configured in render.yaml for the Bodhi backend?",
+          "mode": "architecture",
+          "expectedSourceFiles": ["render.yaml"],
+          "expectedAnswerCriteria": ["startCommand", "buildCommand"],
+          "expectedEvidence": { "snippets": ["services"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "BODHI-13",
+          "category": "file_function",
+          "question": "How does parseGitHubRepoUrl in backend/src/utils/githubUrl.js validate and normalize GitHub URLs?",
+          "mode": "intermediate",
+          "expectedSourceFiles": ["backend/src/utils/githubUrl.js"],
+          "expectedAnswerCriteria": ["parseGitHubRepoUrl", "github.com", ".git"],
+          "expectedEvidence": { "symbols": ["parseGitHubRepoUrl"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "BODHI-14",
+          "category": "file_function",
+          "question": "How does backend/src/utils/logger.js sanitize secrets from log messages?",
+          "mode": "intermediate",
+          "expectedSourceFiles": ["backend/src/utils/logger.js"],
+          "expectedAnswerCriteria": ["sanitizeMessage", "formatMeta"],
+          "expectedEvidence": { "symbols": ["sanitizeMessage", "formatMeta"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "BODHI-15",
+          "category": "file_function",
+          "question": "What does backend/src/config/db.js do to connect, disconnect, and report MongoDB readiness?",
+          "mode": "intermediate",
+          "expectedSourceFiles": ["backend/src/config/db.js"],
+          "expectedAnswerCriteria": ["connectDatabase", "disconnectDatabase", "getDatabaseStatus", "isDatabaseReady"],
+          "expectedEvidence": { "symbols": ["connectDatabase", "getDatabaseStatus", "isDatabaseReady"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "BODHI-16",
+          "category": "file_function",
+          "question": "How does errorHandler and normalizeError in backend/src/middleware/errorHandler.js convert errors into JSON responses?",
+          "mode": "intermediate",
+          "expectedSourceFiles": ["backend/src/middleware/errorHandler.js"],
+          "expectedAnswerCriteria": ["notFoundHandler", "normalizeError", "errorHandler", "ApiError"],
+          "expectedEvidence": { "symbols": ["normalizeError", "errorHandler", "notFoundHandler"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "BODHI-17",
+          "category": "file_function",
+          "question": "What does requireDatabase in backend/src/middleware/requireDatabase.js return when MongoDB is unavailable?",
+          "mode": "intermediate",
+          "expectedSourceFiles": ["backend/src/middleware/requireDatabase.js"],
+          "expectedAnswerCriteria": ["requireDatabase", "503", "DATABASE_UNAVAILABLE"],
+          "expectedEvidence": { "symbols": ["requireDatabase"], "snippets": ["DATABASE_UNAVAILABLE"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "BODHI-18",
+          "category": "file_function",
+          "question": "How does backend/src/intelligence/analyzers/fileClassifier.js categorize repository files?",
+          "mode": "intermediate",
+          "expectedSourceFiles": ["backend/src/intelligence/analyzers/fileClassifier.js"],
+          "expectedAnswerCriteria": ["classifyFile", "category", "language"],
+          "expectedEvidence": { "symbols": ["classifyFile"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "BODHI-19",
+          "category": "file_function",
+          "question": "How does backend/src/intelligence/parsers/treeSitterParser.js initialize grammars and parse source files?",
+          "mode": "intermediate",
+          "expectedSourceFiles": ["backend/src/intelligence/parsers/treeSitterParser.js"],
+          "expectedAnswerCriteria": ["ensureInitialized", "getLanguageForExtension", "isSupportedExtension", "withParsedTree"],
+          "expectedEvidence": { "symbols": ["ensureInitialized", "withParsedTree"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "BODHI-20",
+          "category": "cross_file",
+          "question": "How does backend/server.js wire together backend/src/app.js and backend/src/config/db.js on boot?",
+          "mode": "architecture",
+          "expectedSourceFiles": ["backend/server.js", "backend/src/app.js", "backend/src/config/db.js"],
+          "expectedAnswerCriteria": ["connectDatabase", "app.listen", "startServer"],
+          "expectedEvidence": { "symbols": ["startServer", "connectDatabase"] },
+          "requiresCrossFile": true,
+          "expectUnsupported": false
+        },
+        {
+          "id": "BODHI-21",
+          "category": "cross_file",
+          "question": "How does backend/src/modules/mentor/mentor.service.js collaborate with mentorContext.service.js and groqProvider.js to answer a question?",
+          "mode": "architecture",
+          "expectedSourceFiles": [
+            "backend/src/modules/mentor/mentor.service.js",
+            "backend/src/modules/mentor/mentorContext.service.js",
+            "backend/src/services/ai/groqProvider.js"
+          ],
+          "expectedAnswerCriteria": ["sendMentorMessage", "buildMentorContext", "createChatCompletion"],
+          "expectedEvidence": { "symbols": ["sendMentorMessage", "buildMentorContext", "createChatCompletion"] },
+          "requiresCrossFile": true,
+          "expectUnsupported": false
+        },
+        {
+          "id": "BODHI-22",
+          "category": "cross_file",
+          "question": "How does backend/src/modules/repositories/repository.service.js use githubUrl.js, githubService.js, and treeBuilder.js?",
+          "mode": "architecture",
+          "expectedSourceFiles": [
+            "backend/src/modules/repositories/repository.service.js",
+            "backend/src/utils/githubUrl.js",
+            "backend/services/githubService.js",
+            "backend/services/treeBuilder.js"
+          ],
+          "expectedAnswerCriteria": ["parseGitHubRepoUrl", "fetchRepositoryDetails", "buildFileTree"],
+          "expectedEvidence": { "symbols": ["createOrGetRepository", "getRepositoryTree", "buildFileTree"] },
+          "requiresCrossFile": true,
+          "expectUnsupported": false
+        },
+        {
+          "id": "BODHI-23",
+          "category": "cross_file",
+          "question": "How does backend/controllers/repositoryController.js reuse legacy analyzer services to handle synchronous analysis?",
+          "mode": "architecture",
+          "expectedSourceFiles": [
+            "backend/controllers/repositoryController.js",
+            "backend/services/repositoryAnalyzer.js",
+            "backend/services/fileAnalyzer.js",
+            "backend/services/technologyAnalyzer.js"
+          ],
+          "expectedAnswerCriteria": ["analyzeRepository", "analyzeRepositoryStructure", "analyzeImportantFiles", "analyzeTechnologyStack"],
+          "expectedEvidence": { "symbols": ["analyzeRepository", "analyzeRepositoryStructure"] },
+          "requiresCrossFile": true,
+          "expectUnsupported": false
+        },
+        {
+          "id": "BODHI-24",
+          "category": "cross_file",
+          "question": "How does backend/src/modules/architecture/architecture.service.js use architectureBuilder.js to build repository architecture responses?",
+          "mode": "architecture",
+          "expectedSourceFiles": [
+            "backend/src/modules/architecture/architecture.service.js",
+            "backend/src/intelligence/graph/architectureBuilder.js"
+          ],
+          "expectedAnswerCriteria": ["getRepositoryArchitecture", "buildArchitectureSummary"],
+          "expectedEvidence": { "symbols": ["getRepositoryArchitecture", "buildArchitectureSummary"] },
+          "requiresCrossFile": true,
+          "expectUnsupported": false
+        },
+        {
+          "id": "BODHI-25",
+          "category": "cross_file",
+          "question": "How do frontend/src/api/repositoryApi.js and frontend/src/api/axios.js communicate with backend repository endpoints?",
+          "mode": "architecture",
+          "expectedSourceFiles": [
+            "frontend/src/api/repositoryApi.js",
+            "frontend/src/api/axios.js"
+          ],
+          "expectedAnswerCriteria": ["axios", "/api/v1/repositories", "VITE_API_BASE_URL"],
+          "expectedEvidence": { "snippets": ["/api/v1/repositories"] },
+          "requiresCrossFile": true,
+          "expectUnsupported": false
+        },
+        {
+          "id": "BODHI-26",
+          "category": "cross_file",
+          "question": "How does backend/src/modules/analysis/analysis.service.js combine treeSitterParser.js, jsExtractor.js, and architectureBuilder.js during indexing?",
+          "mode": "architecture",
+          "expectedSourceFiles": [
+            "backend/src/modules/analysis/analysis.service.js",
+            "backend/src/intelligence/parsers/treeSitterParser.js",
+            "backend/src/intelligence/extractors/jsExtractor.js",
+            "backend/src/intelligence/graph/architectureBuilder.js"
+          ],
+          "expectedAnswerCriteria": ["withParsedTree", "extractFromTree", "resolveImportSpecifier"],
+          "expectedEvidence": { "symbols": ["withParsedTree", "extractFromTree"] },
+          "requiresCrossFile": true,
+          "expectUnsupported": false
+        },
+        {
+          "id": "BODHI-27",
+          "category": "retrieval_relevance",
+          "question": "How are CommonJS exports and named exports extracted from AST trees in jsExtractor.js?",
+          "mode": "intermediate",
+          "expectedSourceFiles": ["backend/src/intelligence/extractors/jsExtractor.js"],
+          "expectedAnswerCriteria": ["collectCommonJsExports", "extractNamedExports", "extractFromTree"],
+          "expectedEvidence": { "symbols": ["collectCommonJsExports", "extractNamedExports"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "BODHI-28",
+          "category": "retrieval_relevance",
+          "question": "How does buildFileTree convert flat GitHub tree entries into a nested directory hierarchy?",
+          "mode": "intermediate",
+          "expectedSourceFiles": ["backend/services/treeBuilder.js"],
+          "expectedAnswerCriteria": ["buildFileTree", "children"],
+          "expectedEvidence": { "symbols": ["buildFileTree"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "BODHI-29",
+          "category": "retrieval_relevance",
+          "question": "How does ThemeContext persist and toggle light and dark mode in the frontend?",
+          "mode": "intermediate",
+          "expectedSourceFiles": ["frontend/src/context/ThemeContext.jsx"],
+          "expectedAnswerCriteria": ["ThemeProvider", "useTheme", "dark", "light"],
+          "expectedEvidence": { "symbols": ["ThemeProvider", "useTheme"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "BODHI-30",
+          "category": "retrieval_relevance",
+          "question": "How does validateRequest middleware validate request params, query, and body?",
+          "mode": "intermediate",
+          "expectedSourceFiles": ["backend/src/middleware/validateRequest.js"],
+          "expectedAnswerCriteria": ["validateRequest", "validated"],
+          "expectedEvidence": { "symbols": ["validateRequest"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "BODHI-31",
+          "category": "retrieval_relevance",
+          "question": "How does ArchitecturePage convert relationship records into React Flow nodes and edges?",
+          "mode": "intermediate",
+          "expectedSourceFiles": ["frontend/src/pages/ArchitecturePage.jsx"],
+          "expectedAnswerCriteria": ["createGraph", "addNode", "edges"],
+          "expectedEvidence": { "symbols": ["createGraph", "addNode"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "BODHI-32",
+          "category": "retrieval_relevance",
+          "question": "How does selectFilesToParse decide which repository files are parsed during analysis?",
+          "mode": "intermediate",
+          "expectedSourceFiles": ["backend/src/modules/analysis/analysis.service.js"],
+          "expectedAnswerCriteria": ["selectFilesToParse", "MAX_PARSE_FILES"],
+          "expectedEvidence": { "symbols": ["selectFilesToParse"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "BODHI-33",
+          "category": "citation_verification",
+          "question": "What does resolveImportSpecifier in backend/src/intelligence/graph/architectureBuilder.js return for internal versus external imports?",
+          "mode": "intermediate",
+          "expectedSourceFiles": ["backend/src/intelligence/graph/architectureBuilder.js"],
+          "expectedAnswerCriteria": ["resolveImportSpecifier", "isExternal", "targetFile"],
+          "expectedEvidence": { "symbols": ["resolveImportSpecifier"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "BODHI-34",
+          "category": "citation_verification",
+          "question": "What fields does MentorConversation define in backend/src/models/MentorConversation.js?",
+          "mode": "intermediate",
+          "expectedSourceFiles": ["backend/src/models/MentorConversation.js"],
+          "expectedAnswerCriteria": ["repositoryId", "messages", "title"],
+          "expectedEvidence": { "snippets": ["repositoryId", "messages"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "BODHI-35",
+          "category": "citation_verification",
+          "question": "What does createChatCompletion in backend/src/services/ai/groqProvider.js send to the Groq API?",
+          "mode": "intermediate",
+          "expectedSourceFiles": ["backend/src/services/ai/groqProvider.js"],
+          "expectedAnswerCriteria": ["createChatCompletion", "GROQ_API_KEY|GROQ_MODEL", "messages"],
+          "expectedEvidence": { "symbols": ["createChatCompletion"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "BODHI-36",
+          "category": "citation_verification",
+          "question": "What does analyzeTechnologyStack in backend/services/technologyAnalyzer.js extract from package.json?",
+          "mode": "intermediate",
+          "expectedSourceFiles": ["backend/services/technologyAnalyzer.js"],
+          "expectedAnswerCriteria": ["analyzeTechnologyStack", "dependencies", "frameworks"],
+          "expectedEvidence": { "symbols": ["analyzeTechnologyStack"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "BODHI-37",
+          "category": "unsupported",
+          "question": "Explain how Bodhi's Stripe billing webhook handler verifies payment signatures.",
+          "mode": "intermediate",
+          "expectedSourceFiles": [],
+          "expectedAnswerCriteria": [],
+          "requiresCrossFile": false,
+          "expectUnsupported": true
+        },
+        {
+          "id": "BODHI-38",
+          "category": "unsupported",
+          "question": "Which file implements the Kubernetes Helm chart autoscaling policy for Bodhi workers?",
+          "mode": "intermediate",
+          "expectedSourceFiles": [],
+          "expectedAnswerCriteria": [],
+          "requiresCrossFile": false,
+          "expectUnsupported": true
+        },
+        {
+          "id": "BODHI-39",
+          "category": "unsupported",
+          "question": "What does the SAML SSO identity provider controller do in backend/src/modules/auth?",
+          "mode": "intermediate",
+          "expectedSourceFiles": [],
+          "expectedAnswerCriteria": [],
+          "requiresCrossFile": false,
+          "expectUnsupported": true
+        },
+        {
+          "id": "BODHI-40",
+          "category": "unsupported",
+          "question": "How does Bodhi's Kafka consumer process distributed repository indexing events?",
+          "mode": "intermediate",
+          "expectedSourceFiles": [],
+          "expectedAnswerCriteria": [],
+          "requiresCrossFile": false,
+          "expectUnsupported": true
+        }
+      ]
+    },
+    {
+      "fullName": "jaredhanson/passport",
+      "repoUrl": "https://github.com/jaredhanson/passport",
+      "groundTruthCommitSha": "217018dbc46dcd4118dd6f2c60c8d97010c587f8",
+      "groundTruthIndexVersion": 1,
+      "questions": [
+        {
+          "id": "PASSPORT-01",
+          "category": "architecture",
+          "question": "What does lib/index.js export as the public Passport API?",
+          "mode": "architecture",
+          "expectedSourceFiles": ["lib/index.js"],
+          "expectedAnswerCriteria": ["Passport", "Authenticator", "Strategy", "strategies"],
+          "expectedEvidence": { "snippets": ["new Passport()"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "PASSPORT-02",
+          "category": "file_function",
+          "question": "What arguments does AuthenticationError in lib/errors/authenticationerror.js accept and what properties does it set?",
+          "mode": "intermediate",
+          "expectedSourceFiles": ["lib/errors/authenticationerror.js"],
+          "expectedAnswerCriteria": ["message", "status", "401", "AuthenticationError"],
+          "expectedEvidence": { "symbols": ["AuthenticationError"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "PASSPORT-03",
+          "category": "cross_file",
+          "question": "How does lib/authenticator.js wire together lib/framework/connect.js and lib/sessionmanager.js?",
+          "mode": "architecture",
+          "expectedSourceFiles": [
+            "lib/authenticator.js",
+            "lib/framework/connect.js",
+            "lib/sessionmanager.js"
+          ],
+          "expectedAnswerCriteria": ["SessionManager", "framework", "connect"],
+          "expectedEvidence": { "symbols": ["Authenticator", "SessionManager"] },
+          "requiresCrossFile": true,
+          "expectUnsupported": false
+        },
+        {
+          "id": "PASSPORT-04",
+          "category": "retrieval_relevance",
+          "question": "Where is strategy registration implemented in Passport?",
+          "mode": "intermediate",
+          "expectedSourceFiles": ["lib/authenticator.js"],
+          "expectedAnswerCriteria": ["use", "_strategies"],
+          "expectedEvidence": { "symbols": ["Authenticator"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "PASSPORT-05",
+          "category": "citation_verification",
+          "question": "What does the allFailed helper in lib/middleware/authenticate.js do?",
+          "mode": "intermediate",
+          "expectedSourceFiles": ["lib/middleware/authenticate.js"],
+          "expectedAnswerCriteria": ["allFailed", "callback", "401|Unauthorized"],
+          "expectedEvidence": { "symbols": ["allFailed"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "PASSPORT-06",
+          "category": "unsupported",
+          "question": "Explain the RedisSessionStore class and its methods in this repository.",
+          "mode": "intermediate",
+          "expectedSourceFiles": [],
+          "expectedAnswerCriteria": [],
+          "requiresCrossFile": false,
+          "expectUnsupported": true
+        },
+        {
+          "id": "PASSPORT-07",
+          "category": "architecture",
+          "question": "What is the overall architecture and module layout of the passport repository?",
+          "mode": "architecture",
+          "expectedSourceFiles": ["lib/index.js", "lib/authenticator.js"],
+          "expectedAnswerCriteria": ["Authenticator", "middleware", "strategies"],
+          "expectedEvidence": { "symbols": ["Authenticator"] },
+          "requiresCrossFile": true,
+          "expectUnsupported": false
+        },
+        {
+          "id": "PASSPORT-08",
+          "category": "architecture",
+          "question": "What runtime dependencies and entry point are declared in package.json?",
+          "mode": "architecture",
+          "expectedSourceFiles": ["package.json"],
+          "expectedAnswerCriteria": ["passport-strategy", "pause", "utils-merge", "lib"],
+          "expectedEvidence": { "snippets": ["passport-strategy"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "PASSPORT-09",
+          "category": "architecture",
+          "question": "What does lib/framework/connect.js expose as Passport's Connect/Express adapter?",
+          "mode": "architecture",
+          "expectedSourceFiles": ["lib/framework/connect.js"],
+          "expectedAnswerCriteria": ["initialize", "authenticate"],
+          "expectedEvidence": { "snippets": ["initialize", "authenticate"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "PASSPORT-10",
+          "category": "architecture",
+          "question": "What CI workflow runs tests in .github/workflows/node.yml?",
+          "mode": "architecture",
+          "expectedSourceFiles": [".github/workflows/node.yml"],
+          "expectedAnswerCriteria": ["node", "test"],
+          "expectedEvidence": { "snippets": ["npm test"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "PASSPORT-11",
+          "category": "architecture",
+          "question": "How is Passport initialized and used in Express applications according to README.md?",
+          "mode": "architecture",
+          "expectedSourceFiles": ["README.md"],
+          "expectedAnswerCriteria": ["passport", "authenticate"],
+          "expectedEvidence": { "snippets": ["passport"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "PASSPORT-12",
+          "category": "architecture",
+          "question": "What security or breaking changes are documented in CHANGELOG.md?",
+          "mode": "architecture",
+          "expectedSourceFiles": ["CHANGELOG.md"],
+          "expectedAnswerCriteria": ["0.6.0", "logout|session"],
+          "expectedEvidence": { "snippets": ["0.6.0"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "PASSPORT-13",
+          "category": "file_function",
+          "question": "What properties does the Authenticator constructor initialize in lib/authenticator.js?",
+          "mode": "intermediate",
+          "expectedSourceFiles": ["lib/authenticator.js"],
+          "expectedAnswerCriteria": ["_key", "_strategies", "_serializers", "_deserializers", "_infoTransformers", "init"],
+          "expectedEvidence": { "symbols": ["Authenticator"], "snippets": ["this._key = 'passport'"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "PASSPORT-14",
+          "category": "file_function",
+          "question": "What does Authenticator.prototype.unuse do in lib/authenticator.js?",
+          "mode": "intermediate",
+          "expectedSourceFiles": ["lib/authenticator.js"],
+          "expectedAnswerCriteria": ["unuse", "_strategies", "delete"],
+          "expectedEvidence": { "snippets": ["Authenticator.prototype.unuse"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "PASSPORT-15",
+          "category": "file_function",
+          "question": "How does Authenticator.prototype.authorize differ from authenticate in lib/authenticator.js?",
+          "mode": "intermediate",
+          "expectedSourceFiles": ["lib/authenticator.js"],
+          "expectedAnswerCriteria": ["authorize", "authenticate"],
+          "expectedEvidence": { "snippets": ["Authenticator.prototype.authorize"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "PASSPORT-16",
+          "category": "file_function",
+          "question": "What does SessionManager accept in its constructor in lib/sessionmanager.js?",
+          "mode": "intermediate",
+          "expectedSourceFiles": ["lib/sessionmanager.js"],
+          "expectedAnswerCriteria": ["SessionManager", "options", "serializeUser", "_key"],
+          "expectedEvidence": { "symbols": ["SessionManager"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "PASSPORT-17",
+          "category": "file_function",
+          "question": "How does SessionManager.prototype.logIn serialize the user and store it in the session?",
+          "mode": "intermediate",
+          "expectedSourceFiles": ["lib/sessionmanager.js"],
+          "expectedAnswerCriteria": ["logIn", "_serializeUser", "req.session"],
+          "expectedEvidence": { "snippets": ["SessionManager.prototype.logIn"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "PASSPORT-18",
+          "category": "file_function",
+          "question": "How does SessionManager.prototype.logOut clear the user from the session?",
+          "mode": "intermediate",
+          "expectedSourceFiles": ["lib/sessionmanager.js"],
+          "expectedAnswerCriteria": ["logOut", "req.session"],
+          "expectedEvidence": { "snippets": ["SessionManager.prototype.logOut"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "PASSPORT-19",
+          "category": "file_function",
+          "question": "What does the SessionStrategy constructor in lib/strategies/session.js initialize?",
+          "mode": "intermediate",
+          "expectedSourceFiles": ["lib/strategies/session.js"],
+          "expectedAnswerCriteria": ["SessionStrategy", "_deserializeUser", "_key", "session"],
+          "expectedEvidence": { "symbols": ["SessionStrategy"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "PASSPORT-20",
+          "category": "cross_file",
+          "question": "Trace how lib/framework/connect.js connects to lib/middleware/initialize.js and lib/middleware/authenticate.js.",
+          "mode": "architecture",
+          "expectedSourceFiles": [
+            "lib/framework/connect.js",
+            "lib/middleware/initialize.js",
+            "lib/middleware/authenticate.js"
+          ],
+          "expectedAnswerCriteria": ["initialize", "authenticate"],
+          "expectedEvidence": { "snippets": ["middleware/initialize", "middleware/authenticate"] },
+          "requiresCrossFile": true,
+          "expectUnsupported": false
+        },
+        {
+          "id": "PASSPORT-21",
+          "category": "cross_file",
+          "question": "How does lib/middleware/authenticate.js use lib/errors/authenticationerror.js and lib/http/request.js?",
+          "mode": "architecture",
+          "expectedSourceFiles": [
+            "lib/middleware/authenticate.js",
+            "lib/errors/authenticationerror.js",
+            "lib/http/request.js"
+          ],
+          "expectedAnswerCriteria": ["AuthenticationError", "IncomingMessageExt|request"],
+          "expectedEvidence": { "symbols": ["AuthenticationError"] },
+          "requiresCrossFile": true,
+          "expectUnsupported": false
+        },
+        {
+          "id": "PASSPORT-22",
+          "category": "cross_file",
+          "question": "How do lib/middleware/initialize.js and lib/http/request.js work together to prepare incoming requests?",
+          "mode": "architecture",
+          "expectedSourceFiles": [
+            "lib/middleware/initialize.js",
+            "lib/http/request.js"
+          ],
+          "expectedAnswerCriteria": ["initialize", "req", "logIn|login"],
+          "expectedEvidence": { "snippets": ["request"] },
+          "requiresCrossFile": true,
+          "expectUnsupported": false
+        },
+        {
+          "id": "PASSPORT-23",
+          "category": "cross_file",
+          "question": "How do lib/authenticator.js and lib/strategies/session.js cooperate for session deserialization?",
+          "mode": "architecture",
+          "expectedSourceFiles": [
+            "lib/authenticator.js",
+            "lib/strategies/session.js"
+          ],
+          "expectedAnswerCriteria": ["SessionStrategy", "deserializeUser"],
+          "expectedEvidence": { "symbols": ["SessionStrategy", "Authenticator"] },
+          "requiresCrossFile": true,
+          "expectUnsupported": false
+        },
+        {
+          "id": "PASSPORT-24",
+          "category": "cross_file",
+          "question": "Trace session login from lib/http/request.js through lib/sessionmanager.js.",
+          "mode": "architecture",
+          "expectedSourceFiles": [
+            "lib/http/request.js",
+            "lib/sessionmanager.js"
+          ],
+          "expectedAnswerCriteria": ["logIn", "SessionManager"],
+          "expectedEvidence": { "symbols": ["SessionManager"] },
+          "requiresCrossFile": true,
+          "expectUnsupported": false
+        },
+        {
+          "id": "PASSPORT-25",
+          "category": "cross_file",
+          "question": "How does lib/index.js pull in lib/authenticator.js and lib/strategies/session.js to assemble the default export?",
+          "mode": "architecture",
+          "expectedSourceFiles": [
+            "lib/index.js",
+            "lib/authenticator.js",
+            "lib/strategies/session.js"
+          ],
+          "expectedAnswerCriteria": ["Authenticator", "SessionStrategy", "new Passport()"],
+          "expectedEvidence": { "symbols": ["Authenticator", "SessionStrategy"] },
+          "requiresCrossFile": true,
+          "expectUnsupported": false
+        },
+        {
+          "id": "PASSPORT-26",
+          "category": "cross_file",
+          "question": "How does an authentication attempt move from Authenticator.prototype.authenticate to lib/middleware/authenticate.js?",
+          "mode": "architecture",
+          "expectedSourceFiles": [
+            "lib/authenticator.js",
+            "lib/middleware/authenticate.js"
+          ],
+          "expectedAnswerCriteria": ["authenticate", "_framework"],
+          "expectedEvidence": { "snippets": ["Authenticator.prototype.authenticate"] },
+          "requiresCrossFile": true,
+          "expectUnsupported": false
+        },
+        {
+          "id": "PASSPORT-27",
+          "category": "retrieval_relevance",
+          "question": "How does Authenticator.prototype.serializeUser chain multiple serializer functions?",
+          "mode": "intermediate",
+          "expectedSourceFiles": ["lib/authenticator.js"],
+          "expectedAnswerCriteria": ["serializeUser", "serialized", "_serializers"],
+          "expectedEvidence": { "symbols": ["serialized"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "PASSPORT-28",
+          "category": "retrieval_relevance",
+          "question": "How does Authenticator.prototype.deserializeUser iterate through registered deserializers?",
+          "mode": "intermediate",
+          "expectedSourceFiles": ["lib/authenticator.js"],
+          "expectedAnswerCriteria": ["deserializeUser", "deserialized", "_deserializers"],
+          "expectedEvidence": { "symbols": ["deserialized"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "PASSPORT-29",
+          "category": "retrieval_relevance",
+          "question": "How does transformAuthInfo handle multiple info transformers in lib/authenticator.js?",
+          "mode": "intermediate",
+          "expectedSourceFiles": ["lib/authenticator.js"],
+          "expectedAnswerCriteria": ["transformed", "_infoTransformers"],
+          "expectedEvidence": { "symbols": ["transformed"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "PASSPORT-30",
+          "category": "retrieval_relevance",
+          "question": "What does the complete helper function do inside lib/middleware/authenticate.js when authentication succeeds?",
+          "mode": "intermediate",
+          "expectedSourceFiles": ["lib/middleware/authenticate.js"],
+          "expectedAnswerCriteria": ["complete", "success"],
+          "expectedEvidence": { "symbols": ["complete"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "PASSPORT-31",
+          "category": "retrieval_relevance",
+          "question": "How does SessionStrategy.prototype.authenticate handle paused request streams?",
+          "mode": "intermediate",
+          "expectedSourceFiles": ["lib/strategies/session.js"],
+          "expectedAnswerCriteria": ["pause", "SessionStrategy", "authenticate"],
+          "expectedEvidence": { "snippets": ["SessionStrategy.prototype.authenticate"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "PASSPORT-32",
+          "category": "retrieval_relevance",
+          "question": "How does lib/http/request.js implement isAuthenticated and isUnauthenticated?",
+          "mode": "intermediate",
+          "expectedSourceFiles": ["lib/http/request.js"],
+          "expectedAnswerCriteria": ["isAuthenticated", "isUnauthenticated"],
+          "expectedEvidence": { "snippets": ["isAuthenticated"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "PASSPORT-33",
+          "category": "citation_verification",
+          "question": "What does strategy.fail in lib/middleware/authenticate.js accept as challenge and status arguments?",
+          "mode": "intermediate",
+          "expectedSourceFiles": ["lib/middleware/authenticate.js"],
+          "expectedAnswerCriteria": ["fail", "challenge", "status"],
+          "expectedEvidence": { "snippets": ["strategy.fail"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "PASSPORT-34",
+          "category": "citation_verification",
+          "question": "What does strategy.redirect in lib/middleware/authenticate.js do with the url and status?",
+          "mode": "intermediate",
+          "expectedSourceFiles": ["lib/middleware/authenticate.js"],
+          "expectedAnswerCriteria": ["redirect", "status", "Location|url"],
+          "expectedEvidence": { "snippets": ["strategy.redirect"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "PASSPORT-35",
+          "category": "citation_verification",
+          "question": "How does Authenticator.prototype.framework allow overriding the default Connect framework?",
+          "mode": "intermediate",
+          "expectedSourceFiles": ["lib/authenticator.js"],
+          "expectedAnswerCriteria": ["framework", "_framework"],
+          "expectedEvidence": { "snippets": ["Authenticator.prototype.framework"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "PASSPORT-36",
+          "category": "citation_verification",
+          "question": "What does CONTRIBUTING.md specify about running Passport tests?",
+          "mode": "intermediate",
+          "expectedSourceFiles": ["CONTRIBUTING.md"],
+          "expectedAnswerCriteria": ["test"],
+          "expectedEvidence": { "snippets": ["Tests"] },
+          "requiresCrossFile": false,
+          "expectUnsupported": false
+        },
+        {
+          "id": "PASSPORT-37",
+          "category": "unsupported",
+          "question": "Which file implements OAuth2 PKCE token refresh in this repository?",
+          "mode": "intermediate",
+          "expectedSourceFiles": [],
+          "expectedAnswerCriteria": [],
+          "requiresCrossFile": false,
+          "expectUnsupported": true
+        },
+        {
+          "id": "PASSPORT-38",
+          "category": "unsupported",
+          "question": "What does the POST /api/v1/auth/mfa/verify endpoint do in this codebase?",
+          "mode": "intermediate",
+          "expectedSourceFiles": [],
+          "expectedAnswerCriteria": [],
+          "requiresCrossFile": false,
+          "expectUnsupported": true
+        },
+        {
+          "id": "PASSPORT-39",
+          "category": "unsupported",
+          "question": "How does lib/authenticator.js connect directly to MongoDB to store user passwords?",
+          "mode": "intermediate",
+          "expectedSourceFiles": [],
+          "expectedAnswerCriteria": [],
+          "requiresCrossFile": false,
+          "expectUnsupported": true
+        },
+        {
+          "id": "PASSPORT-40",
+          "category": "unsupported",
+          "question": "Explain the JWT signing key rotation scheduler in Passport.",
+          "mode": "intermediate",
+          "expectedSourceFiles": [],
+          "expectedAnswerCriteria": [],
+          "requiresCrossFile": false,
+          "expectUnsupported": true
+        }
+      ]
+    }
+  ]
+}

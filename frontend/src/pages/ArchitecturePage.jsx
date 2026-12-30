@@ -28,6 +28,7 @@ import {
 import toast from "react-hot-toast";
 import api from "../api/axios.js";
 import RepositoryLayout from "../components/RepositoryLayout.jsx";
+import StaticGraphIntelligencePanel from "../components/StaticGraphIntelligencePanel.jsx";
 
 const MAX_GRAPH_NODES = 70;
 const MAX_GRAPH_EDGES = 100;
@@ -224,6 +225,8 @@ export default function ArchitecturePage() {
     const [search, setSearch] = useState("");
     const [filter, setFilter] = useState("all");
     const [selectedNode, setSelectedNode] = useState(null);
+    const [intelTab, setIntelTab] = useState("cycles");
+    const [impactTargetPath, setImpactTargetPath] = useState("");
 
     const [refreshKey, setRefreshKey] = useState(0);
     const [loadError, setLoadError] = useState("");
@@ -484,6 +487,15 @@ export default function ArchitecturePage() {
                     </div>
                 )}
 
+                {!loading && data && (filteredRelationships.length > MAX_GRAPH_EDGES || graph.totalNodes >= MAX_GRAPH_NODES || metadata.truncated) && (
+                    <div className="architecture-notice" style={{ marginTop: 10 }}>
+                        <AlertCircle size={16} />
+                        <span>
+                            Large graph bounded to {graph.totalNodes} nodes and {graph.totalEdges} edges ({filteredRelationships.length} filtered relationships). Use search or filters to inspect specific modules.
+                        </span>
+                    </div>
+                )}
+
                 <div className="architecture-legend">
                     <span>
                         <i className="legend-dot entry" />
@@ -565,7 +577,7 @@ export default function ArchitecturePage() {
                     </div>
 
                     {!selectedNode.external && (
-                        <div style={{ marginTop: 14 }}>
+                        <div style={{ marginTop: 14, display: "flex", gap: 8, flexWrap: "wrap" }}>
                             <Link
                                 to={`/repositories/${repositoryId}/explorer?file=${encodeURIComponent(selectedNode.path)}`}
                                 className="btn-primary"
@@ -574,8 +586,64 @@ export default function ArchitecturePage() {
                                 <FileCode size={14} />
                                 Open file in Explorer
                             </Link>
+                            <button
+                                type="button"
+                                className="architecture-refresh"
+                                style={{ fontSize: 12, padding: "6px 12px" }}
+                                onClick={() => {
+                                    setImpactTargetPath(selectedNode.path);
+                                    setIntelTab("impact");
+                                }}
+                            >
+                                Analyze static impact
+                            </button>
                         </div>
                     )}
+                </section>
+            )}
+
+            {/* Phase 2 Static Graph Intelligence (Cycles, Impact, Snapshot Diff) */}
+            {!loading && data && (
+                <StaticGraphIntelligencePanel
+                    repositoryId={repositoryId}
+                    activeIndexVersion={data.activeIndexVersion}
+                    activeTab={intelTab}
+                    onTabChange={setIntelTab}
+                    impactTarget={impactTargetPath}
+                    onImpactTargetChange={setImpactTargetPath}
+                />
+            )}
+
+            {/* Architecture Layers & Legacy vs Active */}
+            {!loading && data?.architectureSummary?.layers?.length > 0 && (
+                <section className="architecture-list-panel">
+                    <div className="architecture-list-heading">
+                        <div>
+                            <Layers size={18} />
+                            <strong>Detected architectural layers</strong>
+                        </div>
+                        <span>{data.architectureSummary.layers.length} layers</span>
+                    </div>
+
+                    {data.architectureSummary.legacyVsActiveNotes && (
+                        <div className="architecture-notice" style={{ marginBottom: 12 }}>
+                            <AlertCircle size={16} />
+                            <span>{data.architectureSummary.legacyVsActiveNotes}</span>
+                        </div>
+                    )}
+
+                    <div className="architecture-list">
+                        {data.architectureSummary.layers.map((layer) => (
+                            <div key={layer.layer} className="architecture-list-item">
+                                <Layers size={16} />
+                                <div>
+                                    <strong style={{ textTransform: "capitalize" }}>{layer.layer.replace(/_/g, " ")}</strong>
+                                    <span>{(layer.sampleFiles || []).slice(0, 3).join(", ")}</span>
+                                </div>
+                                <span className="importance-label">{layer.fileCount} files</span>
+                            </div>
+                        ))}
+                    </div>
                 </section>
             )}
 
@@ -595,8 +663,8 @@ export default function ArchitecturePage() {
                     <div className="architecture-list">
                         {data.entryPoints.slice(0, 12).map((item) => (
                             <Link
-                                key={item.fileId || item.path}
-                                to={`/repositories/${repositoryId}/explorer?file=${encodeURIComponent(item.path)}`}
+                                key={`${item.kind || "entry"}-${item.fileId || item.path}`}
+                                to={`/repositories/${repositoryId}/explorer?file=${encodeURIComponent(item.path)}${item.line ? `&line=${item.line}` : ""}`}
                                 className="architecture-list-item"
                                 style={{ textDecoration: "none", color: "inherit" }}
                                 title={`Open ${item.path} in Explorer`}
@@ -604,8 +672,8 @@ export default function ArchitecturePage() {
                                 <FileCode size={16} />
 
                                 <div>
-                                    <strong>{item.name}</strong>
-                                    <span>{item.path}</span>
+                                    <strong>{item.name} {item.kind ? `(${item.kind.replace(/_/g, " ")})` : ""}</strong>
+                                    <span>{item.path}{item.evidence ? ` · ${item.evidence}` : ""}</span>
                                 </div>
 
                                 <span className="importance-label">

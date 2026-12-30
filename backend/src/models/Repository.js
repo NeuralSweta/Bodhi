@@ -5,7 +5,31 @@ const importantFileSchema = new mongoose.Schema(
         name: { type: String, required: true },
         path: { type: String, required: true },
         priority: { type: String, enum: ["high", "medium", "low"], default: "medium" },
+        reason: { type: String, default: "" },
         url: { type: String }
+    },
+    { _id: false }
+);
+
+const entryPointSchema = new mongoose.Schema(
+    {
+        path: { type: String, required: true },
+        name: { type: String, required: true },
+        kind: {
+            type: String,
+            enum: ["package_entry", "runtime_startup", "cli_entry", "web_server", "test_entry", "build_entry", "container_entry", "ci_workflow", "serverless_entry"],
+            default: "runtime_startup"
+        },
+        role: {
+            type: String,
+            enum: ["main_runtime", "auxiliary", "test", "build", "legacy", "example"],
+            default: "main_runtime"
+        },
+        language: { type: String, default: null },
+        evidence: { type: String, default: "" },
+        detectionReason: { type: String, default: "" },
+        confidence: { type: Number, default: 0.8, min: 0, max: 1 },
+        line: { type: Number, default: null }
     },
     { _id: false }
 );
@@ -31,6 +55,7 @@ const repositorySchema = new mongoose.Schema(
         defaultBranch: { type: String, required: true, default: "main" },
         primaryLanguage: { type: String, default: null },
         stars: { type: Number, default: 0, min: 0 },
+        repoSizeKb: { type: Number, default: 0, min: 0 },
         totalFiles: { type: Number, default: 0, min: 0 },
         totalFolders: { type: Number, default: 0, min: 0 },
         repositoryType: {
@@ -47,9 +72,33 @@ const repositorySchema = new mongoose.Schema(
             type: [importantFileSchema],
             default: []
         },
+        entryPoints: {
+            type: [entryPointSchema],
+            default: []
+        },
         technologyStack: {
             type: technologyStackSchema,
             default: () => ({})
+        },
+        architectureSummary: {
+            type: mongoose.Schema.Types.Mixed,
+            default: null
+        },
+        indexingReport: {
+            type: mongoose.Schema.Types.Mixed,
+            default: null
+        },
+        embeddingMetadata: {
+            type: mongoose.Schema.Types.Mixed,
+            default: null
+        },
+        activeIndexVersion: {
+            type: Number,
+            default: null
+        },
+        summary: {
+            type: String,
+            default: ""
         },
         treeTruncated: { type: Boolean, default: false },
         indexingStatus: {

@@ -1,0 +1,204 @@
+{
+  "datasetName": "mentor-grounding-v1",
+  "datasetVersion": "1.0.0",
+  "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+  "indexVersion": 3,
+  "provider": "groq",
+  "configuredModel": "openai/gpt-oss-120b",
+  "repositoryFullName": "NeuralSweta/Bodhi",
+  "configuredFastModel": "openai/gpt-oss-20b",
+  "resumedFrom": "D:\\Bodhi\\backend\\evaluation\\reports\\mentor-faithfulness-v1-2026-12-29T13-34-42-152Z.json",
+  "timestamp": "2026-12-29T13:36:42.348Z",
+  "stoppedReason": "Stopped safely due to provider rate-limit/capacity response: groq rate limit reached. Please wait and try again.",
+  "counts": {
+    "total": 12,
+    "attempted": 4,
+    "completed": 3,
+    "failed": 0,
+    "blocked": 1,
+    "skipped": 0
+  },
+  "metrics": {
+    "requiredEvidenceMatched": 4,
+    "requiredEvidenceTotal": 4,
+    "validCitations": 3,
+    "fabricatedCitations": 0,
+    "graphRoutingMatches": 3,
+    "abstentionCorrect": 0,
+    "abstentionTotal": 0,
+    "avgLatencyMs": 1289,
+    "tokenUsage": {
+      "reportedCases": 3,
+      "promptTokens": 15400,
+      "completionTokens": 749,
+      "totalTokens": 16149
+    }
+  },
+  "results": [
+    {
+      "id": "MG-01",
+      "category": "exact_symbol_location",
+      "supportStatus": "supported",
+      "query": "Where is ApiError defined and what parameters does its constructor accept?",
+      "status": "completed",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "fallbackFrom": null,
+      "latencyMs": 1104,
+      "usage": {
+        "queue_time": 0.16006025,
+        "prompt_tokens": 4915,
+        "prompt_time": 0.13323859,
+        "completion_tokens": 303,
+        "completion_time": 0.411552916,
+        "total_tokens": 5218,
+        "total_time": 0.544791506,
+        "completion_tokens_details": {
+          "reasoning_tokens": 149
+        }
+      },
+      "answer": "**Location** – `ApiError` is defined in **`backend/src/utils/ApiError.js`**【backend/src/utils/ApiError.js:1-10】.  \n\n**Constructor signature** – The class’s constructor is declared as  \n\n```js\nconstructor(statusCode, message, code = \"API_ERROR\", details = null)\n```  \n\nso it accepts four parameters:  \n\n1. `statusCode` (required)  \n2. `message` (required)  \n3. `code` (optional, defaults to `\"API_ERROR\"`)  \n4. `details` (optional, defaults to `null`)【backend/src/utils/ApiError.js:2-9】.   (direct_ast)",
+      "evaluation": {
+        "retrievedFileCount": 8,
+        "retrievedFiles": [
+          "backend/src/utils/ApiError.js",
+          "backend/services/githubService.js",
+          "backend/src/middleware/errorHandler.js",
+          "backend/src/utils/githubUrl.js",
+          "backend/src/modules/analysis/analysis.service.js",
+          "backend/src/middleware/validateRequest.js",
+          "backend/src/modules/mentor/mentor.service.js",
+          "backend/services/technologyAnalyzer.js"
+        ],
+        "staticIntelligenceAttached": false,
+        "expectsGraphIntelligence": false,
+        "graphRoutingMatch": true,
+        "requiredEvidenceMatched": 1,
+        "requiredEvidenceTotal": 1,
+        "validCitationCount": 1,
+        "validCitations": [
+          "backend/src/utils/ApiError.js"
+        ],
+        "echoedMissingPaths": [],
+        "fabricatedCitationCount": 0,
+        "fabricatedCitations": [],
+        "abstained": false,
+        "abstentionCorrect": null,
+        "claimLevelStatus": "manual_review_required"
+      },
+      "resumed": true
+    },
+    {
+      "id": "MG-02",
+      "category": "import_dependency",
+      "supportStatus": "supported",
+      "query": "Which file does errorHandler import for typed API errors?",
+      "status": "completed",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "fallbackFrom": null,
+      "latencyMs": 776,
+      "usage": {
+        "queue_time": 0.046844675,
+        "prompt_tokens": 5177,
+        "prompt_time": 0.125993234,
+        "completion_tokens": 211,
+        "completion_time": 0.335995693,
+        "total_tokens": 5388,
+        "total_time": 0.461988927,
+        "completion_tokens_details": {
+          "reasoning_tokens": 139
+        }
+      },
+      "answer": "The `errorHandler` middleware imports the typed API‑error class from **`backend/src/utils/ApiError.js`** (via `require(\"../utils/ApiError\")`)【backend/src/middleware/errorHandler.js:1-2】【backend/src/middleware/errorHandler.js:42-65】.",
+      "evaluation": {
+        "retrievedFileCount": 7,
+        "retrievedFiles": [
+          "backend/src/middleware/errorHandler.js",
+          "backend/src/utils/ApiError.js",
+          "frontend/src/pages/ExplorerPage.jsx",
+          "backend/src/intelligence/graph/architectureBuilder.js",
+          "backend/services/fileAnalyzer.js",
+          "frontend/src/api/axios.js",
+          "backend/src/utils/githubUrl.js"
+        ],
+        "staticIntelligenceAttached": true,
+        "expectsGraphIntelligence": true,
+        "graphRoutingMatch": true,
+        "requiredEvidenceMatched": 2,
+        "requiredEvidenceTotal": 2,
+        "validCitationCount": 1,
+        "validCitations": [
+          "backend/src/utils/ApiError.js"
+        ],
+        "echoedMissingPaths": [],
+        "fabricatedCitationCount": 0,
+        "fabricatedCitations": [],
+        "abstained": false,
+        "abstentionCorrect": null,
+        "claimLevelStatus": "manual_review_required"
+      },
+      "resumed": true
+    },
+    {
+      "id": "MG-03",
+      "category": "direct_caller",
+      "supportStatus": "supported",
+      "query": "Which controller calls architectureService.getRepositoryArchitecture?",
+      "status": "completed",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "fallbackFrom": null,
+      "latencyMs": 1986,
+      "usage": {
+        "queue_time": 0.321137608,
+        "prompt_tokens": 5308,
+        "prompt_time": 0.14026743,
+        "completion_tokens": 235,
+        "completion_time": 0.394030339,
+        "total_tokens": 5543,
+        "total_time": 0.534297769,
+        "completion_tokens_details": {
+          "reasoning_tokens": 161
+        }
+      },
+      "answer": "The call to `architectureService.getRepositoryArchitecture` is made in the **architecture controller** located at `backend/src/modules/architecture/architecture.controller.js` (the call appears around line 8)【direct_ast】. This controller imports the service and invokes the method when handling the “get architecture” endpoint.",
+      "evaluation": {
+        "retrievedFileCount": 5,
+        "retrievedFiles": [
+          "backend/src/modules/architecture/architecture.controller.js",
+          "backend/src/modules/architecture/architecture.service.js",
+          "backend/controllers/repositoryController.js",
+          "backend/src/modules/repositories/repository.controller.js",
+          "backend/services/repositoryAnalyzer.js"
+        ],
+        "staticIntelligenceAttached": false,
+        "expectsGraphIntelligence": false,
+        "graphRoutingMatch": true,
+        "requiredEvidenceMatched": 1,
+        "requiredEvidenceTotal": 1,
+        "validCitationCount": 1,
+        "validCitations": [
+          "backend/src/modules/architecture/architecture.controller.js"
+        ],
+        "echoedMissingPaths": [],
+        "fabricatedCitationCount": 0,
+        "fabricatedCitations": [],
+        "abstained": false,
+        "abstentionCorrect": null,
+        "claimLevelStatus": "manual_review_required"
+      },
+      "resumed": true
+    },
+    {
+      "id": "MG-04",
+      "category": "static_request_flow",
+      "supportStatus": "supported",
+      "query": "Trace the static flow when GET /architecture is called.",
+      "status": "blocked",
+      "failureStage": "generation",
+      "latencyMs": 4334,
+      "error": "groq rate limit reached. Please wait and try again."
+    }
+  ]
+}

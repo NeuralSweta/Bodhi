@@ -1,0 +1,164 @@
+{
+  "datasetName": "mentor-grounding-v1",
+  "datasetVersion": "1.0.0",
+  "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+  "indexVersion": 3,
+  "provider": "groq",
+  "configuredModel": "openai/gpt-oss-120b",
+  "compactContext": true,
+  "repositoryFullName": "NeuralSweta/Bodhi",
+  "configuredFastModel": "openai/gpt-oss-20b",
+  "resumedFrom": "D:\\Bodhi\\backend\\evaluation\\reports\\mentor-faithfulness-v1-2026-12-29T13-59-30-410Z.json",
+  "timestamp": "2026-12-29T14:00:50.556Z",
+  "stoppedReason": "Stopped safely due to provider rate-limit/capacity response: groq rate limit reached. Please wait and try again.",
+  "counts": {
+    "total": 12,
+    "attempted": 3,
+    "completed": 2,
+    "failed": 0,
+    "blocked": 1,
+    "skipped": 0
+  },
+  "metrics": {
+    "requiredEvidenceMatched": 3,
+    "requiredEvidenceTotal": 3,
+    "validCitations": 5,
+    "fabricatedCitations": 0,
+    "graphRoutingMatches": 2,
+    "abstentionCorrect": 0,
+    "abstentionTotal": 0,
+    "avgLatencyMs": 1345,
+    "tokenUsage": {
+      "reportedCases": 2,
+      "promptTokens": 8494,
+      "completionTokens": 555,
+      "totalTokens": 9049
+    }
+  },
+  "results": [
+    {
+      "id": "MG-01",
+      "category": "exact_symbol_location",
+      "supportStatus": "supported",
+      "query": "Where is ApiError defined and what parameters does its constructor accept?",
+      "status": "completed",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "fallbackFrom": null,
+      "latencyMs": 1549,
+      "usage": {
+        "queue_time": 0.319305748,
+        "prompt_tokens": 4116,
+        "prompt_time": 0.158989688,
+        "completion_tokens": 389,
+        "completion_time": 0.5625843,
+        "total_tokens": 4505,
+        "total_time": 0.721573988,
+        "completion_tokens_details": {
+          "reasoning_tokens": 274
+        }
+      },
+      "answer": "**Location** – `ApiError` is defined in `backend/src/utils/ApiError.js` (`backend/src/utils/ApiError.js:1-10`).【direct_ast】  \n\n**Constructor signature** – Its constructor is declared as `constructor(statusCode, message, code = \"API_ERROR\", details = null)`; it therefore requires a `statusCode` and a `message`, and optionally accepts a `code` (default `\"API_ERROR\"`) and `details` (default `null`).【direct_ast】",
+      "evaluation": {
+        "retrievedFileCount": 8,
+        "retrievedFiles": [
+          "backend/src/utils/ApiError.js",
+          "backend/services/githubService.js",
+          "backend/src/middleware/errorHandler.js",
+          "backend/src/utils/githubUrl.js",
+          "backend/src/modules/analysis/analysis.service.js",
+          "backend/src/middleware/validateRequest.js",
+          "backend/src/modules/mentor/mentor.service.js",
+          "backend/services/technologyAnalyzer.js"
+        ],
+        "staticIntelligenceAttached": false,
+        "expectsGraphIntelligence": false,
+        "graphRoutingMatch": true,
+        "requiredEvidenceMatched": 1,
+        "requiredEvidenceTotal": 1,
+        "validCitationCount": 2,
+        "validCitations": [
+          "backend/src/utils/ApiError.js"
+        ],
+        "echoedMissingPaths": [],
+        "fabricatedCitationCount": 0,
+        "fabricatedCitations": [],
+        "abstained": false,
+        "abstentionCorrect": null,
+        "claimLevelStatus": "manual_review_required"
+      },
+      "resumed": true
+    },
+    {
+      "id": "MG-02",
+      "category": "import_dependency",
+      "supportStatus": "supported",
+      "query": "Which file does errorHandler import for typed API errors?",
+      "status": "completed",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "fallbackFrom": null,
+      "latencyMs": 1140,
+      "usage": {
+        "queue_time": 0.319240313,
+        "prompt_tokens": 4378,
+        "prompt_time": 0.109794203,
+        "completion_tokens": 166,
+        "completion_time": 0.243604351,
+        "total_tokens": 4544,
+        "total_time": 0.353398554,
+        "completion_tokens_details": {
+          "reasoning_tokens": 81
+        }
+      },
+      "answer": "`errorHandler` imports the `ApiError` class from **`backend/src/utils/ApiError.js`** (via `const ApiError = require(\"../utils/ApiError\");`)【backend/src/middleware/errorHandler.js:1-2】【backend/src/utils/ApiError.js:1-13】. This file defines the typed API error used throughout the middleware.",
+      "evaluation": {
+        "retrievedFileCount": 7,
+        "retrievedFiles": [
+          "backend/src/middleware/errorHandler.js",
+          "backend/src/utils/ApiError.js",
+          "frontend/src/pages/ExplorerPage.jsx",
+          "backend/src/intelligence/graph/architectureBuilder.js",
+          "backend/services/fileAnalyzer.js",
+          "frontend/src/api/axios.js",
+          "backend/src/utils/githubUrl.js"
+        ],
+        "staticIntelligenceAttached": true,
+        "expectsGraphIntelligence": true,
+        "graphRoutingMatch": true,
+        "requiredEvidenceMatched": 2,
+        "requiredEvidenceTotal": 2,
+        "validCitationCount": 3,
+        "validCitations": [
+          "backend/src/utils/ApiError.js",
+          "backend/src/middleware/errorHandler.js"
+        ],
+        "echoedMissingPaths": [],
+        "fabricatedCitationCount": 0,
+        "fabricatedCitations": [],
+        "abstained": false,
+        "abstentionCorrect": null,
+        "claimLevelStatus": "manual_review_required"
+      },
+      "resumed": true
+    },
+    {
+      "id": "MG-03",
+      "category": "direct_caller",
+      "supportStatus": "supported",
+      "query": "Which controller calls architectureService.getRepositoryArchitecture?",
+      "status": "blocked",
+      "failureStage": "generation",
+      "latencyMs": 2279,
+      "error": "groq rate limit reached. Please wait and try again.",
+      "rateLimitDiagnostics": {
+        "httpStatus": 429,
+        "retryAfter": "1377",
+        "remainingRequests": 84,
+        "remainingTokens": 8000,
+        "resetRequests": "3h50m24s",
+        "resetTokens": "1ms"
+      }
+    }
+  ]
+}

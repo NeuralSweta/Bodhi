@@ -17,6 +17,10 @@ const handleGitHubError = (error, fallbackMessage) => {
         return error;
     }
 
+    if (error.name === "CanceledError" || error.code === "ERR_CANCELED") {
+        return new ApiError(499, "GitHub request cancelled", "JOB_CANCELLED");
+    }
+
     if (error.code === "ECONNABORTED") {
         return new ApiError(504, "GitHub API request timed out", "GITHUB_TIMEOUT");
     }
@@ -29,12 +33,26 @@ const handleGitHubError = (error, fallbackMessage) => {
         return new ApiError(502, "GitHub API authentication failed", "GITHUB_AUTH_ERROR");
     }
     if (status === 403 || status === 429) {
-        const remaining = error.response?.headers?.["x-ratelimit-remaining"];
-        if (remaining === "0" || status === 429) {
+        const headers = error.response?.headers || {};
+        const remaining = headers["x-ratelimit-remaining"];
+        const retryAfter = headers["retry-after"];
+        const rateLimitReset = headers["x-ratelimit-reset"];
+        const bodyMessage = String(error.response?.data?.message || "");
+        const isRateLimit =
+            status === 429 ||
+            remaining === "0" ||
+            Boolean(retryAfter) ||
+            /rate\s*limit/i.test(bodyMessage);
+
+        if (isRateLimit) {
             return new ApiError(
                 429,
                 "GitHub API rate limit exceeded. Configure GITHUB_TOKEN in backend/.env for higher limits.",
-                "GITHUB_RATE_LIMIT"
+                "GITHUB_RATE_LIMIT",
+                {
+                    ...(retryAfter ? { retryAfter } : {}),
+                    ...(rateLimitReset ? { rateLimitReset } : {})
+                }
             );
         }
         return new ApiError(403, "Access to this GitHub resource was forbidden", "GITHUB_FORBIDDEN");
@@ -43,30 +61,63 @@ const handleGitHubError = (error, fallbackMessage) => {
     return new ApiError(502, fallbackMessage, "GITHUB_API_ERROR");
 };
 
-const fetchRepositoryDetails = async (owner, repo) => {
+const isTransientGitHubError = (error) => {
+    if (!error || error.name === "CanceledError" || error.code === "ERR_CANCELED") {
+        return false;
+    }
+    const status = error.response?.status;
+    if (status === 429 || status === 403 || status === 401 || status === 404) {
+        return false;
+    }
+    if (status >= 500 && status < 600) {
+        return true;
+    }
+    return !error.response && (error.code === "ECONNRESET" || error.code === "ETIMEDOUT" || error.code === "ECONNABORTED");
+};
+
+const getWithTransientRetry = async (url, options = {}) => {
     try {
-        const { data } = await githubClient.get(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`);
+        return await githubClient.get(url, { signal: options.signal });
+    } catch (error) {
+        if (options.signal?.aborted || !isTransientGitHubError(error)) {
+            throw error;
+        }
+        return githubClient.get(url, { signal: options.signal });
+    }
+};
+
+const fetchRepositoryDetails = async (owner, repo, options = {}) => {
+    try {
+        const { data } = await getWithTransientRetry(
+            `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`,
+            options
+        );
         return data;
     } catch (error) {
         throw handleGitHubError(error, "Failed to fetch repository details from GitHub");
     }
 };
 
-const fetchBranchCommitSha = async (owner, repo, branch) => {
+const fetchBranchCommitSha = async (owner, repo, branch, options = {}) => {
     try {
-        const { data } = await githubClient.get(
-            `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/branches/${encodeURIComponent(branch)}`
+        const { data } = await getWithTransientRetry(
+            `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/branches/${encodeURIComponent(branch)}`,
+            options
         );
         return data?.commit?.sha || null;
-    } catch {
+    } catch (error) {
+        if (error.name === "CanceledError" || error.code === "ERR_CANCELED") {
+            throw handleGitHubError(error, "GitHub request cancelled");
+        }
         return null;
     }
 };
 
-const fetchRepositoryTree = async (owner, repo, branch) => {
+const fetchRepositoryTree = async (owner, repo, branch, options = {}) => {
     try {
-        const { data } = await githubClient.get(
-            `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/git/trees/${encodeURIComponent(branch)}?recursive=1`
+        const { data } = await getWithTransientRetry(
+            `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/git/trees/${encodeURIComponent(branch)}?recursive=1`,
+            options
         );
         return data;
     } catch (error) {
@@ -74,15 +125,16 @@ const fetchRepositoryTree = async (owner, repo, branch) => {
     }
 };
 
-const fetchRepositoryFileContent = async (owner, repo, path, branch) => {
+const fetchRepositoryFileContent = async (owner, repo, path, branch, options = {}) => {
     const encodedPath = path
         .split("/")
         .map((segment) => encodeURIComponent(segment))
         .join("/");
 
     try {
-        const { data } = await githubClient.get(
-            `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodedPath}?ref=${encodeURIComponent(branch)}`
+        const { data } = await getWithTransientRetry(
+            `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodedPath}?ref=${encodeURIComponent(branch)}`,
+            options
         );
 
         if (data.type !== "file" || data.encoding !== "base64" || typeof data.content !== "string") {
@@ -96,6 +148,7 @@ const fetchRepositoryFileContent = async (owner, repo, path, branch) => {
 };
 
 module.exports = {
+    githubClient,
     fetchRepositoryDetails,
     fetchBranchCommitSha,
     fetchRepositoryTree,

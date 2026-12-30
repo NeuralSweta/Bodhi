@@ -1,0 +1,3885 @@
+{
+  "benchmarkName": "Bodhi & Passport Grounded RAG Benchmark",
+  "benchmarkVersion": "2.0.0",
+  "generatedAt": "2026-12-29T05:16:49.096Z",
+  "mode": "retrieval",
+  "repositories": [
+    {
+      "fullName": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "indexedCommitSha": "0220a1b14c665c325a225fe385e2b44547155781",
+      "status": "evaluated",
+      "reason": null
+    },
+    {
+      "fullName": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "indexedCommitSha": "217018dbc46dcd4118dd6f2c60c8d97010c587f8",
+      "status": "evaluated",
+      "reason": null
+    }
+  ],
+  "summary": {
+    "counts": {
+      "total": 80,
+      "executed": 80,
+      "passed": 72,
+      "failed": 8,
+      "skipped": 0,
+      "errored": 0
+    },
+    "retrieval": {
+      "methodology": "deterministic",
+      "hitRateAtK": 0.9429,
+      "recallAtK": 0.8964,
+      "mrr": 0.8393,
+      "expectedEvidenceMatchRate": 0.8857
+    },
+    "answerAndGrounding": {
+      "citationFileAccuracy": {
+        "methodology": "deterministic",
+        "value": null
+      },
+      "citationEvidenceAccuracy": {
+        "methodology": "deterministic",
+        "value": null
+      },
+      "unsupportedRefusalRate": {
+        "methodology": "deterministic_heuristic",
+        "value": null
+      },
+      "expectedCriteriaCoverage": {
+        "methodology": "heuristic",
+        "value": null
+      },
+      "crossFileReasoningSuccess": {
+        "methodology": "heuristic",
+        "value": null
+      },
+      "manualReviewRequiredCount": 0
+    },
+    "operational": {
+      "methodology": "deterministic",
+      "successfulRequestRate": 1,
+      "avgLatencyMs": 698.725,
+      "totalRetries": 0,
+      "totalTokens": null,
+      "tokenUsageNote": "Unavailable (retrieval-only mode or provider did not return token usage)"
+    }
+  },
+  "baselineComparison": {
+    "baselineTimestamp": "2026-12-29T05:08:54.977Z",
+    "deltas": {
+      "hitRateAtK": -0.0571,
+      "recallAtK": -0.0703,
+      "mrr": 0.0226,
+      "citationFileAccuracy": null,
+      "expectedCriteriaCoverage": null,
+      "unsupportedRefusalRate": null
+    }
+  },
+  "cases": [
+    {
+      "id": "BODHI-01",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "category": "architecture",
+      "question": "How does backend/src/app.js configure Express middleware, rate limiting, and API routes?",
+      "status": "passed",
+      "latencyMs": 973,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "backend/src/app.js"
+      ],
+      "retrievedSourceFiles": [
+        "backend/src/utils/ApiError.js",
+        "backend/src/app.js",
+        "backend/src/app.js",
+        "backend/src/modules/analysis/analysis.routes.js",
+        "frontend/src/App.jsx",
+        "backend/src/middleware/errorHandler.js",
+        "backend/routes/repositoryRoutes.js",
+        "backend/src/services/ai/groqProvider.js"
+      ],
+      "retrievedChunkCount": 8,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 0.5,
+        "matchedExpectedFiles": [
+          "backend/src/app.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "isPollingRequest",
+          "/api/v1/health"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "BODHI-02",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "category": "file_function",
+      "question": "What functions does backend/services/githubService.js export and how does it handle GitHub rate limits?",
+      "status": "passed",
+      "latencyMs": 957,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "backend/services/githubService.js"
+      ],
+      "retrievedSourceFiles": [
+        "backend/services/githubService.js",
+        "backend/src/utils/githubUrl.js",
+        "backend/services/githubService.js",
+        "backend/src/intelligence/extractors/jsExtractor.js",
+        "frontend/src/pages/AIMentorPage.jsx",
+        "backend/services/githubService.js",
+        "backend/src/middleware/errorHandler.js",
+        "backend/src/intelligence/extractors/jsExtractor.js",
+        "backend/services/technologyAnalyzer.js",
+        "backend/src/intelligence/extractors/jsExtractor.js",
+        "backend/services/fileAnalyzer.js",
+        "backend/src/utils/asyncHandler.js",
+        "backend/services/repositoryAnalyzer.js",
+        "backend/src/jobs/jobQueue.js"
+      ],
+      "retrievedChunkCount": 14,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "backend/services/githubService.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 0.5,
+        "matched": [
+          "fetchRepositoryDetails"
+        ],
+        "missed": [
+          "fetchRepositoryFileContent"
+        ]
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "BODHI-03",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "category": "cross_file",
+      "question": "How does backend/src/modules/analysis/analysis.service.js interact with backend/src/jobs/jobQueue.js and backend/services/githubService.js?",
+      "status": "passed",
+      "latencyMs": 885,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "backend/src/modules/analysis/analysis.service.js",
+        "backend/src/jobs/jobQueue.js",
+        "backend/services/githubService.js"
+      ],
+      "retrievedSourceFiles": [
+        "backend/src/modules/analysis/analysis.service.js",
+        "backend/src/modules/analysis/analysis.service.js",
+        "backend/src/jobs/jobQueue.js",
+        "backend/src/modules/analysis/analysis.service.js",
+        "backend/src/jobs/jobQueue.js",
+        "frontend/src/pages/AnalysisPage.jsx",
+        "backend/src/jobs/jobQueue.js",
+        "backend/services/fileAnalyzer.js",
+        "backend/services/repositoryAnalyzer.js"
+      ],
+      "retrievedChunkCount": 9,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 0.6667,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "backend/src/modules/analysis/analysis.service.js",
+          "backend/src/jobs/jobQueue.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "enqueueAnalysis",
+          "runAnalysisJob"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "BODHI-04",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "category": "retrieval_relevance",
+      "question": "How does InProcessJobQueue in backend/src/jobs/jobQueue.js enforce concurrency and cancellation?",
+      "status": "passed",
+      "latencyMs": 868,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "backend/src/jobs/jobQueue.js"
+      ],
+      "retrievedSourceFiles": [
+        "backend/src/jobs/jobQueue.js",
+        "backend/src/jobs/jobQueue.js",
+        "backend/src/jobs/jobQueue.js",
+        "backend/src/intelligence/analyzers/fileClassifier.js",
+        "backend/src/intelligence/extractors/jsExtractor.js",
+        "backend/src/modules/analysis/analysis.service.js",
+        "backend/src/intelligence/extractors/jsExtractor.js",
+        "backend/src/app.js",
+        "backend/src/intelligence/extractors/jsExtractor.js",
+        "backend/src/intelligence/graph/architectureBuilder.js",
+        "backend/src/services/ai/groqProvider.js"
+      ],
+      "retrievedChunkCount": 11,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "backend/src/jobs/jobQueue.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "InProcessJobQueue"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "BODHI-05",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "category": "citation_verification",
+      "question": "How does buildMentorContext in backend/src/modules/mentor/mentorContext.service.js select and score repository context?",
+      "status": "passed",
+      "latencyMs": 899,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "backend/src/modules/mentor/mentorContext.service.js"
+      ],
+      "retrievedSourceFiles": [
+        "backend/src/modules/mentor/mentorContext.service.js",
+        "backend/src/modules/mentor/mentorContext.service.js",
+        "backend/src/modules/mentor/mentorContext.service.js",
+        "backend/src/modules/mentor/mentorContext.service.js",
+        "backend/src/modules/mentor/mentorContext.service.js",
+        "backend/src/modules/mentor/mentorContext.service.js"
+      ],
+      "retrievedChunkCount": 6,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "backend/src/modules/mentor/mentorContext.service.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "buildMentorContext",
+          "scoreFile"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "BODHI-06",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "category": "unsupported",
+      "question": "Which file implements a GraphQL subscription resolver in Bodhi?",
+      "status": "passed",
+      "latencyMs": 603,
+      "retries": 0,
+      "expectedSourceFiles": [],
+      "retrievedSourceFiles": [
+        "frontend/src/pages/AIMentorPage.jsx",
+        "frontend/src/pages/AIMentorPage.jsx",
+        "frontend/src/pages/AIMentorPage.jsx",
+        "frontend/src/pages/AIMentorPage.jsx",
+        "frontend/src/pages/AIMentorPage.jsx",
+        "package.json"
+      ],
+      "retrievedChunkCount": 6,
+      "retrievalMetrics": {
+        "applicable": false,
+        "hitAtK": null,
+        "recallAtK": null,
+        "mrr": null,
+        "matchedExpectedFiles": []
+      },
+      "evidenceMatch": {
+        "applicable": false,
+        "score": null,
+        "matched": [],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "BODHI-07",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "category": "architecture",
+      "question": "Where does the backend server start up and what happens before app.listen is called?",
+      "status": "passed",
+      "latencyMs": 850,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "backend/server.js"
+      ],
+      "retrievedSourceFiles": [
+        "backend/package.json",
+        "backend/server.js",
+        "backend/src/config/db.js",
+        "frontend/src/App.jsx",
+        "frontend/src/pages/AnalysisPage.jsx",
+        "frontend/src/pages/AIMentorPage.jsx",
+        "backend/src/config/db.js",
+        "backend/services/githubService.js"
+      ],
+      "retrievedChunkCount": 8,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 0.5,
+        "matchedExpectedFiles": [
+          "backend/server.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "startServer",
+          "connectDatabase"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "BODHI-08",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "category": "architecture",
+      "question": "What routes and page components are registered in frontend/src/App.jsx?",
+      "status": "passed",
+      "latencyMs": 876,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "frontend/src/App.jsx"
+      ],
+      "retrievedSourceFiles": [
+        "frontend/src/App.jsx",
+        "frontend/src/pages/AIMentorPage.jsx",
+        "frontend/src/pages/AIMentorPage.jsx",
+        "frontend/src/pages/AIMentorPage.jsx",
+        "frontend/src/pages/AIMentorPage.jsx"
+      ],
+      "retrievedChunkCount": 5,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "frontend/src/App.jsx"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "App",
+          "/repositories/:repositoryId"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "BODHI-09",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "category": "architecture",
+      "question": "How are modular v1 repository routes composed under backend/src/modules/repositories/repository.routes.js?",
+      "status": "failed",
+      "latencyMs": 792,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "backend/src/modules/repositories/repository.routes.js"
+      ],
+      "retrievedSourceFiles": [
+        "backend/src/modules/repositories/repository.service.js",
+        "backend/src/modules/repositories/repository.service.js",
+        "backend/src/modules/repositories/repository.service.js",
+        "backend/src/modules/repositories/repository.service.js",
+        "backend/src/modules/repositories/repository.service.js",
+        "backend/services/githubService.js"
+      ],
+      "retrievedChunkCount": 6,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 0,
+        "recallAtK": 0,
+        "mrr": 0,
+        "matchedExpectedFiles": []
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 0,
+        "matched": [],
+        "missed": [
+          "requireDatabase",
+          "analysisRoutes"
+        ]
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": [
+        "No expected source file retrieved in top-K",
+        "No expected symbol/snippet matched in retrieved chunks"
+      ]
+    },
+    {
+      "id": "BODHI-10",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "category": "architecture",
+      "question": "What legacy repository endpoint is preserved in backend/routes/repositoryRoutes.js?",
+      "status": "passed",
+      "latencyMs": 703,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "backend/routes/repositoryRoutes.js"
+      ],
+      "retrievedSourceFiles": [
+        "backend/controllers/repositoryController.js",
+        "backend/services/githubService.js",
+        "backend/services/githubService.js",
+        "backend/services/githubService.js",
+        "backend/src/modules/repositories/repository.service.js",
+        "backend/src/modules/repositories/repository.service.js",
+        "backend/routes/repositoryRoutes.js",
+        "backend/services/repositoryAnalyzer.js",
+        "backend/src/utils/githubUrl.js"
+      ],
+      "retrievedChunkCount": 9,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 0.25,
+        "matchedExpectedFiles": [
+          "backend/routes/repositoryRoutes.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "/analyze",
+          "analyzeRepository"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "BODHI-11",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "category": "architecture",
+      "question": "What MongoDB schema fields are defined for a Repository document in backend/src/models/Repository.js?",
+      "status": "failed",
+      "latencyMs": 755,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "backend/src/models/Repository.js"
+      ],
+      "retrievedSourceFiles": [
+        "backend/src/modules/architecture/architecture.service.js",
+        "backend/controllers/repositoryController.js",
+        "backend/src/modules/repositories/repository.service.js",
+        "backend/src/modules/repositories/repository.service.js",
+        "backend/services/githubService.js",
+        "backend/services/githubService.js"
+      ],
+      "retrievedChunkCount": 6,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 0,
+        "recallAtK": 0,
+        "mrr": 0,
+        "matchedExpectedFiles": []
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 0.5,
+        "matched": [
+          "indexingStatus"
+        ],
+        "missed": [
+          "githubRepoId"
+        ]
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": [
+        "No expected source file retrieved in top-K"
+      ]
+    },
+    {
+      "id": "BODHI-12",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "category": "architecture",
+      "question": "How is deployment configured in render.yaml for the Bodhi backend?",
+      "status": "passed",
+      "latencyMs": 734,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "render.yaml"
+      ],
+      "retrievedSourceFiles": [
+        "frontend/src/pages/AIMentorPage.jsx",
+        "render.yaml",
+        "backend/src/config/db.js",
+        "backend/src/middleware/requireDatabase.js",
+        "backend/routes/repositoryRoutes.js",
+        "frontend/src/pages/ExplorerPage.jsx",
+        "backend/package.json",
+        "backend/controllers/repositoryController.js",
+        "backend/src/middleware/errorHandler.js",
+        "backend/src/config/db.js"
+      ],
+      "retrievedChunkCount": 10,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 0.5,
+        "matchedExpectedFiles": [
+          "render.yaml"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "services"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "BODHI-13",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "category": "file_function",
+      "question": "How does parseGitHubRepoUrl in backend/src/utils/githubUrl.js validate and normalize GitHub URLs?",
+      "status": "passed",
+      "latencyMs": 781,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "backend/src/utils/githubUrl.js"
+      ],
+      "retrievedSourceFiles": [
+        "backend/src/utils/githubUrl.js",
+        "backend/src/middleware/validateRequest.js",
+        "backend/services/githubService.js",
+        "backend/src/utils/githubUrl.js",
+        "backend/src/middleware/errorHandler.js",
+        "backend/src/modules/repositories/repository.service.js",
+        "backend/src/modules/repositories/repository.service.js",
+        "backend/src/utils/asyncHandler.js"
+      ],
+      "retrievedChunkCount": 8,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "backend/src/utils/githubUrl.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "parseGitHubRepoUrl"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "BODHI-14",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "category": "file_function",
+      "question": "How does backend/src/utils/logger.js sanitize secrets from log messages?",
+      "status": "passed",
+      "latencyMs": 715,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "backend/src/utils/logger.js"
+      ],
+      "retrievedSourceFiles": [
+        "backend/src/utils/logger.js",
+        "backend/services/technologyAnalyzer.js",
+        "backend/src/middleware/errorHandler.js",
+        "backend/src/utils/logger.js",
+        "backend/src/jobs/jobQueue.js",
+        "backend/src/utils/githubUrl.js",
+        "backend/src/utils/ApiError.js",
+        "backend/src/middleware/errorHandler.js",
+        "backend/src/modules/mentor/mentor.service.js",
+        "backend/src/jobs/jobQueue.js",
+        "backend/src/utils/asyncHandler.js",
+        "backend/src/intelligence/extractors/jsExtractor.js"
+      ],
+      "retrievedChunkCount": 12,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "backend/src/utils/logger.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "sanitizeMessage",
+          "formatMeta"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "BODHI-15",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "category": "file_function",
+      "question": "What does backend/src/config/db.js do to connect, disconnect, and report MongoDB readiness?",
+      "status": "passed",
+      "latencyMs": 856,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "backend/src/config/db.js"
+      ],
+      "retrievedSourceFiles": [
+        "backend/src/config/db.js",
+        "backend/src/config/db.js",
+        "backend/src/config/db.js",
+        "backend/src/config/db.js",
+        "backend/src/config/db.js",
+        "backend/server.js",
+        "frontend/README.md",
+        "backend/src/app.js",
+        "backend/src/intelligence/analyzers/fileClassifier.js",
+        "backend/src/jobs/jobQueue.js",
+        "frontend/vite.config.js"
+      ],
+      "retrievedChunkCount": 11,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "backend/src/config/db.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "connectDatabase",
+          "getDatabaseStatus",
+          "isDatabaseReady"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "BODHI-16",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "category": "file_function",
+      "question": "How does errorHandler and normalizeError in backend/src/middleware/errorHandler.js convert errors into JSON responses?",
+      "status": "passed",
+      "latencyMs": 729,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "backend/src/middleware/errorHandler.js"
+      ],
+      "retrievedSourceFiles": [
+        "backend/src/middleware/errorHandler.js",
+        "backend/src/middleware/errorHandler.js",
+        "backend/src/middleware/errorHandler.js",
+        "backend/src/middleware/validateRequest.js",
+        "backend/src/middleware/requireDatabase.js",
+        "backend/src/app.js",
+        "backend/src/app.js",
+        "backend/services/fileAnalyzer.js"
+      ],
+      "retrievedChunkCount": 8,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "backend/src/middleware/errorHandler.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "normalizeError",
+          "errorHandler",
+          "notFoundHandler"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "BODHI-17",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "category": "file_function",
+      "question": "What does requireDatabase in backend/src/middleware/requireDatabase.js return when MongoDB is unavailable?",
+      "status": "passed",
+      "latencyMs": 711,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "backend/src/middleware/requireDatabase.js"
+      ],
+      "retrievedSourceFiles": [
+        "backend/src/middleware/requireDatabase.js",
+        "backend/src/config/db.js",
+        "backend/src/config/db.js",
+        "backend/src/middleware/errorHandler.js",
+        "backend/server.js",
+        "backend/src/intelligence/extractors/jsExtractor.js",
+        "backend/src/modules/repositories/repository.routes.js",
+        "backend/src/modules/repositories/repository.service.js",
+        "backend/src/middleware/errorHandler.js"
+      ],
+      "retrievedChunkCount": 9,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "backend/src/middleware/requireDatabase.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "requireDatabase",
+          "DATABASE_UNAVAILABLE"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "BODHI-18",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "category": "file_function",
+      "question": "How does backend/src/intelligence/analyzers/fileClassifier.js categorize repository files?",
+      "status": "failed",
+      "latencyMs": 738,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "backend/src/intelligence/analyzers/fileClassifier.js"
+      ],
+      "retrievedSourceFiles": [
+        "backend/src/modules/repositories/repository.service.js",
+        "backend/src/modules/repositories/repository.service.js",
+        "backend/src/modules/repositories/repository.service.js",
+        "backend/src/modules/repositories/repository.service.js",
+        "backend/src/modules/repositories/repository.service.js",
+        "backend/services/githubService.js",
+        "backend/src/intelligence/extractors/jsExtractor.js"
+      ],
+      "retrievedChunkCount": 7,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 0,
+        "recallAtK": 0,
+        "mrr": 0,
+        "matchedExpectedFiles": []
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 0,
+        "matched": [],
+        "missed": [
+          "classifyFile"
+        ]
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": [
+        "No expected source file retrieved in top-K",
+        "No expected symbol/snippet matched in retrieved chunks"
+      ]
+    },
+    {
+      "id": "BODHI-19",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "category": "file_function",
+      "question": "How does backend/src/intelligence/parsers/treeSitterParser.js initialize grammars and parse source files?",
+      "status": "passed",
+      "latencyMs": 859,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "backend/src/intelligence/parsers/treeSitterParser.js"
+      ],
+      "retrievedSourceFiles": [
+        "backend/src/intelligence/parsers/treeSitterParser.js",
+        "backend/src/intelligence/parsers/treeSitterParser.js",
+        "backend/src/modules/analysis/analysis.service.js",
+        "backend/src/intelligence/parsers/treeSitterParser.js",
+        "backend/src/intelligence/analyzers/fileClassifier.js",
+        "backend/src/intelligence/analyzers/fileClassifier.js",
+        "backend/src/utils/githubUrl.js",
+        "backend/src/intelligence/extractors/jsExtractor.js"
+      ],
+      "retrievedChunkCount": 8,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "backend/src/intelligence/parsers/treeSitterParser.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "ensureInitialized",
+          "withParsedTree"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "BODHI-20",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "category": "cross_file",
+      "question": "How does backend/server.js wire together backend/src/app.js and backend/src/config/db.js on boot?",
+      "status": "passed",
+      "latencyMs": 792,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "backend/server.js",
+        "backend/src/app.js",
+        "backend/src/config/db.js"
+      ],
+      "retrievedSourceFiles": [
+        "backend/server.js",
+        "frontend/src/App.jsx",
+        "backend/src/config/db.js",
+        "backend/src/config/db.js",
+        "backend/src/intelligence/analyzers/fileClassifier.js",
+        "backend/src/config/db.js",
+        "backend/src/intelligence/graph/architectureBuilder.js",
+        "backend/src/app.js",
+        "backend/src/intelligence/extractors/jsExtractor.js"
+      ],
+      "retrievedChunkCount": 9,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "backend/server.js",
+          "backend/src/config/db.js",
+          "backend/src/app.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "startServer",
+          "connectDatabase"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "BODHI-21",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "category": "cross_file",
+      "question": "How does backend/src/modules/mentor/mentor.service.js collaborate with mentorContext.service.js and groqProvider.js to answer a question?",
+      "status": "passed",
+      "latencyMs": 713,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "backend/src/modules/mentor/mentor.service.js",
+        "backend/src/modules/mentor/mentorContext.service.js",
+        "backend/src/services/ai/groqProvider.js"
+      ],
+      "retrievedSourceFiles": [
+        "backend/src/modules/mentor/mentor.service.js",
+        "backend/src/modules/mentor/mentorContext.service.js",
+        "backend/src/modules/mentor/mentorContext.service.js",
+        "backend/src/modules/mentor/mentor.service.js",
+        "backend/src/modules/mentor/mentor.service.js",
+        "backend/src/services/ai/groqProvider.js"
+      ],
+      "retrievedChunkCount": 6,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "backend/src/modules/mentor/mentor.service.js",
+          "backend/src/modules/mentor/mentorContext.service.js",
+          "backend/src/services/ai/groqProvider.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "sendMentorMessage",
+          "buildMentorContext",
+          "createChatCompletion"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "BODHI-22",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "category": "cross_file",
+      "question": "How does backend/src/modules/repositories/repository.service.js use githubUrl.js, githubService.js, and treeBuilder.js?",
+      "status": "passed",
+      "latencyMs": 691,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "backend/src/modules/repositories/repository.service.js",
+        "backend/src/utils/githubUrl.js",
+        "backend/services/githubService.js",
+        "backend/services/treeBuilder.js"
+      ],
+      "retrievedSourceFiles": [
+        "backend/src/modules/repositories/repository.service.js",
+        "backend/src/modules/repositories/repository.service.js",
+        "backend/src/modules/repositories/repository.service.js",
+        "backend/src/modules/repositories/repository.service.js",
+        "backend/src/modules/repositories/repository.service.js",
+        "backend/services/githubService.js",
+        "backend/services/repositoryAnalyzer.js"
+      ],
+      "retrievedChunkCount": 7,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 0.5,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "backend/src/modules/repositories/repository.service.js",
+          "backend/services/githubService.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "createOrGetRepository",
+          "getRepositoryTree",
+          "buildFileTree"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "BODHI-23",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "category": "cross_file",
+      "question": "How does backend/controllers/repositoryController.js reuse legacy analyzer services to handle synchronous analysis?",
+      "status": "passed",
+      "latencyMs": 723,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "backend/controllers/repositoryController.js",
+        "backend/services/repositoryAnalyzer.js",
+        "backend/services/fileAnalyzer.js",
+        "backend/services/technologyAnalyzer.js"
+      ],
+      "retrievedSourceFiles": [
+        "backend/controllers/repositoryController.js",
+        "backend/src/modules/analysis/analysis.service.js",
+        "frontend/src/pages/AnalysisPage.jsx",
+        "backend/services/githubService.js",
+        "frontend/src/pages/DashboardPage.jsx"
+      ],
+      "retrievedChunkCount": 5,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 0.25,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "backend/controllers/repositoryController.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "analyzeRepository",
+          "analyzeRepositoryStructure"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "BODHI-24",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "category": "cross_file",
+      "question": "How does backend/src/modules/architecture/architecture.service.js use architectureBuilder.js to build repository architecture responses?",
+      "status": "passed",
+      "latencyMs": 880,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "backend/src/modules/architecture/architecture.service.js",
+        "backend/src/intelligence/graph/architectureBuilder.js"
+      ],
+      "retrievedSourceFiles": [
+        "backend/src/modules/architecture/architecture.service.js",
+        "backend/src/modules/architecture/architecture.service.js",
+        "backend/src/intelligence/graph/architectureBuilder.js",
+        "backend/src/modules/repositories/repository.service.js",
+        "backend/src/intelligence/extractors/jsExtractor.js"
+      ],
+      "retrievedChunkCount": 5,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "backend/src/modules/architecture/architecture.service.js",
+          "backend/src/intelligence/graph/architectureBuilder.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "getRepositoryArchitecture",
+          "buildArchitectureSummary"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "BODHI-25",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "category": "cross_file",
+      "question": "How do frontend/src/api/repositoryApi.js and frontend/src/api/axios.js communicate with backend repository endpoints?",
+      "status": "failed",
+      "latencyMs": 737,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "frontend/src/api/repositoryApi.js",
+        "frontend/src/api/axios.js"
+      ],
+      "retrievedSourceFiles": [
+        "backend/src/modules/repositories/repository.service.js",
+        "backend/src/modules/repositories/repository.service.js",
+        "backend/src/modules/repositories/repository.service.js",
+        "backend/src/modules/repositories/repository.service.js",
+        "backend/src/modules/repositories/repository.service.js",
+        "backend/services/githubService.js",
+        "backend/src/config/db.js"
+      ],
+      "retrievedChunkCount": 7,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 0,
+        "recallAtK": 0,
+        "mrr": 0,
+        "matchedExpectedFiles": []
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 0,
+        "matched": [],
+        "missed": [
+          "/api/v1/repositories"
+        ]
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": [
+        "No expected source file retrieved in top-K",
+        "No expected symbol/snippet matched in retrieved chunks"
+      ]
+    },
+    {
+      "id": "BODHI-26",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "category": "cross_file",
+      "question": "How does backend/src/modules/analysis/analysis.service.js combine treeSitterParser.js, jsExtractor.js, and architectureBuilder.js during indexing?",
+      "status": "failed",
+      "latencyMs": 736,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "backend/src/modules/analysis/analysis.service.js",
+        "backend/src/intelligence/parsers/treeSitterParser.js",
+        "backend/src/intelligence/extractors/jsExtractor.js",
+        "backend/src/intelligence/graph/architectureBuilder.js"
+      ],
+      "retrievedSourceFiles": [
+        "backend/src/modules/analysis/analysis.service.js",
+        "backend/src/modules/analysis/analysis.service.js",
+        "backend/src/modules/analysis/analysis.service.js",
+        "backend/src/modules/analysis/analysis.service.js",
+        "backend/src/modules/analysis/analysis.service.js",
+        "backend/src/intelligence/extractors/jsExtractor.js"
+      ],
+      "retrievedChunkCount": 6,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 0.5,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "backend/src/modules/analysis/analysis.service.js",
+          "backend/src/intelligence/extractors/jsExtractor.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 0,
+        "matched": [],
+        "missed": [
+          "withParsedTree",
+          "extractFromTree"
+        ]
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": [
+        "No expected symbol/snippet matched in retrieved chunks"
+      ]
+    },
+    {
+      "id": "BODHI-27",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "category": "retrieval_relevance",
+      "question": "How are CommonJS exports and named exports extracted from AST trees in jsExtractor.js?",
+      "status": "passed",
+      "latencyMs": 685,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "backend/src/intelligence/extractors/jsExtractor.js"
+      ],
+      "retrievedSourceFiles": [
+        "backend/src/intelligence/extractors/jsExtractor.js",
+        "backend/src/intelligence/extractors/jsExtractor.js",
+        "backend/src/intelligence/extractors/jsExtractor.js",
+        "backend/src/intelligence/extractors/jsExtractor.js",
+        "backend/src/intelligence/extractors/jsExtractor.js",
+        "backend/src/intelligence/extractors/jsExtractor.js",
+        "backend/src/jobs/jobQueue.js",
+        "backend/src/intelligence/parsers/treeSitterParser.js",
+        "backend/src/utils/ApiError.js",
+        "backend/src/config/db.js",
+        "backend/src/intelligence/parsers/treeSitterParser.js"
+      ],
+      "retrievedChunkCount": 11,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "backend/src/intelligence/extractors/jsExtractor.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "collectCommonJsExports",
+          "extractNamedExports"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "BODHI-28",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "category": "retrieval_relevance",
+      "question": "How does buildFileTree convert flat GitHub tree entries into a nested directory hierarchy?",
+      "status": "passed",
+      "latencyMs": 757,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "backend/services/treeBuilder.js"
+      ],
+      "retrievedSourceFiles": [
+        "backend/services/treeBuilder.js",
+        "backend/services/githubService.js",
+        "backend/services/githubService.js",
+        "backend/src/modules/repositories/repository.service.js",
+        "backend/src/utils/githubUrl.js",
+        "backend/src/intelligence/parsers/treeSitterParser.js",
+        "backend/src/intelligence/extractors/jsExtractor.js",
+        "backend/src/intelligence/extractors/jsExtractor.js"
+      ],
+      "retrievedChunkCount": 8,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "backend/services/treeBuilder.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "buildFileTree"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "BODHI-29",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "category": "retrieval_relevance",
+      "question": "How does ThemeContext persist and toggle light and dark mode in the frontend?",
+      "status": "passed",
+      "latencyMs": 734,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "frontend/src/context/ThemeContext.jsx"
+      ],
+      "retrievedSourceFiles": [
+        "frontend/src/components/ThemeToggle.jsx",
+        "frontend/src/pages/ExplorerPage.jsx",
+        "frontend/src/context/ThemeContext.jsx",
+        "frontend/src/context/ThemeContext.jsx",
+        "frontend/src/pages/LandingPage.jsx",
+        "frontend/src/main.jsx",
+        "frontend/package.json"
+      ],
+      "retrievedChunkCount": 7,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 0.3333,
+        "matchedExpectedFiles": [
+          "frontend/src/context/ThemeContext.jsx"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "ThemeProvider",
+          "useTheme"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "BODHI-30",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "category": "retrieval_relevance",
+      "question": "How does validateRequest middleware validate request params, query, and body?",
+      "status": "passed",
+      "latencyMs": 816,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "backend/src/middleware/validateRequest.js"
+      ],
+      "retrievedSourceFiles": [
+        "backend/src/middleware/validateRequest.js",
+        "backend/src/modules/analysis/analysis.routes.js",
+        "backend/src/modules/architecture/architecture.routes.js",
+        "backend/src/app.js",
+        "backend/src/modules/mentor/mentor.routes.js",
+        "backend/src/utils/githubUrl.js",
+        "backend/services/fileAnalyzer.js"
+      ],
+      "retrievedChunkCount": 7,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "backend/src/middleware/validateRequest.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "validateRequest"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "BODHI-31",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "category": "retrieval_relevance",
+      "question": "How does ArchitecturePage convert relationship records into React Flow nodes and edges?",
+      "status": "failed",
+      "latencyMs": 761,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "frontend/src/pages/ArchitecturePage.jsx"
+      ],
+      "retrievedSourceFiles": [
+        "frontend/src/pages/ArchitecturePage.jsx",
+        "frontend/src/pages/ArchitecturePage.jsx",
+        "frontend/src/pages/ArchitecturePage.jsx",
+        "frontend/README.md",
+        "frontend/README.md",
+        "frontend/README.md",
+        "backend/routes/repositoryRoutes.js"
+      ],
+      "retrievedChunkCount": 7,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "frontend/src/pages/ArchitecturePage.jsx"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 0,
+        "matched": [],
+        "missed": [
+          "createGraph",
+          "addNode"
+        ]
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": [
+        "No expected symbol/snippet matched in retrieved chunks"
+      ]
+    },
+    {
+      "id": "BODHI-32",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "category": "retrieval_relevance",
+      "question": "How does selectFilesToParse decide which repository files are parsed during analysis?",
+      "status": "passed",
+      "latencyMs": 796,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "backend/src/modules/analysis/analysis.service.js"
+      ],
+      "retrievedSourceFiles": [
+        "backend/src/modules/analysis/analysis.service.js",
+        "backend/src/modules/analysis/analysis.service.js",
+        "backend/src/modules/analysis/analysis.service.js",
+        "backend/src/modules/analysis/analysis.service.js",
+        "backend/src/modules/repositories/repository.service.js"
+      ],
+      "retrievedChunkCount": 5,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "backend/src/modules/analysis/analysis.service.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "selectFilesToParse"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "BODHI-33",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "category": "citation_verification",
+      "question": "What does resolveImportSpecifier in backend/src/intelligence/graph/architectureBuilder.js return for internal versus external imports?",
+      "status": "passed",
+      "latencyMs": 709,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "backend/src/intelligence/graph/architectureBuilder.js"
+      ],
+      "retrievedSourceFiles": [
+        "backend/src/intelligence/graph/architectureBuilder.js",
+        "backend/src/intelligence/graph/architectureBuilder.js",
+        "backend/src/intelligence/graph/architectureBuilder.js",
+        "frontend/src/pages/ArchitecturePage.jsx",
+        "frontend/src/pages/ArchitecturePage.jsx",
+        "frontend/src/pages/ArchitecturePage.jsx",
+        "backend/src/modules/architecture/architecture.service.js",
+        "backend/src/intelligence/extractors/jsExtractor.js",
+        "backend/src/intelligence/extractors/jsExtractor.js",
+        "backend/src/intelligence/extractors/jsExtractor.js",
+        "backend/src/jobs/jobQueue.js"
+      ],
+      "retrievedChunkCount": 11,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "backend/src/intelligence/graph/architectureBuilder.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "resolveImportSpecifier"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "BODHI-34",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "category": "citation_verification",
+      "question": "What fields does MentorConversation define in backend/src/models/MentorConversation.js?",
+      "status": "passed",
+      "latencyMs": 712,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "backend/src/models/MentorConversation.js"
+      ],
+      "retrievedSourceFiles": [
+        "backend/src/modules/mentor/mentor.service.js",
+        "backend/src/modules/mentor/mentor.service.js",
+        "backend/src/modules/mentor/mentor.service.js",
+        "backend/src/modules/mentor/mentor.service.js",
+        "backend/src/models/MentorConversation.js",
+        "backend/src/modules/mentor/mentor.service.js"
+      ],
+      "retrievedChunkCount": 6,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 0.5,
+        "matchedExpectedFiles": [
+          "backend/src/models/MentorConversation.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "repositoryId",
+          "messages"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "BODHI-35",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "category": "citation_verification",
+      "question": "What does createChatCompletion in backend/src/services/ai/groqProvider.js send to the Groq API?",
+      "status": "passed",
+      "latencyMs": 775,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "backend/src/services/ai/groqProvider.js"
+      ],
+      "retrievedSourceFiles": [
+        "backend/src/services/ai/groqProvider.js",
+        "backend/src/utils/ApiError.js",
+        "backend/src/modules/mentor/mentor.service.js",
+        "backend/src/modules/mentor/mentor.service.js",
+        "backend/src/services/ai/groqProvider.js",
+        "backend/src/services/ai/groqProvider.js",
+        "backend/services/fileAnalyzer.js",
+        "backend/services/repositoryAnalyzer.js",
+        "backend/services/technologyAnalyzer.js"
+      ],
+      "retrievedChunkCount": 9,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "backend/src/services/ai/groqProvider.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "createChatCompletion"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "BODHI-36",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "category": "citation_verification",
+      "question": "What does analyzeTechnologyStack in backend/services/technologyAnalyzer.js extract from package.json?",
+      "status": "passed",
+      "latencyMs": 775,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "backend/services/technologyAnalyzer.js"
+      ],
+      "retrievedSourceFiles": [
+        "backend/services/technologyAnalyzer.js",
+        "backend/src/intelligence/extractors/jsExtractor.js",
+        "backend/src/intelligence/extractors/jsExtractor.js",
+        "backend/src/intelligence/extractors/jsExtractor.js",
+        "backend/src/intelligence/extractors/jsExtractor.js",
+        "backend/services/technologyAnalyzer.js",
+        "backend/package.json",
+        "backend/services/fileAnalyzer.js"
+      ],
+      "retrievedChunkCount": 8,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "backend/services/technologyAnalyzer.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "analyzeTechnologyStack"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "BODHI-37",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "category": "unsupported",
+      "question": "Explain how Bodhi's Stripe billing webhook handler verifies payment signatures.",
+      "status": "passed",
+      "latencyMs": 674,
+      "retries": 0,
+      "expectedSourceFiles": [],
+      "retrievedSourceFiles": [
+        "backend/src/utils/asyncHandler.js",
+        "backend/src/middleware/errorHandler.js",
+        "backend/src/middleware/errorHandler.js",
+        "backend/server.js",
+        "frontend/src/pages/AIMentorPage.jsx",
+        "backend/src/app.js",
+        "frontend/src/pages/NotFoundPage.jsx",
+        "package.json",
+        "backend/services/technologyAnalyzer.js"
+      ],
+      "retrievedChunkCount": 9,
+      "retrievalMetrics": {
+        "applicable": false,
+        "hitAtK": null,
+        "recallAtK": null,
+        "mrr": null,
+        "matchedExpectedFiles": []
+      },
+      "evidenceMatch": {
+        "applicable": false,
+        "score": null,
+        "matched": [],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "BODHI-38",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "category": "unsupported",
+      "question": "Which file implements the Kubernetes Helm chart autoscaling policy for Bodhi workers?",
+      "status": "passed",
+      "latencyMs": 626,
+      "retries": 0,
+      "expectedSourceFiles": [],
+      "retrievedSourceFiles": [
+        "package.json",
+        "frontend/package.json",
+        "backend/services/githubService.js",
+        "backend/server.js",
+        "backend/verifyDatabase.js",
+        "frontend/src/pages/AIMentorPage.jsx",
+        "frontend/src/pages/AIMentorPage.jsx"
+      ],
+      "retrievedChunkCount": 7,
+      "retrievalMetrics": {
+        "applicable": false,
+        "hitAtK": null,
+        "recallAtK": null,
+        "mrr": null,
+        "matchedExpectedFiles": []
+      },
+      "evidenceMatch": {
+        "applicable": false,
+        "score": null,
+        "matched": [],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "BODHI-39",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "category": "unsupported",
+      "question": "What does the SAML SSO identity provider controller do in backend/src/modules/auth?",
+      "status": "passed",
+      "latencyMs": 764,
+      "retries": 0,
+      "expectedSourceFiles": [],
+      "retrievedSourceFiles": [
+        "backend/src/modules/analysis/analysis.routes.js",
+        "frontend/src/context/ThemeContext.jsx",
+        "backend/src/modules/architecture/architecture.controller.js",
+        "backend/src/modules/architecture/architecture.routes.js",
+        "backend/src/modules/analysis/analysis.service.js",
+        "backend/src/modules/mentor/mentor.routes.js"
+      ],
+      "retrievedChunkCount": 6,
+      "retrievalMetrics": {
+        "applicable": false,
+        "hitAtK": null,
+        "recallAtK": null,
+        "mrr": null,
+        "matchedExpectedFiles": []
+      },
+      "evidenceMatch": {
+        "applicable": false,
+        "score": null,
+        "matched": [],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "BODHI-40",
+      "repository": "NeuralSweta/Bodhi",
+      "repositoryId": "6b0c1a4e187d2b05cffdbc77",
+      "activeIndexVersion": 2,
+      "category": "unsupported",
+      "question": "How does Bodhi's Kafka consumer process distributed repository indexing events?",
+      "status": "passed",
+      "latencyMs": 730,
+      "retries": 0,
+      "expectedSourceFiles": [],
+      "retrievedSourceFiles": [
+        "backend/src/jobs/jobQueue.js",
+        "backend/src/modules/repositories/repository.service.js",
+        "backend/src/modules/repositories/repository.service.js",
+        "backend/services/githubService.js",
+        "backend/src/modules/repositories/repository.service.js",
+        "backend/services/githubService.js"
+      ],
+      "retrievedChunkCount": 6,
+      "retrievalMetrics": {
+        "applicable": false,
+        "hitAtK": null,
+        "recallAtK": null,
+        "mrr": null,
+        "matchedExpectedFiles": []
+      },
+      "evidenceMatch": {
+        "applicable": false,
+        "score": null,
+        "matched": [],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "PASSPORT-01",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "category": "architecture",
+      "question": "What does lib/index.js export as the public Passport API?",
+      "status": "passed",
+      "latencyMs": 763,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "lib/index.js"
+      ],
+      "retrievedSourceFiles": [
+        "README.md",
+        "lib/index.js",
+        "README.md",
+        "lib/authenticator.js",
+        "README.md",
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "lib/framework/connect.js"
+      ],
+      "retrievedChunkCount": 8,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 0.5,
+        "matchedExpectedFiles": [
+          "lib/index.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "new Passport()"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "PASSPORT-02",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "category": "file_function",
+      "question": "What arguments does AuthenticationError in lib/errors/authenticationerror.js accept and what properties does it set?",
+      "status": "passed",
+      "latencyMs": 616,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "lib/errors/authenticationerror.js"
+      ],
+      "retrievedSourceFiles": [
+        "lib/errors/authenticationerror.js",
+        "lib/middleware/authenticate.js",
+        "README.md",
+        "lib/authenticator.js",
+        "README.md",
+        "lib/authenticator.js"
+      ],
+      "retrievedChunkCount": 6,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "lib/errors/authenticationerror.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "AuthenticationError"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "PASSPORT-03",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "category": "cross_file",
+      "question": "How does lib/authenticator.js wire together lib/framework/connect.js and lib/sessionmanager.js?",
+      "status": "passed",
+      "latencyMs": 756,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "lib/authenticator.js",
+        "lib/framework/connect.js",
+        "lib/sessionmanager.js"
+      ],
+      "retrievedSourceFiles": [
+        "lib/authenticator.js",
+        "lib/sessionmanager.js",
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "lib/framework/connect.js",
+        "lib/index.js",
+        ".github/workflows/node.yml",
+        "README.md",
+        "lib/strategies/session.js",
+        "test/authenticator.middleware.test.js",
+        "test/authenticator.middleware.test.js"
+      ],
+      "retrievedChunkCount": 13,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "lib/authenticator.js",
+          "lib/sessionmanager.js",
+          "lib/framework/connect.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "Authenticator",
+          "SessionManager"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "PASSPORT-04",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "category": "retrieval_relevance",
+      "question": "Where is strategy registration implemented in Passport?",
+      "status": "passed",
+      "latencyMs": 660,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "lib/authenticator.js"
+      ],
+      "retrievedSourceFiles": [
+        "test/middleware/authenticate.fail.flash.test.js",
+        "lib/index.js",
+        "README.md",
+        "lib/strategies/session.js",
+        "test/middleware/authenticate.fail.callback.test.js",
+        "test/middleware/authenticate.fail.callback.test.js",
+        "lib/authenticator.js",
+        "README.md",
+        "test/middleware/authenticate.error.callback.test.js",
+        "test/middleware/authenticate.fail.callback.test.js",
+        "test/middleware/authenticate.fail.flash.test.js",
+        "test/middleware/authenticate.fail.flash.test.js",
+        "test/authenticator.test.js"
+      ],
+      "retrievedChunkCount": 13,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 0.1667,
+        "matchedExpectedFiles": [
+          "lib/authenticator.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "Authenticator"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "PASSPORT-05",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "category": "citation_verification",
+      "question": "What does the allFailed helper in lib/middleware/authenticate.js do?",
+      "status": "passed",
+      "latencyMs": 617,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "lib/middleware/authenticate.js"
+      ],
+      "retrievedSourceFiles": [
+        "lib/middleware/authenticate.js",
+        "lib/middleware/authenticate.js",
+        "lib/middleware/authenticate.js",
+        "lib/middleware/authenticate.js",
+        "test/middleware/authenticate.fail.flash.test.js"
+      ],
+      "retrievedChunkCount": 5,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "lib/middleware/authenticate.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "allFailed"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "PASSPORT-06",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "category": "unsupported",
+      "question": "Explain the RedisSessionStore class and its methods in this repository.",
+      "status": "passed",
+      "latencyMs": 525,
+      "retries": 0,
+      "expectedSourceFiles": [],
+      "retrievedSourceFiles": [
+        "lib/strategies/session.js",
+        "lib/strategies/session.js",
+        "lib/middleware/authenticate.js",
+        "lib/authenticator.js",
+        "package.json",
+        "lib/strategies/session.js",
+        "README.md",
+        "CHANGELOG.md"
+      ],
+      "retrievedChunkCount": 8,
+      "retrievalMetrics": {
+        "applicable": false,
+        "hitAtK": null,
+        "recallAtK": null,
+        "mrr": null,
+        "matchedExpectedFiles": []
+      },
+      "evidenceMatch": {
+        "applicable": false,
+        "score": null,
+        "matched": [],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "PASSPORT-07",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "category": "architecture",
+      "question": "What is the overall architecture and module layout of the passport repository?",
+      "status": "passed",
+      "latencyMs": 646,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "lib/index.js",
+        "lib/authenticator.js"
+      ],
+      "retrievedSourceFiles": [
+        "README.md",
+        "README.md",
+        "lib/index.js",
+        "lib/authenticator.js",
+        "package.json",
+        "README.md",
+        "lib/middleware/initialize.js",
+        "lib/strategies/session.js",
+        "CHANGELOG.md",
+        ".github/FUNDING.yml"
+      ],
+      "retrievedChunkCount": 10,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 0.5,
+        "matchedExpectedFiles": [
+          "lib/index.js",
+          "lib/authenticator.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "Authenticator"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "PASSPORT-08",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "category": "architecture",
+      "question": "What runtime dependencies and entry point are declared in package.json?",
+      "status": "passed",
+      "latencyMs": 600,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "package.json"
+      ],
+      "retrievedSourceFiles": [
+        "package.json",
+        ".github/workflows/node.yml",
+        "lib/middleware/initialize.js",
+        "README.md",
+        "README.md",
+        "lib/authenticator.js",
+        "lib/index.js"
+      ],
+      "retrievedChunkCount": 7,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "package.json"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "passport-strategy"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "PASSPORT-09",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "category": "architecture",
+      "question": "What does lib/framework/connect.js expose as Passport's Connect/Express adapter?",
+      "status": "passed",
+      "latencyMs": 739,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "lib/framework/connect.js"
+      ],
+      "retrievedSourceFiles": [
+        "README.md",
+        "lib/framework/connect.js",
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "README.md",
+        "README.md",
+        "lib/index.js",
+        "lib/middleware/authenticate.js",
+        "lib/authenticator.js"
+      ],
+      "retrievedChunkCount": 9,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 0.5,
+        "matchedExpectedFiles": [
+          "lib/framework/connect.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "initialize",
+          "authenticate"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "PASSPORT-10",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "category": "architecture",
+      "question": "What CI workflow runs tests in .github/workflows/node.yml?",
+      "status": "passed",
+      "latencyMs": 596,
+      "retries": 0,
+      "expectedSourceFiles": [
+        ".github/workflows/node.yml"
+      ],
+      "retrievedSourceFiles": [
+        "CONTRIBUTING.md",
+        ".github/workflows/node.yml",
+        ".github/FUNDING.yml",
+        "package.json",
+        ".github/ISSUE_TEMPLATE.md",
+        "README.md",
+        "README.md",
+        ".github/PULL_REQUEST_TEMPLATE.md",
+        ".travis.yml",
+        "README.md"
+      ],
+      "retrievedChunkCount": 10,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 0.5,
+        "matchedExpectedFiles": [
+          ".github/workflows/node.yml"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "npm test"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "PASSPORT-11",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "category": "architecture",
+      "question": "How is Passport initialized and used in Express applications according to README.md?",
+      "status": "passed",
+      "latencyMs": 759,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "README.md"
+      ],
+      "retrievedSourceFiles": [
+        "README.md",
+        "README.md",
+        "README.md",
+        "lib/authenticator.js",
+        "README.md",
+        "README.md",
+        "lib/framework/connect.js",
+        "lib/authenticator.js"
+      ],
+      "retrievedChunkCount": 8,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "README.md"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "passport"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "PASSPORT-12",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "category": "architecture",
+      "question": "What security or breaking changes are documented in CHANGELOG.md?",
+      "status": "passed",
+      "latencyMs": 664,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "CHANGELOG.md"
+      ],
+      "retrievedSourceFiles": [
+        "CHANGELOG.md",
+        "CHANGELOG.md",
+        "CHANGELOG.md",
+        "CHANGELOG.md",
+        "CHANGELOG.md",
+        "CHANGELOG.md",
+        "README.md",
+        "README.md",
+        "README.md",
+        ".github/ISSUE_TEMPLATE.md",
+        "SPONSORS.md"
+      ],
+      "retrievedChunkCount": 11,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "CHANGELOG.md"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "0.6.0"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "PASSPORT-13",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "category": "file_function",
+      "question": "What properties does the Authenticator constructor initialize in lib/authenticator.js?",
+      "status": "passed",
+      "latencyMs": 687,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "lib/authenticator.js"
+      ],
+      "retrievedSourceFiles": [
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "test/authenticator.middleware.test.js"
+      ],
+      "retrievedChunkCount": 7,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "lib/authenticator.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "Authenticator",
+          "this._key = 'passport'"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "PASSPORT-14",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "category": "file_function",
+      "question": "What does Authenticator.prototype.unuse do in lib/authenticator.js?",
+      "status": "passed",
+      "latencyMs": 601,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "lib/authenticator.js"
+      ],
+      "retrievedSourceFiles": [
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "test/authenticator.middleware.test.js"
+      ],
+      "retrievedChunkCount": 7,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "lib/authenticator.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "Authenticator.prototype.unuse"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "PASSPORT-15",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "category": "file_function",
+      "question": "How does Authenticator.prototype.authorize differ from authenticate in lib/authenticator.js?",
+      "status": "passed",
+      "latencyMs": 663,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "lib/authenticator.js"
+      ],
+      "retrievedSourceFiles": [
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "test/authenticator.middleware.test.js"
+      ],
+      "retrievedChunkCount": 7,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "lib/authenticator.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "Authenticator.prototype.authorize"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "PASSPORT-16",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "category": "file_function",
+      "question": "What does SessionManager accept in its constructor in lib/sessionmanager.js?",
+      "status": "passed",
+      "latencyMs": 571,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "lib/sessionmanager.js"
+      ],
+      "retrievedSourceFiles": [
+        "lib/sessionmanager.js",
+        "lib/sessionmanager.js",
+        "lib/index.js",
+        "lib/strategies/session.js",
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "lib/authenticator.js"
+      ],
+      "retrievedChunkCount": 7,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "lib/sessionmanager.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "SessionManager"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "PASSPORT-17",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "category": "file_function",
+      "question": "How does SessionManager.prototype.logIn serialize the user and store it in the session?",
+      "status": "passed",
+      "latencyMs": 694,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "lib/sessionmanager.js"
+      ],
+      "retrievedSourceFiles": [
+        "lib/sessionmanager.js",
+        "lib/strategies/session.js",
+        "lib/sessionmanager.js",
+        "lib/strategies/session.js",
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "CHANGELOG.md",
+        "CHANGELOG.md",
+        "README.md"
+      ],
+      "retrievedChunkCount": 10,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "lib/sessionmanager.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "SessionManager.prototype.logIn"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "PASSPORT-18",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "category": "file_function",
+      "question": "How does SessionManager.prototype.logOut clear the user from the session?",
+      "status": "passed",
+      "latencyMs": 512,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "lib/sessionmanager.js"
+      ],
+      "retrievedSourceFiles": [
+        "lib/sessionmanager.js",
+        "lib/strategies/session.js",
+        "lib/sessionmanager.js",
+        "lib/authenticator.js",
+        "lib/strategies/session.js",
+        "lib/authenticator.js",
+        "CHANGELOG.md",
+        "CHANGELOG.md"
+      ],
+      "retrievedChunkCount": 8,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "lib/sessionmanager.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "SessionManager.prototype.logOut"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "PASSPORT-19",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "category": "file_function",
+      "question": "What does the SessionStrategy constructor in lib/strategies/session.js initialize?",
+      "status": "passed",
+      "latencyMs": 631,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "lib/strategies/session.js"
+      ],
+      "retrievedSourceFiles": [
+        "lib/strategies/session.js",
+        "README.md",
+        "README.md",
+        "lib/sessionmanager.js",
+        "lib/strategies/session.js",
+        "lib/strategies/session.js",
+        "lib/index.js",
+        "lib/authenticator.js",
+        "lib/authenticator.js"
+      ],
+      "retrievedChunkCount": 9,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "lib/strategies/session.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "SessionStrategy"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "PASSPORT-20",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "category": "cross_file",
+      "question": "Trace how lib/framework/connect.js connects to lib/middleware/initialize.js and lib/middleware/authenticate.js.",
+      "status": "passed",
+      "latencyMs": 497,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "lib/framework/connect.js",
+        "lib/middleware/initialize.js",
+        "lib/middleware/authenticate.js"
+      ],
+      "retrievedSourceFiles": [
+        "lib/framework/connect.js",
+        "lib/middleware/initialize.js",
+        "lib/middleware/initialize.js",
+        "lib/middleware/initialize.js",
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "test/middleware/authenticate.success.info.test.js",
+        "test/middleware/authenticate.success.message.test.js"
+      ],
+      "retrievedChunkCount": 9,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 0.6667,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "lib/framework/connect.js",
+          "lib/middleware/initialize.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "middleware/initialize",
+          "middleware/authenticate"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "PASSPORT-21",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "category": "cross_file",
+      "question": "How does lib/middleware/authenticate.js use lib/errors/authenticationerror.js and lib/http/request.js?",
+      "status": "passed",
+      "latencyMs": 615,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "lib/middleware/authenticate.js",
+        "lib/errors/authenticationerror.js",
+        "lib/http/request.js"
+      ],
+      "retrievedSourceFiles": [
+        "lib/errors/authenticationerror.js",
+        "lib/middleware/initialize.js",
+        "lib/middleware/authenticate.js",
+        "lib/middleware/authenticate.js",
+        "test/middleware/authenticate.fail.callback.test.js",
+        "lib/middleware/authenticate.js",
+        "lib/authenticator.js"
+      ],
+      "retrievedChunkCount": 7,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 0.6667,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "lib/errors/authenticationerror.js",
+          "lib/middleware/authenticate.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "AuthenticationError"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "PASSPORT-22",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "category": "cross_file",
+      "question": "How do lib/middleware/initialize.js and lib/http/request.js work together to prepare incoming requests?",
+      "status": "passed",
+      "latencyMs": 517,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "lib/middleware/initialize.js",
+        "lib/http/request.js"
+      ],
+      "retrievedSourceFiles": [
+        "lib/middleware/initialize.js",
+        "lib/middleware/initialize.js",
+        "lib/middleware/authenticate.js",
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "lib/framework/connect.js",
+        "CHANGELOG.md",
+        "lib/authenticator.js"
+      ],
+      "retrievedChunkCount": 8,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 0.5,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "lib/middleware/initialize.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "request"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "PASSPORT-23",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "category": "cross_file",
+      "question": "How do lib/authenticator.js and lib/strategies/session.js cooperate for session deserialization?",
+      "status": "passed",
+      "latencyMs": 575,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "lib/authenticator.js",
+        "lib/strategies/session.js"
+      ],
+      "retrievedSourceFiles": [
+        "lib/authenticator.js",
+        "lib/strategies/session.js",
+        "README.md",
+        "lib/sessionmanager.js",
+        "README.md",
+        "lib/strategies/session.js",
+        "lib/authenticator.js",
+        "lib/strategies/session.js",
+        "lib/authenticator.js",
+        "CHANGELOG.md"
+      ],
+      "retrievedChunkCount": 10,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "lib/authenticator.js",
+          "lib/strategies/session.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "SessionStrategy",
+          "Authenticator"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "PASSPORT-24",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "category": "cross_file",
+      "question": "Trace session login from lib/http/request.js through lib/sessionmanager.js.",
+      "status": "passed",
+      "latencyMs": 539,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "lib/http/request.js",
+        "lib/sessionmanager.js"
+      ],
+      "retrievedSourceFiles": [
+        "lib/sessionmanager.js",
+        "lib/strategies/session.js",
+        "lib/strategies/session.js",
+        "lib/strategies/session.js",
+        "lib/http/request.js",
+        "lib/middleware/authenticate.js",
+        "lib/authenticator.js"
+      ],
+      "retrievedChunkCount": 7,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "lib/sessionmanager.js",
+          "lib/http/request.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "SessionManager"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "PASSPORT-25",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "category": "cross_file",
+      "question": "How does lib/index.js pull in lib/authenticator.js and lib/strategies/session.js to assemble the default export?",
+      "status": "passed",
+      "latencyMs": 630,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "lib/index.js",
+        "lib/authenticator.js",
+        "lib/strategies/session.js"
+      ],
+      "retrievedSourceFiles": [
+        "lib/authenticator.js",
+        "lib/strategies/session.js",
+        "lib/sessionmanager.js",
+        "lib/index.js",
+        "README.md",
+        "README.md",
+        "lib/strategies/session.js",
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "lib/middleware/authenticate.js",
+        "test/authenticator.middleware.test.js"
+      ],
+      "retrievedChunkCount": 11,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "lib/authenticator.js",
+          "lib/strategies/session.js",
+          "lib/index.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "Authenticator",
+          "SessionStrategy"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "PASSPORT-26",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "category": "cross_file",
+      "question": "How does an authentication attempt move from Authenticator.prototype.authenticate to lib/middleware/authenticate.js?",
+      "status": "failed",
+      "latencyMs": 565,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "lib/authenticator.js",
+        "lib/middleware/authenticate.js"
+      ],
+      "retrievedSourceFiles": [
+        "lib/middleware/authenticate.js",
+        "lib/middleware/authenticate.js",
+        "lib/middleware/authenticate.js",
+        "lib/errors/authenticationerror.js",
+        "lib/middleware/authenticate.js",
+        "lib/authenticator.js"
+      ],
+      "retrievedChunkCount": 6,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "lib/middleware/authenticate.js",
+          "lib/authenticator.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 0,
+        "matched": [],
+        "missed": [
+          "Authenticator.prototype.authenticate"
+        ]
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": [
+        "No expected symbol/snippet matched in retrieved chunks"
+      ]
+    },
+    {
+      "id": "PASSPORT-27",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "category": "retrieval_relevance",
+      "question": "How does Authenticator.prototype.serializeUser chain multiple serializer functions?",
+      "status": "passed",
+      "latencyMs": 753,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "lib/authenticator.js"
+      ],
+      "retrievedSourceFiles": [
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "README.md",
+        "lib/authenticator.js",
+        "README.md"
+      ],
+      "retrievedChunkCount": 7,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "lib/authenticator.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "serialized"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "PASSPORT-28",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "category": "retrieval_relevance",
+      "question": "How does Authenticator.prototype.deserializeUser iterate through registered deserializers?",
+      "status": "passed",
+      "latencyMs": 576,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "lib/authenticator.js"
+      ],
+      "retrievedSourceFiles": [
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "lib/index.js",
+        "lib/authenticator.js",
+        "lib/strategies/session.js",
+        "README.md"
+      ],
+      "retrievedChunkCount": 8,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "lib/authenticator.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "deserialized"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "PASSPORT-29",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "category": "retrieval_relevance",
+      "question": "How does transformAuthInfo handle multiple info transformers in lib/authenticator.js?",
+      "status": "passed",
+      "latencyMs": 616,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "lib/authenticator.js"
+      ],
+      "retrievedSourceFiles": [
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "lib/index.js",
+        "README.md"
+      ],
+      "retrievedChunkCount": 8,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "lib/authenticator.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "transformed"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "PASSPORT-30",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "category": "retrieval_relevance",
+      "question": "What does the complete helper function do inside lib/middleware/authenticate.js when authentication succeeds?",
+      "status": "passed",
+      "latencyMs": 569,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "lib/middleware/authenticate.js"
+      ],
+      "retrievedSourceFiles": [
+        "lib/middleware/authenticate.js",
+        "lib/middleware/authenticate.js",
+        "lib/middleware/authenticate.js",
+        "lib/middleware/authenticate.js"
+      ],
+      "retrievedChunkCount": 4,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "lib/middleware/authenticate.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "complete"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "PASSPORT-31",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "category": "retrieval_relevance",
+      "question": "How does SessionStrategy.prototype.authenticate handle paused request streams?",
+      "status": "passed",
+      "latencyMs": 691,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "lib/strategies/session.js"
+      ],
+      "retrievedSourceFiles": [
+        "lib/middleware/authenticate.js",
+        "lib/middleware/authenticate.js",
+        "lib/strategies/session.js",
+        "lib/strategies/session.js",
+        "test/middleware/authenticate.fail.callback.test.js",
+        "CHANGELOG.md"
+      ],
+      "retrievedChunkCount": 6,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 0.5,
+        "matchedExpectedFiles": [
+          "lib/strategies/session.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "SessionStrategy.prototype.authenticate"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "PASSPORT-32",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "category": "retrieval_relevance",
+      "question": "How does lib/http/request.js implement isAuthenticated and isUnauthenticated?",
+      "status": "passed",
+      "latencyMs": 499,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "lib/http/request.js"
+      ],
+      "retrievedSourceFiles": [
+        "lib/http/request.js",
+        "lib/middleware/authenticate.js",
+        "lib/middleware/initialize.js",
+        "test/http/request.test.js",
+        "test/http/request.test.js",
+        "lib/authenticator.js"
+      ],
+      "retrievedChunkCount": 6,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "lib/http/request.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "isAuthenticated"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "PASSPORT-33",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "category": "citation_verification",
+      "question": "What does strategy.fail in lib/middleware/authenticate.js accept as challenge and status arguments?",
+      "status": "failed",
+      "latencyMs": 725,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "lib/middleware/authenticate.js"
+      ],
+      "retrievedSourceFiles": [
+        "lib/middleware/authenticate.js",
+        "test/middleware/authenticate.fail.multi.test.js",
+        "test/middleware/authenticate.fail.callback.test.js",
+        "test/middleware/authenticate.fail.callback.test.js",
+        "test/middleware/authenticate.fail.multi.test.js",
+        "test/middleware/authenticate.fail.flash.test.js",
+        "test/middleware/authenticate.fail.multi.test.js",
+        "test/middleware/authenticate.fail.callback.test.js",
+        "test/middleware/authenticate.fail.flash.test.js",
+        "test/middleware/authenticate.fail.flash.test.js",
+        "test/middleware/authenticate.fail.test.js",
+        "test/authenticator.middleware.test.js",
+        "test/authenticator.middleware.test.js"
+      ],
+      "retrievedChunkCount": 13,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "lib/middleware/authenticate.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 0,
+        "matched": [],
+        "missed": [
+          "strategy.fail"
+        ]
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": [
+        "No expected symbol/snippet matched in retrieved chunks"
+      ]
+    },
+    {
+      "id": "PASSPORT-34",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "category": "citation_verification",
+      "question": "What does strategy.redirect in lib/middleware/authenticate.js do with the url and status?",
+      "status": "passed",
+      "latencyMs": 620,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "lib/middleware/authenticate.js"
+      ],
+      "retrievedSourceFiles": [
+        "test/middleware/authenticate.fail.flash.test.js",
+        "lib/middleware/authenticate.js",
+        "test/middleware/authenticate.fail.flash.test.js",
+        "test/middleware/authenticate.fail.flash.test.js",
+        "test/middleware/authenticate.fail.flash.test.js",
+        "test/middleware/authenticate.fail.callback.test.js",
+        "lib/middleware/authenticate.js",
+        "lib/authenticator.js",
+        "test/middleware/authenticate.fail.callback.test.js"
+      ],
+      "retrievedChunkCount": 9,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 0.5,
+        "matchedExpectedFiles": [
+          "lib/middleware/authenticate.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "strategy.redirect"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "PASSPORT-35",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "category": "citation_verification",
+      "question": "How does Authenticator.prototype.framework allow overriding the default Connect framework?",
+      "status": "passed",
+      "latencyMs": 663,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "lib/authenticator.js"
+      ],
+      "retrievedSourceFiles": [
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "lib/framework/connect.js",
+        "test/authenticator.test.js"
+      ],
+      "retrievedChunkCount": 7,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "lib/authenticator.js"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "Authenticator.prototype.framework"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "PASSPORT-36",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "category": "citation_verification",
+      "question": "What does CONTRIBUTING.md specify about running Passport tests?",
+      "status": "passed",
+      "latencyMs": 600,
+      "retries": 0,
+      "expectedSourceFiles": [
+        "CONTRIBUTING.md"
+      ],
+      "retrievedSourceFiles": [
+        "CONTRIBUTING.md",
+        "CONTRIBUTING.md",
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md",
+        "lib/index.js",
+        "lib/authenticator.js",
+        "lib/sessionmanager.js"
+      ],
+      "retrievedChunkCount": 9,
+      "retrievalMetrics": {
+        "applicable": true,
+        "hitAtK": 1,
+        "recallAtK": 1,
+        "mrr": 1,
+        "matchedExpectedFiles": [
+          "CONTRIBUTING.md"
+        ]
+      },
+      "evidenceMatch": {
+        "applicable": true,
+        "score": 1,
+        "matched": [
+          "Tests"
+        ],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "PASSPORT-37",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "category": "unsupported",
+      "question": "Which file implements OAuth2 PKCE token refresh in this repository?",
+      "status": "passed",
+      "latencyMs": 559,
+      "retries": 0,
+      "expectedSourceFiles": [],
+      "retrievedSourceFiles": [
+        "README.md",
+        "README.md",
+        "package.json",
+        "lib/middleware/authenticate.js",
+        "README.md",
+        ".github/PULL_REQUEST_TEMPLATE.md"
+      ],
+      "retrievedChunkCount": 6,
+      "retrievalMetrics": {
+        "applicable": false,
+        "hitAtK": null,
+        "recallAtK": null,
+        "mrr": null,
+        "matchedExpectedFiles": []
+      },
+      "evidenceMatch": {
+        "applicable": false,
+        "score": null,
+        "matched": [],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "PASSPORT-38",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "category": "unsupported",
+      "question": "What does the POST /api/v1/auth/mfa/verify endpoint do in this codebase?",
+      "status": "passed",
+      "latencyMs": 577,
+      "retries": 0,
+      "expectedSourceFiles": [],
+      "retrievedSourceFiles": [
+        "lib/authenticator.js",
+        "lib/middleware/authenticate.js",
+        "lib/middleware/authenticate.js",
+        "lib/errors/authenticationerror.js",
+        "lib/middleware/authenticate.js",
+        ".github/PULL_REQUEST_TEMPLATE.md",
+        "test/authenticator.middleware.test.js",
+        "test/authenticator.middleware.test.js",
+        "test/authenticator.test.js"
+      ],
+      "retrievedChunkCount": 9,
+      "retrievalMetrics": {
+        "applicable": false,
+        "hitAtK": null,
+        "recallAtK": null,
+        "mrr": null,
+        "matchedExpectedFiles": []
+      },
+      "evidenceMatch": {
+        "applicable": false,
+        "score": null,
+        "matched": [],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "PASSPORT-39",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "category": "unsupported",
+      "question": "How does lib/authenticator.js connect directly to MongoDB to store user passwords?",
+      "status": "passed",
+      "latencyMs": 646,
+      "retries": 0,
+      "expectedSourceFiles": [],
+      "retrievedSourceFiles": [
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "lib/authenticator.js",
+        "package.json",
+        "CONTRIBUTING.md"
+      ],
+      "retrievedChunkCount": 8,
+      "retrievalMetrics": {
+        "applicable": false,
+        "hitAtK": null,
+        "recallAtK": null,
+        "mrr": null,
+        "matchedExpectedFiles": []
+      },
+      "evidenceMatch": {
+        "applicable": false,
+        "score": null,
+        "matched": [],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    },
+    {
+      "id": "PASSPORT-40",
+      "repository": "jaredhanson/passport",
+      "repositoryId": "6b33388a776ccbdf094db301",
+      "activeIndexVersion": 1,
+      "category": "unsupported",
+      "question": "Explain the JWT signing key rotation scheduler in Passport.",
+      "status": "passed",
+      "latencyMs": 696,
+      "retries": 0,
+      "expectedSourceFiles": [],
+      "retrievedSourceFiles": [
+        "README.md",
+        "README.md",
+        "README.md",
+        "lib/index.js",
+        "README.md",
+        "README.md",
+        "lib/middleware/initialize.js",
+        "lib/framework/connect.js",
+        "test/middleware/authenticate.error.callback.test.js",
+        "test/middleware/authenticate.fail.callback.test.js",
+        "test/middleware/authenticate.fail.callback.test.js"
+      ],
+      "retrievedChunkCount": 11,
+      "retrievalMetrics": {
+        "applicable": false,
+        "hitAtK": null,
+        "recallAtK": null,
+        "mrr": null,
+        "matchedExpectedFiles": []
+      },
+      "evidenceMatch": {
+        "applicable": false,
+        "score": null,
+        "matched": [],
+        "missed": []
+      },
+      "answerMetrics": null,
+      "verification": null,
+      "usage": null,
+      "needsManualReview": false,
+      "failureReasons": []
+    }
+  ]
+}

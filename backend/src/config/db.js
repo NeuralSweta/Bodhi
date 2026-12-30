@@ -30,6 +30,51 @@ const registerListeners = () => {
     });
 };
 
+/**
+ * Drops legacy non-versioned unique indexes before syncing snapshot-scoped unique indexes,
+ * allowing versioned zero-downtime re-indexing across existing deployments.
+ */
+const ensureSnapshotIndexes = async () => {
+    if (mongoose.connection.readyState !== 1) return;
+
+    const dropLegacyIndex = async (collectionName, legacyIndexName) => {
+        try {
+            const collection = mongoose.connection.db.collection(collectionName);
+            const indexes = await collection.indexes();
+            if (indexes.some((idx) => idx.name === legacyIndexName)) {
+                await collection.dropIndex(legacyIndexName);
+                logger.info(`Dropped legacy unique index ${legacyIndexName} on ${collectionName}`);
+            }
+        } catch (err) {
+            if (err?.codeName !== "NamespaceNotFound" && err?.code !== 26) {
+                logger.error(`Failed to inspect/drop legacy index ${legacyIndexName} on ${collectionName}`, {
+                    message: err?.message
+                });
+                throw err;
+            }
+        }
+    };
+
+    await dropLegacyIndex("repository_files", "repositoryId_1_path_1");
+    await dropLegacyIndex("code_chunks", "repositoryId_1_fileId_1_chunkIndex_1");
+
+    try {
+        const RepositoryFile = require("../models/RepositoryFile");
+        const CodeChunk = require("../models/CodeChunk");
+        const CodeSymbol = require("../models/CodeSymbol");
+        const CodeRelationship = require("../models/CodeRelationship");
+        await Promise.all([
+            RepositoryFile.syncIndexes(),
+            CodeChunk.syncIndexes(),
+            CodeSymbol.syncIndexes(),
+            CodeRelationship.syncIndexes()
+        ]);
+    } catch (err) {
+        logger.error("Snapshot index synchronization failed", { message: err?.message });
+        throw err;
+    }
+};
+
 const connectDatabase = async () => {
     if (!env.isMongoConfigured) {
         logger.warn("MONGODB_URI is not configured; database-backed endpoints will report unavailable until configured in backend/.env");
@@ -46,6 +91,8 @@ const connectDatabase = async () => {
         serverSelectionTimeoutMS: 5000,
         socketTimeoutMS: 45000
     });
+
+    await ensureSnapshotIndexes();
 
     return true;
 };
@@ -68,6 +115,7 @@ const isDatabaseReady = () => mongoose.connection.readyState === 1;
 module.exports = {
     connectDatabase,
     disconnectDatabase,
+    ensureSnapshotIndexes,
     getDatabaseStatus,
     isDatabaseReady
 };

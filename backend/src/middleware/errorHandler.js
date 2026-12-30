@@ -44,6 +44,7 @@ const errorHandler = (err, req, res, _next) => {
 
     if (apiError.statusCode >= 500) {
         logger.error(`${req.method} ${req.originalUrl} -> ${apiError.statusCode}`, {
+            requestId: req.requestId || null,
             code: apiError.code,
             message: err?.message
         });
@@ -53,7 +54,8 @@ const errorHandler = (err, req, res, _next) => {
         success: false,
         error: {
             code: apiError.code,
-            message: apiError.message
+            message: apiError.message,
+            ...(req.requestId ? { requestId: req.requestId } : {})
         }
     };
 

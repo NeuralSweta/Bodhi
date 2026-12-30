@@ -1,10 +1,17 @@
 {
   "name": "bodhi",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "AI-powered repository intelligence, developer onboarding, and bilingual AI mentor platform",
+  "main": "backend/server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "npm --prefix backend start",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "test": "npm --prefix backend test",
+    "test:backend": "npm --prefix backend test",
+    "lint:frontend": "npm --prefix frontend run lint",
+    "build:frontend": "npm --prefix frontend run build",
+    "verify": "npm test && npm run lint:frontend && npm run build:frontend"
   },
   "keywords": [],
   "author": "",

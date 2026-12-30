@@ -7,6 +7,10 @@ const codeRelationshipSchema = new mongoose.Schema(
             ref: "Repository",
             required: true
         },
+        indexVersion: {
+            type: Number,
+            default: 1
+        },
         sourceFileId: {
             type: mongoose.Schema.Types.ObjectId,
             ref: "RepositoryFile",
@@ -45,7 +49,7 @@ const codeRelationshipSchema = new mongoose.Schema(
         },
         relationshipType: {
             type: String,
-            enum: ["imports", "calls", "extends", "implements", "references"],
+            enum: ["imports", "exports", "calls", "extends", "implements", "references", "mounts_route", "uses_model"],
             required: true
         },
         confidence: {
@@ -53,6 +57,14 @@ const codeRelationshipSchema = new mongoose.Schema(
             default: 1.0,
             min: 0,
             max: 1
+        },
+        evidence: {
+            type: String,
+            default: ""
+        },
+        line: {
+            type: Number,
+            default: null
         },
         commitSha: {
             type: String,
@@ -65,8 +77,9 @@ const codeRelationshipSchema = new mongoose.Schema(
     }
 );
 
-codeRelationshipSchema.index({ repositoryId: 1, sourceFileId: 1 });
-codeRelationshipSchema.index({ repositoryId: 1, targetFileId: 1 });
-codeRelationshipSchema.index({ repositoryId: 1, relationshipType: 1 });
+codeRelationshipSchema.index({ repositoryId: 1, indexVersion: 1, sourceFileId: 1 });
+codeRelationshipSchema.index({ repositoryId: 1, indexVersion: 1, targetFileId: 1 });
+codeRelationshipSchema.index({ repositoryId: 1, indexVersion: 1, relationshipType: 1 });
+codeRelationshipSchema.index({ repositoryId: 1, indexVersion: 1, sourceFilePath: 1, targetFilePath: 1 });
 
 module.exports = mongoose.model("CodeRelationship", codeRelationshipSchema);

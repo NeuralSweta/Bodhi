@@ -29,9 +29,12 @@ const STAGE_LABELS = {
     fetching_metadata: 'Fetching repository metadata',
     analyzing_structure: 'Analyzing repository structure',
     parsing_source_files: 'Parsing source files',
-    building_relationships: 'Building file relationships',
+    parsing_and_chunking_files: 'Parsing & chunking source files',
+    indexing_chunks_and_symbols: 'Indexing code chunks & symbols',
+    building_relationships: 'Building file relationships & entry points',
     completed: 'Analysis complete',
     failed: 'Analysis failed',
+    interrupted: 'Analysis interrupted',
 };
 
 function getRetryDelayMs(error, fallbackDelay) {
@@ -61,6 +64,7 @@ export default function AnalysisPage() {
     const [job, setJob] = useState(null);
     const [loading, setLoading] = useState(true);
     const [starting, setStarting] = useState(false);
+    const [cancelling, setCancelling] = useState(false);
 
     // Load repository and its latest job once per repository.
     useEffect(() => {
@@ -90,11 +94,14 @@ export default function AnalysisPage() {
             }
         }
 
-        setLoading(true);
-        loadStatus();
+        const timer = setTimeout(() => {
+            setLoading(true);
+            loadStatus();
+        }, 0);
 
         return () => {
             cancelled = true;
+            clearTimeout(timer);
         };
     }, [repositoryId]);
 
@@ -194,6 +201,23 @@ export default function AnalysisPage() {
         }
     }
 
+    async function handleCancelAnalysis() {
+        try {
+            setCancelling(true);
+            await analysisApi.cancelAnalysis(repositoryId);
+            toast.success('Cancellation requested.');
+            setJob((prev) => (prev ? { ...prev, status: 'cancelled', currentStage: 'cancelled' } : prev));
+        } catch (error) {
+            toast.error(
+                error.response?.data?.error?.message ||
+                error.friendlyMessage ||
+                'Could not cancel analysis.'
+            );
+        } finally {
+            setCancelling(false);
+        }
+    }
+
     const progress = Math.min(
         100,
         Math.max(0, Number(job?.progress || 0))
@@ -223,7 +247,26 @@ export default function AnalysisPage() {
                         </p>
                     </div>
 
-                    {!isActive && !loading && (
+                    {isActive && !loading ? (
+                        <button
+                            type="button"
+                            className="btn-secondary text-red-600 dark:text-red-400 border border-red-200 dark:border-red-800"
+                            onClick={handleCancelAnalysis}
+                            disabled={cancelling}
+                        >
+                            {cancelling ? (
+                                <>
+                                    <LoaderCircle size={14} className="animate-spin" />
+                                    Cancelling...
+                                </>
+                            ) : (
+                                <>
+                                    <XCircle size={14} />
+                                    Cancel analysis
+                                </>
+                            )}
+                        </button>
+                    ) : !isActive && !loading && (
                         <button
                             className="btn-primary"
                             onClick={() =>
@@ -385,6 +428,11 @@ export default function AnalysisPage() {
                                     icon: Code2,
                                 },
                                 {
+                                    label: 'Code chunks',
+                                    value: stats.chunksCreated ?? 0,
+                                    icon: FileCode2,
+                                },
+                                {
                                     label: 'Relationships',
                                     value: stats.relationshipsExtracted ?? 0,
                                     icon: Network,
@@ -411,6 +459,15 @@ export default function AnalysisPage() {
                                 </article>
                             ))}
                         </div>
+                    </div>
+                )}
+
+                {job?.status === 'completed' && (stats.filesExcludedByLimit > 0 || stats.chunksOmitted > 0 || repository?.treeTruncated) && (
+                    <div className="flex items-start gap-2 p-3 bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 rounded-lg text-xs text-amber-800 dark:text-amber-300">
+                        <AlertCircle size={15} className="shrink-0 mt-0.5" />
+                        <span>
+                            Partial indexing bounds applied: {stats.filesExcludedByLimit || 0} file(s) excluded by repository caps and {stats.chunksOmitted || 0} chunk(s) omitted per-file limits. Check File Explorer or Repository overview for full breakdown.
+                        </span>
                     </div>
                 )}
 
